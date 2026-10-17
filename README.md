@@ -61,3 +61,10 @@ Registrado en `%USERPROFILE%\.gemini\config\mcp_config.json`:
 - Las credenciales residen en `credentials.json` (ignorado por Git).
 - La sesión autenticada se almacena en `instagram_storage_state.json`.
 - Si Instagram solicita verificación de dos factores (2FA), SMS o verificación de seguridad, ejecuta `launch_instagram_login.bat` para autenticarte en una ventana visible una única vez. Obscura reutilizará dicha sesión de forma persistente.
+
+---
+
+## 📖 Guía de Uso Operativa
+
+Consulta la guía detallada con ejemplos prácticos, tablas de comandos y flujos semanales para tu cuenta en:
+👉 [**GUIA_USO.md**](file:///c:/Users/solari21.SOLARI21PC/Antigravity%20Projects/MCP%20Instagram/GUIA_USO.md)
