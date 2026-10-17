@@ -1,0 +1,12 @@
+# Credenciales y estados de sesion
+credentials.json
+*credentials*.json
+*storage_state*.json
+*.env
+__pycache__/
+*.pyc
+scratch/
+dist/
+build/
+*.egg-info/
+_upstream_repo/
