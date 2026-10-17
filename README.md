@@ -4,7 +4,7 @@ Servidor FastMCP nativo para Instagram en el ecosistema Antigravity. Combina la 
 
 ---
 
-## 🚀 Capacidades y Herramientas (18 Tools FastMCP)
+## 🚀 Capacidades y Herramientas (21 Tools FastMCP)
 
 ### 1. Extracción y Navegación Sigilosa en Vivo (Obscura Stealth Engine)
 - `instagram_check_session`: Comprueba si la sesión activa de Instagram está autenticada y examina cookies guardadas.
