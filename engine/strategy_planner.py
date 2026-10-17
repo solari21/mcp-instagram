@@ -209,6 +209,7 @@ def triage_replies(comments: List[str]) -> Dict[str, Any]:
             })
             
     return {
+        "total_comentarios": len(comments),
         "resumen_triaje": {k: len(v) for k, v in classified.items()},
         "clasificacion_detallada": classified
     }

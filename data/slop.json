@@ -1158,7 +1158,7 @@
     },
     {
       "id": "no-solo-sino",
-      "regex": "(?i)\\bno es (?:solo|solamente) [^.!?\\n]{2,60}[,.] sino (?:también )?\\b",
+      "regex": "(?i)\\bno es (?:solo|solamente) [^.!?\\n]{1,80}[,.]?\\s*sino (?:también )?\\b",
       "name": "\"No es solo X, sino también Y\"",
       "fix": "Di la idea directamente sin la fórmula retórica de contraste."
     },

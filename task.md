@@ -42,7 +42,14 @@
 
 - [x] **Fase 6: Gobernanza, Skill Global y Cierre**
   - [x] Crear skill global `C:\Users\solari21.SOLARI21PC\.gemini\config\skills\instagram-automation\SKILL.md` (< 400 caracteres en descripción)
-  - [x] Registrar en Sección V de `AGENTS.md` (Margen libre: 367 Bytes, < 24.000 B CRLF)
+  - [x] Registrar en Sección V de `AGENTS.md` (Margen libre: 299 Bytes, < 24.000 B CRLF)
   - [x] Validar con `agents_guardian.py` (0 errores críticos, 0 GEMINI.md, 100% AST limpio)
   - [x] Subsanar incidente en repo hermano (`telegram-ai-summary-template`: error en `if:` con secrets)
   - [x] Generar `walkthrough.md` con evidencias de ejecución
+
+- [x] **Fase 7: Batería de Pruebas Empíricas 100% Exhaustiva (15/15 Funcionalidades Estratégicas)**
+  - [x] Creación de `tests/test_15_strategic_tools.py` cubriendo las 15 herramientas estratégicas
+  - [x] Ejecución de suite unitaria con 15 aserciones estrictas (0 fallos, 0 errores, 100% OK)
+  - [x] Ejecución directa sobre el servidor FastMCP (`instagram_server.py`) con las 15 llamadas de herramientas (15/15 PASS)
+  - [x] Validación estática completa de AST con `verify_ast_clean.py` en todos los módulos (0 NameError, 0 referencias indefinidas)
+  - [x] Auditoría del ecosistema con `agents_guardian.py` (0 GEMINI.md, 100% schemas coincidentes)
