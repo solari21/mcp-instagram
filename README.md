@@ -1,16 +1,16 @@
 # MCP Instagram & Suite Estratégica (Antigravity)
 
-Servidor FastMCP nativo para Instagram en el ecosistema Antigravity. Combina la navegación y extracción web ultraligera y sigilosa con **Obscura Stealth** (~25 MB RAM, JA3/JA4 TLS impersonation, anti-bot evasion y persistencia de cookies) con el motor algorítmico adaptado de las **13 skills canónicas** de Instagram (ganchos, beat sheet, feed linter, humanizador anti-IA, rúbrica de 100 puntos y planificación estratégica bilingüe).
+Servidor FastMCP nativo para Instagram en el ecosistema Antigravity. Combina la navegación y extracción web ultraligera y sigilosa con **Obscura Stealth** (~25 MB RAM, JA3/JA4 TLS impersonation, anti-bot evasion y persistencia de cookies), el motor algorítmico adaptado de las **13 skills canónicas** de Instagram (ganchos, beat sheet, feed linter, humanizador anti-IA, rúbrica de 100 puntos y planificación estratégica) y el motor de ingeniería inversa forense **REA MCP (`rea-agents@6.7.0`)** para extracción estructurada directa por GraphQL, API móvil oficial Android y certificación pre-vuelo de assets.
 
 ---
 
-## 🚀 Capacidades y Herramientas (21 Tools FastMCP)
+## 🚀 Capacidades y Herramientas (25 Tools FastMCP)
 
 ### 1. Extracción y Navegación Sigilosa en Vivo (Obscura Stealth Engine)
 - `instagram_check_session`: Comprueba si la sesión activa de Instagram está autenticada y examina cookies guardadas.
 - `instagram_login`: Inicio de sesión desatendido mediante formulario web y persistencia atómica en `instagram_storage_state.json`.
-- `instagram_get_profile`: Extrae datos reales de cualquier cuenta pública (handle, nombre, biografía, seguidores, seguidos, posts, foto, enlaces y destacadas).
-- `instagram_get_reels`: Extrae los reels recientes con sus visualizaciones (plays), enlaces y descripciones.
+- `instagram_get_profile`: Extrae datos reales de cualquier cuenta pública (handle, nombre, biografía, seguidores, seguidos, posts, foto, enlaces y destacadas) mediante arquitectura dual (JSON estructurado de Meta + fallback DOM).
+- `instagram_get_reels`: Extrae los reels recientes con sus visualizaciones (plays), enlaces, likes y descripciones.
 - `instagram_audit_live`: Realiza una auditoría en vivo del perfil extrayendo sus datos con Obscura y evaluándolos con la rúbrica oficial de 100 puntos en orden *fix-first*.
 - `instagram_viral_live`: Analiza en vivo los reels de una cuenta o competidor, calcula la mediana real, el factor outlier ($views / mediana$) y clasifica las fórmulas de gancho dominantes.
 
@@ -30,6 +30,12 @@ Servidor FastMCP nativo para Instagram en el ecosistema Antigravity. Combina la 
 - `ig_repurpose_content`: Reutilización de textos largos en 1 Reel, 1 Carrusel y 3 Historias.
 - `ig_plan_week`: Calendario semanal equilibrado de 5 publicaciones y plan de interacción.
 - `ig_audit_metrics`: Diagnóstico forense de métricas estadísticas (separa problemas de gancho, de contenido y de perfil).
+
+### 3. Ingeniería Inversa y Extracción Avanzada (Sinergias REA MCP v6.7.0)
+- `instagram_rea_analyze_bundle`: Desofusca estáticamente bundles JS de Instagram Web mediante REA (`analyze_web_bundle` / `analyze_javascript_application`), extrayendo los `doc_id` vigentes de Relay/GraphQL (`PolarisProfilePostsQuery`, `PolarisUserReelsTabQuery`, etc.) para consultas JSON directas y limpias sin dependencia de clases CSS del DOM.
+- `instagram_rea_inspect_listeners`: Radiografía forense de telemetría y detectores de comportamiento de Meta (`inspect_web_event_listeners`). Inspecciona escuchadores activos en el DOM (scroll, mousemove, blur, resize), calcula la puntuación de riesgo anti-bot y prescribe directivas de evasión para Obscura.
+- `instagram_rea_audit_creative`: Pre-vuelo y certificación binaria/estructural de creatividades (Carruseles 4:5 de 1080x1350 px y Reels 9:16 de 1080x1920 px) mediante `inspect_artifact` e inspección de cabeceras de medios (PNG/JPEG/WebP/MP4), evitando degradación por el algoritmo de compresión de Meta.
+- `instagram_rea_inspect_apk`: Inspección forense de la App Android oficial (`inspect_android_package` / `search_android_classes`), accediendo al catálogo de endpoints privados (`/api/v1/users/{id}/info/`, `/api/v1/clips/user/`) y cabeceras de firma Dalvik (`X-IG-App-ID: 1217981644879628`) para bypass total de muros de login web.
 
 ---
 

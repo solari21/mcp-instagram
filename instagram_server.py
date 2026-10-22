@@ -38,6 +38,12 @@ from engine import (
     audit_post_metrics
 )
 from obscura_instagram import ObscuraInstagramEngine, get_credentials
+from rea_instagram_engine import (
+    rea_analyze_instagram_bundle,
+    rea_inspect_meta_telemetry,
+    rea_audit_creative_asset,
+    rea_inspect_instagram_apk
+)
 
 mcp = FastMCP("instagram")
 
@@ -319,6 +325,74 @@ def ig_audit_metrics(
         sends=sends,
         follows=follows
     )
+
+
+# =====================================================================
+# 3. HERRAMIENTAS DE INGENIERÍA INVERSA Y EXTRACCIÓN AVANZADA (REA MCP)
+# =====================================================================
+
+@mcp.tool()
+def instagram_rea_analyze_bundle(
+    target_id: Optional[str] = None,
+    cdp_endpoint: str = "http://127.0.0.1:9222",
+    bundle_directory: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Desofusca bundles JavaScript de Instagram Web mediante REA MCP (analyze_web_bundle / analyze_javascript_application).
+    Extrae los identificadores doc_id vigentes de consultas Relay/GraphQL (PolarisProfilePostsQuery, PolarisUserReelsTabQuery, etc.)
+    y mapea rutas internas para realizar consultas limpias en formato JSON sin dependencia de clases CSS del DOM.
+    """
+    return rea_analyze_instagram_bundle(
+        target_id=target_id,
+        cdp_endpoint=cdp_endpoint,
+        bundle_directory=bundle_directory
+    )
+
+
+@mcp.tool()
+def instagram_rea_inspect_listeners(
+    target_id: Optional[str] = None,
+    selector: str = "body",
+    cdp_endpoint: str = "http://127.0.0.1:9222"
+) -> Dict[str, Any]:
+    """
+    Radiografía forense de telemetría y detectores de comportamiento de Meta mediante REA MCP (inspect_web_event_listeners).
+    Inspecciona event listeners (scroll, mousemove, blur, resize) registrados en el DOM activo,
+    calcula la puntuación de riesgo anti-bot y prescribe directivas de interacción sigilosa para Obscura.
+    """
+    return rea_inspect_meta_telemetry(
+        target_id=target_id,
+        selector=selector,
+        cdp_endpoint=cdp_endpoint
+    )
+
+
+@mcp.tool()
+def instagram_rea_audit_creative(
+    file_path: str,
+    asset_type: str = "carousel_slide"
+) -> Dict[str, Any]:
+    """
+    Pre-vuelo y certificación binaria/estructural de creatividades para Instagram (Carruseles 4:5 y Reels 9:16).
+    Verifica matemáticamente dimensiones exactas (1080x1350 px en carruseles o 1080x1920 px en Reels), aspect ratio exacto,
+    límites de compresión en bytes y formato de contenedor (JPEG/PNG/MP4), evitando degradación por el algoritmo de Meta.
+    """
+    return rea_audit_creative_asset(
+        file_path=file_path,
+        asset_type=asset_type
+    )
+
+
+@mcp.tool()
+def instagram_rea_inspect_apk(
+    apk_path: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Inspección estática forense de la App Oficial de Instagram Android mediante REA MCP (inspect_android_package / search_android_classes).
+    Extrae endpoints REST privados (/api/v1/users/{id}/info/, /api/v1/clips/user/) y cabeceras oficiales Dalvik/X-IG-App-ID
+    para consultas directas sin muros de login ni checkpoints web.
+    """
+    return rea_inspect_instagram_apk(apk_path=apk_path)
 
 
 if __name__ == "__main__":

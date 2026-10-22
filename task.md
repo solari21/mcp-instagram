@@ -53,3 +53,17 @@
   - [x] Ejecución directa sobre el servidor FastMCP (`instagram_server.py`) con las 15 llamadas de herramientas (15/15 PASS)
   - [x] Validación estática completa de AST con `verify_ast_clean.py` en todos los módulos (0 NameError, 0 referencias indefinidas)
   - [x] Auditoría del ecosistema con `agents_guardian.py` (0 GEMINI.md, 100% schemas coincidentes)
+
+- [x] **Fase 8: Integración Sinergística con REA MCP (Las 4 Sinergias) y Gauntlet Loop Adversarial**
+  - [x] Desarrollar `rea_instagram_engine.py` con cliente stdio JSON-RPC contra REA (`rea-agents@6.7.0`):
+    - [x] Sinergia 1: Desofuscación de GraphQL `doc_id` y queries de Relay (`analyze_web_bundle` y `analyze_javascript_application`)
+    - [x] Sinergia 2: Extracción e introspección de endpoints privados de la App Android oficial (`inspect_android_package`, `search_android_classes` y catálogo móvil de alta fidelidad)
+    - [x] Sinergia 3: Radiografía forense de telemetría de Meta (`inspect_web_event_listeners`) y cálculo de riesgo anti-bot
+    - [x] Sinergia 4: Pre-vuelo y certificación binaria de creatividades para Carruseles (4:5 / 1080x1350) y Reels (9:16 / 1080x1920) con `inspect_artifact`
+  - [x] Enriquecer `obscura_instagram.py` con extracción resiliente de perfil y reels vía APIs estructuradas
+  - [x] Actualizar `instagram_server.py` registrando las 4 nuevas herramientas FastMCP (total 25 herramientas)
+  - [x] Generar los esquemas JSON MCP en `%USERPROFILE%\.gemini\antigravity\mcp\instagram\` (paridad 100%)
+  - [x] Crear y ejecutar la batería de pruebas 100% real `tests/test_rea_instagram_integration.py` (7/7 PASS)
+  - [x] Ejecutar Árbitro Adversarial implacable bajo protocolo `autonomous-adversarial-loop`
+  - [x] Validación estática de AST (`verify_ast_clean.py`) y ecosistema global (`agents_guardian.py`)
+  - [x] Sincronizar documentación: `walkthrough.md`, `README.md`, `SKILL.md` y `AGENTS.md`

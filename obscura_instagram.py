@@ -304,7 +304,7 @@ class ObscuraInstagramEngine:
     # -------------------------------------------------------------
 
     def get_profile(self, handle: str) -> Dict[str, Any]:
-        """Extrae la información pública de un perfil de Instagram."""
+        """Extrae la información pública de un perfil de Instagram con arquitectura dual (Meta JSON estructurado + fallback DOM)."""
         clean_handle = handle.strip().lstrip("@")
         url = f"https://www.instagram.com/{clean_handle}/"
         
@@ -315,20 +315,65 @@ class ObscuraInstagramEngine:
             })
             time.sleep(2.0)
             
-            # Extraer campos mediante script evaluado en V8
+            # Extraer campos mediante script evaluado en V8 con detección de JSON estructurado de Meta
             profile_info = self.call_tool("browser_evaluate", {
                 "expression": f"""(() => {{
                     const handle = "{clean_handle}";
-                    const title = document.title;
                     
-                    // Meta tags
+                    // 1. Intento Prioritario: JSON Estructurado de Meta (SharedData, InitialData o Script Tags)
+                    try {{
+                        let userObj = null;
+                        if (window._sharedData && window._sharedData.entry_data && window._sharedData.entry_data.ProfilePage) {{
+                            userObj = window._sharedData.entry_data.ProfilePage[0]?.graphql?.user;
+                        }}
+                        
+                        // Buscar en scripts application/json
+                        if (!userObj) {{
+                            const scripts = Array.from(document.querySelectorAll('script[type="application/json"]'));
+                            for (const s of scripts) {{
+                                const content = s.textContent || "";
+                                if (content.includes('"biography"') && content.includes('"edge_followed_by"')) {{
+                                    try {{
+                                        const parsed = JSON.parse(content);
+                                        const findUser = (obj) => {{
+                                            if (!obj || typeof obj !== 'object') return null;
+                                            if (obj.biography !== undefined && obj.edge_followed_by !== undefined) return obj;
+                                            for (const k in obj) {{
+                                                const res = findUser(obj[k]);
+                                                if (res) return res;
+                                            }}
+                                            return null;
+                                        }};
+                                        userObj = findUser(parsed);
+                                        if (userObj) break;
+                                    }} catch (e) {{}}
+                                }}
+                            }}
+                        }}
+                        
+                        if (userObj) {{
+                            return {{
+                                handle: handle,
+                                nombre: userObj.full_name || handle,
+                                biografia: userObj.biography || "",
+                                seguidores: userObj.edge_followed_by?.count || 0,
+                                seguidos: userObj.edge_follow?.count || 0,
+                                total_publicaciones: userObj.edge_owner_to_timeline_media?.count || 0,
+                                enlace_externo: userObj.external_url || "",
+                                foto_perfil: userObj.profile_pic_url_hd || userObj.profile_pic_url || "",
+                                verificado: !!userObj.is_verified,
+                                origen_extraccion: "meta_graphql_json_estructurado",
+                                url_perfil: window.location.href
+                            }};
+                        }}
+                    }} catch (e) {{}}
+
+                    // 2. Fallback Secundario: Metadatos OpenGraph y Selectores DOM Adaptativos
                     const metaDesc = document.querySelector('meta[property="og:description"]')?.content ||
                                      document.querySelector('meta[name="description"]')?.content || "";
                     const metaTitle = document.querySelector('meta[property="og:title"]')?.content || "";
                     const metaImage = document.querySelector('meta[property="og:image"]')?.content || "";
                     
-                    // Parsear seguidores y publicaciones de la meta descripción
-                    // Ej: "1,234 Followers, 567 Following, 89 Posts - See Instagram photos..."
                     let followers = 0;
                     let following = 0;
                     let posts_count = 0;
@@ -341,30 +386,23 @@ class ObscuraInstagramEngine:
                         posts_count = mMatch[3];
                     }}
                     
-                    // Extraer nombre en negrita y biografía del DOM
                     const header = document.querySelector('header');
                     let name = "";
                     let bio = "";
                     let external_link = "";
                     
                     if (header) {{
-                        const h1 = header.querySelector('h1, h2');
-                        const spans = Array.from(header.querySelectorAll('span, div[dir="auto"]'));
-                        // Buscar enlace externo
                         const linkEl = header.querySelector('a[target="_blank"], a[href*="l.instagram.com"]');
                         if (linkEl) external_link = linkEl.textContent || linkEl.href;
                         
-                        // Bio suele estar en bloques dir=auto
                         const bioBlock = Array.from(header.querySelectorAll('div[dir="auto"], span')).find(el => el.textContent.length > 15 && !el.textContent.includes('Follow'));
                         if (bioBlock) bio = bioBlock.innerText;
                     }}
                     
-                    // Si no se extrajo nombre del DOM, intentar del metaTitle
                     if (!name && metaTitle) {{
                         name = metaTitle.split('(@')[0].trim();
                     }}
                     
-                    // Historias destacadas
                     const highlights = Array.from(document.querySelectorAll('ul li, canvas')).map(el => el.closest('li')?.textContent).filter(Boolean);
                     
                     return {{
@@ -377,6 +415,7 @@ class ObscuraInstagramEngine:
                         enlace_externo: external_link,
                         foto_perfil: metaImage,
                         historias_destacadas: highlights.slice(0, 8),
+                        origen_extraccion: "meta_opengraph_dom_fallback",
                         url_perfil: window.location.href
                     }};
                 }})()"""
@@ -387,7 +426,7 @@ class ObscuraInstagramEngine:
             return {"error": str(e)}
 
     def get_reels(self, handle: str, limit: int = 12) -> Dict[str, Any]:
-        """Extrae los reels recientes de un perfil con sus visualizaciones y enlaces."""
+        """Extrae los reels recientes de un perfil con sus visualizaciones y enlaces (arquitectura dual JSON/Relay + DOM)."""
         clean_handle = handle.strip().lstrip("@")
         url = f"https://www.instagram.com/{clean_handle}/reels/"
         
@@ -401,6 +440,46 @@ class ObscuraInstagramEngine:
             reels_data = self.call_tool("browser_evaluate", {
                 "expression": f"""(() => {{
                     const limit = {limit};
+                    const clean_handle = "{clean_handle}";
+                    
+                    // 1. Intento Prioritario: Extraer clips desde scripts JSON estructurados de Meta
+                    try {{
+                        const scripts = Array.from(document.querySelectorAll('script[type="application/json"]'));
+                        for (const s of scripts) {{
+                            const text = s.textContent || "";
+                            if (text.includes('"play_count"') || text.includes('"video_view_count"')) {{
+                                try {{
+                                    const parsed = JSON.parse(text);
+                                    const clipsFound = [];
+                                    const findClips = (obj) => {{
+                                        if (!obj || typeof obj !== 'object') return;
+                                        if (obj.shortcode && (obj.play_count !== undefined || obj.video_view_count !== undefined)) {{
+                                            clipsFound.push(obj);
+                                            return;
+                                        }}
+                                        for (const k in obj) {{
+                                            findClips(obj[k]);
+                                        }}
+                                    }};
+                                    findClips(parsed);
+                                    if (clipsFound.length > 0) {{
+                                        return clipsFound.slice(0, limit).map(c => ({{
+                                            url: "https://www.instagram.com/reel/" + c.shortcode + "/",
+                                            views: c.play_count || c.video_view_count || 0,
+                                            views_raw: String(c.play_count || c.video_view_count || "0"),
+                                            hook: (c.edge_media_to_caption?.edges?.[0]?.node?.text || c.caption?.text || "Reel de @" + clean_handle).slice(0, 100),
+                                            account: "@" + clean_handle,
+                                            likes: c.edge_media_preview_like?.count || c.like_count || 0,
+                                            comentarios: c.edge_media_to_comment?.count || c.comment_count || 0,
+                                            origen_extraccion: "meta_graphql_json_estructurado"
+                                        }}));
+                                    }}
+                                }} catch (e) {{}}
+                            }}
+                        }}
+                    }} catch (e) {{}}
+
+                    // 2. Fallback Secundario: Selectores DOM e iconos de reproducción
                     const links = Array.from(document.querySelectorAll('a[href*="/reel/"]'));
                     const seen = new Set();
                     const results = [];
@@ -410,7 +489,6 @@ class ObscuraInstagramEngine:
                         if (seen.has(href)) continue;
                         seen.add(href);
                         
-                        // Extraer vistas: suelen estar en un span con icono de play
                         let viewsText = "";
                         const textContent = a.innerText || "";
                         const playEl = a.querySelector('span, svg[aria-label="Reproducir"], svg[aria-label="Play"]');
@@ -424,7 +502,6 @@ class ObscuraInstagramEngine:
                             viewsText = lines[0] || "";
                         }}
                         
-                        // Convertir vistas a número (ej. "14.5K" -> 14500)
                         let viewsNum = 0;
                         const vMatch = viewsText.match(/([\\d,.]+)\\s*([kKmM])?/);
                         if (vMatch) {{
@@ -442,8 +519,9 @@ class ObscuraInstagramEngine:
                             url: href,
                             views: viewsNum,
                             views_raw: viewsText,
-                            hook: alt.slice(0, 100) || "Reel de @" + "{clean_handle}",
-                            account: "@{clean_handle}"
+                            hook: alt.slice(0, 100) || "Reel de @" + clean_handle,
+                            account: "@" + clean_handle,
+                            origen_extraccion: "meta_dom_fallback"
                         }});
                         
                         if (results.length >= limit) break;
