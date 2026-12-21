@@ -9,8 +9,7 @@ import statistics
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-HERE = Path(__file__).parent.resolve()
-DATA_DIR = HERE.parent / "data"
+from ._paths import DATA_DIR
 HOOKS_FILE = DATA_DIR / "hooks.json"
 
 WORD_RE = re.compile(r"[A-Za-z0-9$€%'’-]+")

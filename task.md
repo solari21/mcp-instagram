@@ -21,7 +21,7 @@
     - `strategy_planner.py`: Carruseles 1080x1350, historias diarias, secuencias DM, comentarios de valor, triaje de respuestas, reutilización semanal y calendario
 
 - [x] **Fase 3: Integración con Obscura Stealth Browser**
-  - [x] Configuración segura de credenciales `credentials.json` (user: solari21 / pass: ***)
+  - [x] Configuración segura de credenciales `credentials.json` (user: `***` / pass: `***`)
   - [x] Implementar `obscura_instagram.py`:
     - Conexión stdio JSON-RPC a `obscura.exe --stealth mcp`
     - Gestión y persistencia de sesión (`instagram_storage_state.json`)
@@ -41,7 +41,7 @@
   - [x] Comprobar que no hay stubs ni placeholders (código de producción completo)
 
 - [x] **Fase 6: Gobernanza, Skill Global y Cierre**
-  - [x] Crear skill global `C:\Users\solari21.SOLARI21PC\.gemini\config\skills\instagram-automation\SKILL.md` (< 400 caracteres en descripción)
+  - [x] Crear skill global `%USERPROFILE%\.gemini\config\skills\instagram-automation\SKILL.md` (< 400 caracteres en descripción)
   - [x] Registrar en Sección V de `AGENTS.md` (Margen libre: 299 Bytes, < 24.000 B CRLF)
   - [x] Validar con `agents_guardian.py` (0 errores críticos, 0 GEMINI.md, 100% AST limpio)
   - [x] Subsanar incidente en repo hermano (`telegram-ai-summary-template`: error en `if:` con secrets)
@@ -67,3 +67,45 @@
   - [x] Ejecutar Árbitro Adversarial implacable bajo protocolo `autonomous-adversarial-loop`
   - [x] Validación estática de AST (`verify_ast_clean.py`) y ecosistema global (`agents_guardian.py`)
   - [x] Sincronizar documentación: `walkthrough.md`, `README.md`, `SKILL.md` y `AGENTS.md`
+
+
+- [x] **Fase 9: Integración de Producción de Vídeo Corto por Lotes (Hypit - 2026-12-02)**
+  - [x] Crear Skill Global `hypit-video-cloning` (`~/.gemini/config/skills/hypit-video-cloning/SKILL.md`) para descomposición SVML anclada a palabras y generación de variantes Reels/Shorts
+  - [x] Vincular flujo con `instagram-automation` (`instagram_viral_live`, `ig_hook_score`, `ig_beats_sheet`, `ig_humanize` y certificación 9:16 con `instagram_rea_audit_creative`)
+  - [x] Registrar entrada 28 en Sección V de `AGENTS.md`
+
+- [x] **Integración Auditoría Ofensiva `strix-security-audit` (2026-12-02)**
+  - [x] Registrada skill global bajo demanda (`strix-security-audit`) sin dependencia de Docker Desktop en Windows
+  - [x] Flujo dual pre-release: análisis local (`verify_ast_clean.py`, `uvx bandit`/`pip-audit`, `Obscura`/`REA`) + Strix completo opcional en GitHub Actions (`ubuntu-latest`)
+
+- [x] **Fase 10: Motor de Vídeo Local Gratuito — Reel `DhNtj38Nr9C` (2026-12-21)**
+  - [x] Extracción y transcripción completa del reel `https://www.instagram.com/reel/DhNtj38Nr9C/` (`@diegoeldemarketing`)
+  - [x] Instalación de herramientas gratuitas reales: `FFmpeg/FFprobe 9.1` (`Gyan.FFmpeg` vía winget), `HyperFrames 0.10.59` (`npx`, telemetría desactivada), `edge-tts 7.4.2` y `faster-whisper 1.2.1` (en `.venv-video` Python 3.12)
+  - [x] Creación de estructura `video_studio/` (`raw_videos/`, `style_reference/`, `exports/`, `projects/`)
+  - [x] Implementación de `engine/video_engine.py` y exportación en `engine/__init__.py`
+  - [x] Registro de 7 nuevas herramientas FastMCP (`ig_video_doctor`, `ig_video_init_studio`, `ig_video_analyze_style`, `ig_video_generate_voiceover`, `ig_video_transcribe`, `ig_video_build_reel`, `ig_video_render_reel`) en `instagram_server.py`
+  - [x] Corrección de `asset_type="reel_video"` en llamada a `rea_audit_creative_asset()`
+  - [x] Batería real end-to-end `tests/test_video_engine.py` (6/6 PASS en 24.383 s, 0 mocks, `lint_rc=0`, `rea_certified=True`, cobertura temporal 92.5%)
+  - [x] Auditoría Gauntlet Loop con Árbitro Adversarial independiente (3 rondas -> **APROBADO**)
+  - [x] Validación AST limpia (`verify_ast_clean.py`) y sincronización documental (`README.md`, `task.md`, `walkthrough.md`, `GUIA_USO.md`)
+  - [x] Actualización completa de `GUIA_USO.md` a las 35 herramientas (5 bloques, 5 ejemplos prácticos y sinergia con `MCP ElevenLabs`)
+  - [x] Capa gratuita local (`elevenlabs_local_fallback.py`: Edge TTS + Whisper local) integrada en `MCP ElevenLabs` con 4 nuevas tools (`elevenlabs_local_*`), 7/7 tests reales (`8.490 s`) y dictamen **APROBADO** del Árbitro Adversarial (2 rondas)
+
+- [x] **Fase 12: Extensión Transversal a `MCP Linkedin`, `MCP Telegram` y `DOSA - Moodle` (2026-12-21)**
+  - [x] Creado cliente stdlib multi-intérprete `MCP ElevenLabs/elevenlabs_local_client.py` (con `CREATE_NO_WINDOW`, sin `python -c`, sin duplicar dependencias)
+  - [x] `MCP Linkedin/linkedin_server.py`: añadidas `linkedin_generate_voice_local`, `linkedin_build_video_pill` (prefijo `linkedin-`) y `linkedin_render_video_pill`
+  - [x] `MCP Telegram/telegram_server.py`: añadidas `telegram_transcribe_voice_local` (`output_stem`/`allow_external`) y `telegram_generate_voice_reply_local` (`pitch`)
+  - [x] `DOSA - Moodle/moodle_server.py`: extraídos helpers de módulo y añadidas `moodle_generate_podcast_local`, `moodle_transcribe_class_audio_local`, `moodle_build_video_pill_local` (prefijo `moodle-`, `hook_text`) y `moodle_render_video_pill_local`
+  - [x] Suite real `MCP ElevenLabs/tests/test_cross_project_local_media.py`: **5/5 PASS en 24.267 s** (Python 3.14, 0 mocks, render MP4 real `linkedin_render_video_pill` + `rea_certified=True`, rutas de error y `tearDownClass`)
+  - [x] Auditoría Gauntlet Loop transversal (2 rondas -> **APROBADO**)
+
+- [x] **Fase 13: Publicación Open-Source en GitHub (`solari21/mcp-instagram` v1.0.0) — 2026-12-21**
+  - [x] Sanitización de rutas, credenciales y handles (`obscura_instagram.py`, `interactive_instagram_login.py`, `templates/voice.md`, `GUIA_USO.md`, `task.md`, `walkthrough.md`)
+  - [x] Degradación elegante (`standalone: True`) en las 3 tools opcionales de ElevenLabs y punto de entrada CLI `main()` (`mcp-instagram`)
+  - [x] Helper portable de recursos `engine/_paths.py` compatible con código fuente y paquetes `.whl`
+  - [x] Diagramas editoriales SVG/PNG en `assets/` (`infografia_mcp_instagram`, `diagrama_flujo_mcp_instagram`)
+  - [x] Empaquetado y CI/CD (`pyproject.toml`, `MANIFEST.in`, `LICENSE`, `.env.example`, `install.bat`, `install.sh`, `TODO.md`, `.github/workflows/ci.yml`, `publish_package.yml`, `.github/scripts/resolve_version.py`)
+  - [x] Documentación bilingüe paritaria (`README.md` y `README_EN.md`) + `GUIA_USO.md`
+  - [x] Build de binarios (`dist/mcp_instagram-1.0.0-py3-none-any.whl` y `.tar.gz`), pruebas en venv aislado (`WHEEL_SMOKE_PASS`, 35 tools, `mcp-instagram.exe`), `test_15_strategic_tools.py` (15/15 PASS), `test_rea_instagram_integration.py` (7/7 PASS) y AST limpio
+  - [x] Auditoría Gauntlet Loop con Árbitro Adversarial desacoplado (2 rondas -> **APROBADO**, `TOTAL_HITS=0`)
+  - [x] Repositorio público `solari21/mcp-instagram`, topics, Projects V2 #3 (`https://github.com/users/solari21/projects/3`) y Release oficial `v1.0.0`

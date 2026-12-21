@@ -8,8 +8,7 @@ import re
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-HERE = Path(__file__).parent.resolve()
-DATA_DIR = HERE.parent / "data"
+from ._paths import DATA_DIR
 RUBRIC_FILE = DATA_DIR / "rubric.json"
 
 

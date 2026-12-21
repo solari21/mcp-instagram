@@ -2,11 +2,37 @@
 credentials.json
 *credentials*.json
 *storage_state*.json
-*.env
+instagram_login_success.txt
+.env
+.env.*
+!*.env.example
+*.session
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entornos virtuales y caches
+.venv/
+.venv-video/
 __pycache__/
 *.pyc
+*.pyo
 scratch/
 dist/
 build/
 *.egg-info/
 _upstream_repo/
+
+# Datos pesados y renders locales del estudio de video / audio
+video_studio/raw_videos/
+video_studio/style_reference/
+video_studio/exports/
+video_studio/projects/
+video_studio/style_profile.json
+video_studio/style_guide.md
+elevenlabs_io/inbox/*
+elevenlabs_io/outbox/*
+!elevenlabs_io/README.md

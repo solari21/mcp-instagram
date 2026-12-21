@@ -1,56 +1,187 @@
-# MCP Instagram & Suite Estratégica (Antigravity)
+# 🚀 MCP Instagram: Servidor Profesional de Contexto de Modelo (MCP)
 
-Servidor FastMCP nativo para Instagram en el ecosistema Antigravity. Combina la navegación y extracción web ultraligera y sigilosa con **Obscura Stealth** (~25 MB RAM, JA3/JA4 TLS impersonation, anti-bot evasion y persistencia de cookies), el motor algorítmico adaptado de las **13 skills canónicas** de Instagram (ganchos, beat sheet, feed linter, humanizador anti-IA, rúbrica de 100 puntos y planificación estratégica) y el motor de ingeniería inversa forense **REA MCP (`rea-agents@6.7.0`)** para extracción estructurada directa por GraphQL, API móvil oficial Android y certificación pre-vuelo de assets.
+<p align="left">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg?logo=python&logoColor=white" alt="Python" height="20"></a>
+  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP%20SDK-FastMCP-8A2BE2.svg" alt="MCP SDK" height="20"></a>
+  <a href="https://github.com/solari21/mcp-instagram/releases"><img src="https://img.shields.io/github/v/release/solari21/mcp-instagram?logo=github&color=blue" alt="GitHub Release" height="20"></a>
+  <a href="https://github.com/users/solari21/projects/3"><img src="https://img.shields.io/badge/Roadmap-Projects%20V2-orange?logo=github" alt="Roadmap Projects V2" height="20"></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" height="20"></a>
+  <a href="https://github.com/solari21/mcp-instagram/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" height="20"></a>
+</p>
 
----
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-Activo-orange?style=for-the-badge&logo=readme&logoColor=white" alt="Versión en Español" /></a>
+  &nbsp;&nbsp;
+  <a href="README_EN.md"><img src="https://img.shields.io/badge/English-Switch-blue?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Switch to English" /></a>
+</p>
 
-## 🚀 Capacidades y Herramientas (25 Tools FastMCP)
+**MCP Instagram** es un servidor open-source construido sobre el **Model Context Protocol (MCP)** y **FastMCP** (compatible con SDK 1.x y 2.x). Reúne en un único servidor **35 herramientas** para estrategia editorial, auditoría en vivo con **Obscura Stealth**, ingeniería inversa defensiva con **REA (`rea-agents@6.7.0`)**, puente opcional de audio con **ElevenLabs** y un **motor local gratuito (0 €)** de producción de Reels 9:16 con **HyperFrames + FFmpeg + Whisper + Edge TTS**.
 
-### 1. Extracción y Navegación Sigilosa en Vivo (Obscura Stealth Engine)
-- `instagram_check_session`: Comprueba si la sesión activa de Instagram está autenticada y examina cookies guardadas.
-- `instagram_login`: Inicio de sesión desatendido mediante formulario web y persistencia atómica en `instagram_storage_state.json`.
-- `instagram_get_profile`: Extrae datos reales de cualquier cuenta pública (handle, nombre, biografía, seguidores, seguidos, posts, foto, enlaces y destacadas) mediante arquitectura dual (JSON estructurado de Meta + fallback DOM).
-- `instagram_get_reels`: Extrae los reels recientes con sus visualizaciones (plays), enlaces, likes y descripciones.
-- `instagram_audit_live`: Realiza una auditoría en vivo del perfil extrayendo sus datos con Obscura y evaluándolos con la rúbrica oficial de 100 puntos en orden *fix-first*.
-- `instagram_viral_live`: Analiza en vivo los reels de una cuenta o competidor, calcula la mediana real, el factor outlier ($views / mediana$) y clasifica las fórmulas de gancho dominantes.
+A diferencia de scripts opacos orientados al scraping masivo, **MCP Instagram** sigue una filosofía estricta de **Human-in-the-Loop (HITL)**: analiza, puntúa, humaniza, monta y certifica cada pieza, dejando siempre la publicación final y las conversaciones en manos del usuario.
 
-### 2. Suite Estratégica y Creación de Contenido (Las 13 Skills)
-- `ig_hook_score`: Puntuación de 0 a 100 del gancho de un Reel según 5 pruebas empíricas (duración <3s, datos concretos, conflicto, carga frontal, audiencia) y clasificación contra 26 fórmulas virales.
-- `ig_beats_sheet`: Desglose temporizado del guion de un Reel según ritmo de habla (WPM), sugerencia de textos en pantalla (<6 palabras) y alertas de retención (>4s por beat, ganchos largos, detección de bucles).
-- `ig_caption_lint`: Linter del texto de publicación con previsualización en caja del feed de 125 caracteres, comprobación del tope oficial de 5 hashtags (Meta dic 2025), enlaces no clicables y llamadas a la acción únicas.
-- `ig_humanize`: Eliminación de huellas mecánicas de IA en 3 pasadas (caracteres invisibles unicode, tipografía recta, y léxico de clichés en español e inglés).
-- `ig_detect_ai`: Panel de 5 pruebas heurísticas (burstiness, especificidad, densidad de clichés, huella tipográfica y voz) con puntuación humana 0-100.
-- `ig_swipe_analyze`: Compilador de Swipe File por múltiplo outlier sobre la mediana de la cuenta.
-- `ig_profile_score`: Evaluación manual de perfil contra la rúbrica de 12 partes y 100 puntos.
-- `ig_carousel_planner`: Planificador lámina a lámina de carruseles 1080x1350 px (4:5) de 6 a 10 diapositivas.
-- `ig_story_sequence`: Secuencia diaria de 3 a 5 historias con stickers interactivos y embudo a mensaje privado (DM).
-- `ig_dm_sequence`: Secuencia ética de 4 mensajes privados (entrega de palabra clave, apertura, propuesta y 2 seguimientos).
-- `ig_comment_generator`: 9 marcos de comentarios con opinión real para los 20 min de interacción diaria.
-- `ig_reply_triage`: Clasificación y redacción priorizada de respuestas a comentarios (Keyword, Lead, Pregunta, Aporte, Apoyo, Ruido).
-- `ig_repurpose_content`: Reutilización de textos largos en 1 Reel, 1 Carrusel y 3 Historias.
-- `ig_plan_week`: Calendario semanal equilibrado de 5 publicaciones y plan de interacción.
-- `ig_audit_metrics`: Diagnóstico forense de métricas estadísticas (separa problemas de gancho, de contenido y de perfil).
-
-### 3. Ingeniería Inversa y Extracción Avanzada (Sinergias REA MCP v6.7.0)
-- `instagram_rea_analyze_bundle`: Desofusca estáticamente bundles JS de Instagram Web mediante REA (`analyze_web_bundle` / `analyze_javascript_application`), extrayendo los `doc_id` vigentes de Relay/GraphQL (`PolarisProfilePostsQuery`, `PolarisUserReelsTabQuery`, etc.) para consultas JSON directas y limpias sin dependencia de clases CSS del DOM.
-- `instagram_rea_inspect_listeners`: Radiografía forense de telemetría y detectores de comportamiento de Meta (`inspect_web_event_listeners`). Inspecciona escuchadores activos en el DOM (scroll, mousemove, blur, resize), calcula la puntuación de riesgo anti-bot y prescribe directivas de evasión para Obscura.
-- `instagram_rea_audit_creative`: Pre-vuelo y certificación binaria/estructural de creatividades (Carruseles 4:5 de 1080x1350 px y Reels 9:16 de 1080x1920 px) mediante `inspect_artifact` e inspección de cabeceras de medios (PNG/JPEG/WebP/MP4), evitando degradación por el algoritmo de compresión de Meta.
-- `instagram_rea_inspect_apk`: Inspección forense de la App Android oficial (`inspect_android_package` / `search_android_classes`), accediendo al catálogo de endpoints privados (`/api/v1/users/{id}/info/`, `/api/v1/clips/user/`) y cabeceras de firma Dalvik (`X-IG-App-ID: 1217981644879628`) para bypass total de muros de login web.
+> [!TIP]
+> **Manual Operativo Completo**: Para consultar ejemplos prácticos, tablas de referencia y flujos semanales para las 35 herramientas, revisa la **[Guía Operativa de Uso (GUIA_USO.md)](./GUIA_USO.md)**.
 
 ---
 
-## 🛠️ Instalación y Registro MCP
+## 🌟 ¿Por qué MCP Instagram? (Comparativa)
 
-Registrado en `%USERPROFILE%\.gemini\config\mcp_config.json`:
+| Característica / Capacidad | Scripts básicos de scraping | Skills sueltas sin servidor | 🚀 **MCP Instagram (Este Proyecto)** |
+|---|:---:|:---:|:---:|
+| **Herramientas MCP Integradas** | 1–3 | 0 (prompts sueltos) | **35 herramientas tipadas en FastMCP** |
+| **Navegación & Extracción en Vivo** | ❌ Frágil / Chrome pesado | ❌ Sin conexión real | ✅ **Obscura Stealth (~25 MB RAM, JA3/JA4 + fallback dual JSON/DOM)** |
+| **Suite Estratégica (13 Skills)** | ❌ No | ⚠️ Manual, solo inglés | ✅ **Bilingüe ES/EN (26 fórmulas de gancho, Beat Sheet, rúbrica /100)** |
+| **Filtro Anti-IA Local (0 €)** | ❌ No | ⚠️ Genérico | ✅ **3 pasadas + panel de 5 pruebas (burstiness, slop ES/EN, voz)** |
+| **Linter de Feed Meta Dic 2025** | ❌ No | ❌ No | ✅ **Corte 125 car + tope oficial de 5 hashtags** |
+| **Ingeniería Inversa & Pre-vuelo REA** | ❌ CSS frágil | ❌ No | ✅ **Relay GraphQL `doc_id`, catálogo Android, telemetría y auditoría 4:5/9:16** |
+| **Producción de Reels 9:16 Local (0 €)** | ❌ No | ❌ No | ✅ **HyperFrames + FFmpeg + Whisper + Edge TTS con `lint` y certificación** |
+| **Empaquetado & Descarga Directa** | ❌ Clonar y parchear | ❌ No | ✅ **Wheel (`.whl`), tarball (`.tar.gz`) y CI/CD en GitHub Releases** |
+
+---
+
+## 🏛️ Arquitectura del Sistema (5 Capas)
+
+El servidor está desacoplado en cinco capas modulares para separar los clientes MCP, el enrutado FastMCP, los cuatro bloques de capacidades y la persistencia local de sesiones y recursos:
+
+<p align="center">
+  <img src="assets/infografia_mcp_instagram.png" alt="Arquitectura Modular de 5 Capas de MCP Instagram" width="850">
+</p>
+
+---
+
+## 🔄 Diagrama de Flujo Operativo (End-to-End)
+
+Secuencia operativa desde la detección de *outliers* en vivo hasta la exportación de un MP4 vertical `1080×1920` certificado y un *copy* listo para publicar:
+
+<p align="center">
+  <img src="assets/diagrama_flujo_mcp_instagram.png" alt="Flujo Operativo End-to-End MCP Instagram" width="850">
+</p>
+
+---
+
+## 🛠️ Catálogo Completo de Herramientas (35 Herramientas)
+
+### Bloque 1 · Navegación y Extracción en Vivo (Obscura Stealth — 6 tools)
+* `instagram_check_session`: Comprueba si la sesión activa sigue autenticada e inspecciona cookies guardadas.
+* `instagram_login`: Inicio de sesión desatendido con persistencia en `instagram_storage_state.json`.
+* `instagram_get_profile`: Extrae datos públicos de un perfil (nombre, bio, seguidores, seguidos, posts, enlaces) con arquitectura dual (JSON estructurado + fallback DOM).
+* `instagram_get_reels`: Extrae reels recientes con visualizaciones (*plays*), enlaces, likes y descripciones.
+* `instagram_audit_live`: Combina extracción real con la rúbrica oficial de 100 puntos en orden *fix-first*.
+* `instagram_viral_live`: Calcula la mediana real de una cuenta, el factor *outlier* (`views / mediana`) y clasifica las fórmulas dominantes.
+
+### Bloque 2 · Suite Estratégica de Contenido (Las 13 Skills — 15 tools)
+* `ig_hook_score`: Evalúa ganchos (0–100) con 5 pruebas empíricas y 26 fórmulas virales bilingües ES/EN.
+* `ig_beats_sheet`: Temporiza el guion a WPM con textos en pantalla (<6 palabras) y alertas de retención (>4 s por beat, detección de bucles).
+* `ig_caption_lint`: Previsualiza el corte de 125 caracteres del feed y valida el tope oficial de 5 hashtags (Meta dic 2025).
+* `ig_humanize`: Limpia huellas de IA en 3 pasadas (caracteres unicode invisibles, tipografía recta y clichés ES/EN).
+* `ig_detect_ai`: Panel de 5 pruebas heurísticas (burstiness, especificidad, densidad de clichés, huella y voz, 0–100).
+* `ig_swipe_analyze`: Compilador de *Swipe File* ordenado por múltiplo *outlier* sobre la mediana.
+* `ig_profile_score`: Evaluación manual de perfil (12 criterios / 100 pts) con propuesta SEO de Nombre y Bio.
+* `ig_carousel_planner`: Planificación lámina a lámina de carruseles `1080×1350` (4:5) de 6 a 10 diapositivas.
+* `ig_story_sequence`: Arco diario de 3–5 historias con stickers interactivos y embudo hacia DM.
+* `ig_dm_sequence`: Secuencia ética de 4 mensajes privados (entrega, apertura y 2 seguimientos espaciados).
+* `ig_comment_generator`: 9 marcos de comentarios con opinión real y datos concretos.
+* `ig_reply_triage`: Triaje de respuestas en 6 categorías (`KEYWORD_LEAD`, `QUESTION`, `SUBSTANCE`, `SUPPORT`, `NOISE`).
+* `ig_repurpose_content`: Convierte textos largos en 1 Reel, 1 Carrusel y 3 Historias estructuradas.
+* `ig_plan_week`: Calendario equilibrado de 5 publicaciones semanales + bloque diario de 20 min de interacción.
+* `ig_audit_metrics`: Diagnóstico diferencial que separa fallos de gancho, de contenido y de perfil.
+
+### Bloque 3 · Ingeniería Inversa y Pre-vuelo Binario (REA MCP v6.7.0 — 4 tools)
+* `instagram_rea_analyze_bundle`: Desofusca bundles JS de Instagram Web para extraer `doc_id` vigentes de Relay/GraphQL sin depender de clases CSS.
+* `instagram_rea_inspect_listeners`: Radiografía *event listeners* de telemetría en el DOM y prescribe directivas de evasión para Obscura.
+* `instagram_rea_audit_creative`: Inspección binaria de cabeceras (PNG/JPEG/WebP/MP4) certificando relación de aspecto (`4:5`, `9:16`) y peso antes de publicar.
+* `instagram_rea_inspect_apk`: Inspección estática de APKs Android y catálogo de endpoints REST privados (`/api/v1/users/{id}/info/`, cabeceras Dalvik).
+
+### Bloque 4 · Puente Transversal ElevenLabs (Opcional — 3 tools)
+* `instagram_prepare_elevenlabs_audio`: Limpia y segmenta un guion para ElevenLabs, estima créditos y guarda el JSON en `elevenlabs_io/inbox/`.
+* `instagram_stage_audio_for_elevenlabs`: Crea un hardlink NTFS (0 bytes extra) o copia segura hacia `ELEVENLABS_BRIDGE_DIR`.
+* `instagram_list_elevenlabs_assets`: Lista guiones y audios disponibles en `elevenlabs_io/{inbox,outbox}`.
+
+### Bloque 5 · Motor de Vídeo Local Gratuito (0 € — 7 tools)
+* `ig_video_doctor`: Verifica disponibilidad y versiones reales de HyperFrames, FFmpeg/FFprobe, Whisper (`faster-whisper`) y Edge TTS.
+* `ig_video_init_studio`: Crea la estructura idempotente `video_studio/{raw_videos,style_reference,exports,projects}/`.
+* `ig_video_analyze_style`: Analiza reels de `style_reference/` (8 fotogramas para paleta/tema real, cortes FFmpeg y loudness LUFS) y genera `style_profile.json` + `style_guide.md`.
+* `ig_video_generate_voiceover`: Genera locución neuronal gratuita en MP3 con Edge TTS (`es-ES-AlvaroNeural`, `es-ES-ElviraNeural`, etc.).
+* `ig_video_transcribe`: Transcribe audio/vídeo offline con `faster-whisper` y marcas por palabra (`.json` y `.srt`).
+* `ig_video_build_reel`: Flujo de **1 solo prompt** (acepta guion para Edge TTS o `audio_path` propio/ElevenLabs) que construye un proyecto HyperFrames 9:16 con subtítulos palabra a palabra y contraste adaptativo.
+* `ig_video_render_reel`: Ejecuta `hyperframes lint` + `hyperframes render` a MP4 `1080×1920`, asegura pista de audio con FFmpeg y certifica el resultado con `rea_audit_creative_asset(asset_type="reel_video")`.
+
+---
+
+## 📦 Descarga e Instalación
+
+### Opción 1 · Instalación directa desde Binario Precompilado (`.whl`) — Recomendada
+
+Descarga el paquete oficial desde [**GitHub Releases**](https://github.com/solari21/mcp-instagram/releases) o instálalo en una sola línea:
+
+```bash
+pip install https://github.com/solari21/mcp-instagram/releases/download/v1.0.0/mcp_instagram-1.0.0-py3-none-any.whl
+```
+
+Extras opcionales:
+```bash
+# Asistente interactivo 2FA (Playwright)
+pip install "mcp-instagram[interactive] @ https://github.com/solari21/mcp-instagram/releases/download/v1.0.0/mcp_instagram-1.0.0-py3-none-any.whl"
+playwright install chromium
+
+# Motor de vídeo local gratuito (Edge TTS + Whisper)
+pip install "mcp-instagram[video] @ https://github.com/solari21/mcp-instagram/releases/download/v1.0.0/mcp_instagram-1.0.0-py3-none-any.whl"
+```
+
+### Opción 2 · Instalación desde Código Fuente (Instalador Asistido)
+
+```bash
+git clone https://github.com/solari21/mcp-instagram.git
+cd mcp-instagram
+```
+
+* **Windows**: Ejecuta `install.bat`
+* **Linux / macOS**: Ejecuta `chmod +x install.sh && ./install.sh`
+
+### Configuración de Variables de Entorno
+
+Copia `.env.example` a `.env` (ignorado por Git):
+
+```env
+# Opcional: solo si utilizas extracción autenticada o asistente 2FA
+INSTAGRAM_USER="tu_usuario"
+INSTAGRAM_PASS="tu_password_seguro"
+INSTAGRAM_CREDS_FILE="./credentials.json"
+INSTAGRAM_STORAGE_STATE_FILE="./instagram_storage_state.json"
+
+# Opcional: rutas a motores externos
+OBSCURA_BIN_PATH="C:\ruta\a\obscura.exe"
+ELEVENLABS_BRIDGE_DIR="C:\ruta\a\MCP ElevenLabs"
+```
+
+---
+
+## 🔌 Integración con Clientes MCP
+
+### 1. Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "instagram": {
+      "command": "mcp-instagram",
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}
+```
+
+### 2. Antigravity / Cursor / Cline (`mcp_config.json`)
 
 ```json
 {
   "mcpServers": {
     "instagram": {
       "command": "python",
-      "args": [
-        "C:\\Users\\solari21.SOLARI21PC\\Antigravity Projects\\MCP Instagram\\instagram_server.py"
-      ],
+      "args": ["-m", "instagram_server"],
       "env": {
         "PYTHONIOENCODING": "utf-8",
         "PYTHONUTF8": "1"
@@ -62,15 +193,64 @@ Registrado en `%USERPROFILE%\.gemini\config\mcp_config.json`:
 
 ---
 
-## 🔒 Credenciales y Sesión Segura
+## 🔄 Integración Continua y Distribución (CI/CD)
 
-- Las credenciales residen en `credentials.json` (ignorado por Git).
-- La sesión autenticada se almacena en `instagram_storage_state.json`.
-- Si Instagram solicita verificación de dos factores (2FA), SMS o verificación de seguridad, ejecuta `launch_instagram_login.bat` para autenticarte en una ventana visible una única vez. Obscura reutilizará dicha sesión de forma persistente.
+* **CI - Build & Lint Verification (`ci.yml`)**: Valida sintaxis Python (`compileall`), ejecuta la batería de pruebas de las 15 herramientas estratégicas, compila `.whl` y `.tar.gz` y verifica metadatos con `twine check dist/*` en matriz **Ubuntu y Windows × Python 3.10 / 3.11 / 3.12**.
+* **Build & Release Package Distribution (`publish_package.yml`)**: Se dispara en cada `push` a `main`, al publicar una Release o manualmente (`workflow_dispatch`). Resuelve versión y tag mediante `.github/scripts/resolve_version.py`, evita duplicar *changelogs*, compila artefactos y publica/actualiza la Release oficial con `softprops/action-gh-release@v3` (compatible con Node 24).
 
 ---
 
-## 📖 Guía de Uso Operativa
+## 🛡️ Filosofía Human-in-the-Loop y Uso Ético
 
-Consulta la guía detallada con ejemplos prácticos, tablas de comandos y flujos semanales para tu cuenta en:
-👉 [**GUIA_USO.md**](file:///c:/Users/solari21.SOLARI21PC/Antigravity%20Projects/MCP%20Instagram/GUIA_USO.md)
+> [!NOTE]
+> **Declaración de Uso Ético:** Este servidor **no está diseñado para spam, scraping masivo ni bots de DMs en frío**. Nace para productividad editorial personal, análisis de referencia respetuoso y producción local de vídeo bajo supervisión humana directa.
+
+1. **Supervisión Humana**: El servidor redacta, audita, limpia clichés de IA y renderiza borradores locales; la publicación final siempre la decide y ejecuta la persona.
+2. **Protección de Credenciales**: `credentials.json`, `.env` y `instagram_storage_state.json` están excluidos de Git y nunca se empaquetan en Releases ni wheels.
+3. **Límites Oficiales de la Plataforma**: El linter respeta el tope de 5 hashtags (Meta dic 2025) y el certificador binario exige `4:5` (`1080×1350`) y `9:16` (`1080×1920`).
+
+---
+
+## ⚖️ Descargo de Responsabilidad Legal
+
+> [!IMPORTANT]
+> Proyecto desarrollado con fines **educativos, de investigación sobre Model Context Protocol (MCP) y productividad personal supervisada**.
+> * **No Afiliación**: No está afiliado, respaldado ni patrocinado por Meta Platforms, Inc. ni Instagram.
+> * **Responsabilidad del Usuario**: Cada usuario es responsable de cumplir los Términos de Servicio de Instagram.
+
+---
+
+## 🗺️ Hoja de Ruta (Roadmap)
+
+Seguimiento interactivo disponible en [**GitHub Projects #3 - MCP Instagram Roadmap**](https://github.com/users/solari21/projects/3) y en [`TODO.md`](./TODO.md).
+
+### ✅ Implementado (v1.0.0)
+- [x] **Servidor FastMCP Dual (SDK 1.x / 2.x)** con **35 herramientas** tipadas y punto de entrada CLI (`mcp-instagram`).
+- [x] **Obscura Stealth Engine** (6 tools): extracción dual JSON/DOM, persistencia de sesión y auditorías/outliers en vivo.
+- [x] **Suite Estratégica de 13 Skills** (15 tools): 26 fórmulas virales bilingües ES/EN, Beat Sheet, linter 125 car / 5 hashtags, humanizador 3 pasadas, detector IA 5 pruebas, carruseles, stories, DMs y triaje.
+- [x] **Integración REA v6.7.0** (4 tools): Relay GraphQL `doc_id`, catálogo API móvil Android, telemetría DOM y certificación binaria `4:5`/`9:16`.
+- [x] **Puente Opcional ElevenLabs** (3 tools) con degradación elegante en instalaciones standalone.
+- [x] **Motor de Vídeo Local Gratuito** (7 tools): HyperFrames + FFmpeg + Whisper (`faster-whisper`) + Edge TTS con `lint` y certificación REA.
+- [x] **Distribución Oficial CI/CD**: paquetes `.whl` y `.tar.gz`, scripts `install.bat`/`install.sh`, documentación bilingüe y GitHub Releases automatizadas.
+
+### 📋 Próximas Funcionalidades (Backlog)
+- [ ] **Renderizador de Carruseles PNG 4:5**: Exportación directa de láminas HTML/CSS a `1080×1350` certificadas con REA.
+- [ ] **Soporte Multi-Cuenta**: Perfiles aislados de `voice.md`, `style_guide.md` y sesiones independientes.
+- [ ] **Exportador Histórico de Analíticas**: Volcado de métricas y evolución de *outliers* a SQLite / CSV.
+- [ ] **Auditoría de Seguridad CI (Strix)**: Workflow opcional bajo demanda en `ubuntu-latest` previo a cada release mayor.
+
+---
+
+## 🎖️ Créditos y Reconocimientos Open Source
+
+* **[Jesús Moronta](https://github.com/solari21)**: Arquitectura global del servidor FastMCP, adaptación bilingüe ES/EN, integración de Obscura Stealth, sinergias REA, motor local de vídeo 9:16 y empaquetado de distribución.
+* **[Jake Schincariol](https://github.com/Jakeschincariol)** (`instagram-agent-skill`): Inspiración metodológica de las 13 skills estratégicas, catálogo de ganchos, rúbrica de perfil de 100 puntos y reglas editoriales.
+* **[morluto/rea](https://github.com/morluto/rea)**: Marco de ingeniería inversa e inspección binaria para las 4 sinergias forenses.
+* **[FastMCP](https://github.com/jlowin/fastmcp)**: Framework Python para servidores MCP.
+* **HyperFrames, FFmpeg, faster-whisper y Edge TTS**: Toolchain open-source y gratuito que impulsa el Bloque 5 de vídeo local.
+
+---
+
+## 📄 Licencia
+
+Distribuido bajo la Licencia **MIT**. Consulta [LICENSE](./LICENSE) para más detalles.

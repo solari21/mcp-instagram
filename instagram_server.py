@@ -15,7 +15,10 @@ CURRENT_DIR = Path(__file__).parent.resolve()
 if str(CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(CURRENT_DIR))
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except (ImportError, ModuleNotFoundError):
+    from mcp.server.fastmcp import FastMCP
 
 from engine import (
     evaluate_hook,
@@ -35,7 +38,14 @@ from engine import (
     triage_replies,
     repurpose_content,
     plan_week,
-    audit_post_metrics
+    audit_post_metrics,
+    init_video_studio,
+    check_video_toolchain,
+    generate_voiceover_edge_tts,
+    transcribe_audio_whisper,
+    analyze_style_references,
+    build_reel_project,
+    render_reel_project,
 )
 from obscura_instagram import ObscuraInstagramEngine, get_credentials
 from rea_instagram_engine import (
@@ -395,5 +405,223 @@ def instagram_rea_inspect_apk(
     return rea_inspect_instagram_apk(apk_path=apk_path)
 
 
-if __name__ == "__main__":
+# =====================================================================
+# 4. INTEGRACIÓN TRANSVERSAL ELEVENLABS (VOZ, SFX, MÚSICA Y HYPIT 9:16)
+# =====================================================================
+
+def _load_elevenlabs_bridge():
+    import os as _os
+    import sys as _sys
+    from pathlib import Path as _Path
+    _el_dir = _Path(_os.environ.get("ELEVENLABS_BRIDGE_DIR", "")) if _os.environ.get("ELEVENLABS_BRIDGE_DIR") else (
+        _Path(_os.environ.get("USERPROFILE", _os.path.expanduser("~"))) / "Antigravity Projects" / "MCP ElevenLabs"
+    )
+    if _el_dir.exists() and str(_el_dir) not in _sys.path:
+        _sys.path.insert(0, str(_el_dir))
+    try:
+        import elevenlabs_bridge as _bridge
+        return _bridge
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "El módulo opcional 'elevenlabs_bridge' no está disponible en este entorno standalone. "
+            "Configura ELEVENLABS_BRIDGE_DIR o instala el proyecto complementario MCP ElevenLabs."
+        ) from exc
+
+
+@mcp.tool()
+def instagram_prepare_elevenlabs_audio(
+    script_text: str,
+    script_name: str = "reel_script.json",
+    max_chunk_chars: int = 1200,
+    language_hint: str = "es-ES",
+) -> Dict[str, Any]:
+    """
+    Limpia el guion de un Reel/Short, estima créditos/duración para ElevenLabs
+    y guarda el JSON segmentado en `MCP Instagram/elevenlabs_io/inbox/`.
+    Gratuita (no consume créditos de ElevenLabs).
+    """
+    try:
+        bridge = _load_elevenlabs_bridge()
+        return bridge.clean_text_for_tts(
+            text=script_text,
+            max_chunk_chars=max_chunk_chars,
+            language_hint=language_hint,
+            save_to_project="instagram",
+            script_name=script_name,
+        )
+    except RuntimeError as exc:
+        return {"error": str(exc), "standalone": True}
+
+
+@mcp.tool()
+def instagram_stage_audio_for_elevenlabs(
+    source_path: str,
+    target_name: str = "",
+) -> Dict[str, Any]:
+    """
+    Crea un hardlink NTFS (0 bytes extra) o copia segura de un Reel/audio dentro
+    de `ELEVENLABS_MCP_BASE_PATH` (`output/_bridge/instagram/`) para usarlo con
+    `speech_to_text`, `isolate_audio`, `speech_to_speech` o `video_to_music`.
+    """
+    try:
+        bridge = _load_elevenlabs_bridge()
+        return bridge.stage_file_for_elevenlabs(
+            project="instagram",
+            source_path=source_path,
+            target_name=target_name,
+        )
+    except RuntimeError as exc:
+        return {"error": str(exc), "standalone": True}
+
+
+@mcp.tool()
+def instagram_list_elevenlabs_assets(folder: str = "both") -> Dict[str, Any]:
+    """
+    Lista los guiones/audios de `MCP Instagram/elevenlabs_io/{inbox,outbox}`
+    (locuciones es-ES, SFX y música listos para montar en Hypit 9:16).
+    """
+    try:
+        bridge = _load_elevenlabs_bridge()
+        return bridge.scan_project_audio(project="instagram", folder=folder)
+    except RuntimeError as exc:
+        return {"error": str(exc), "standalone": True}
+
+
+# =====================================================================
+# 5. MOTOR DE VÍDEO LOCAL GRATUITO (HYPERFRAMES + FFMPEG + WHISPER + EDGE TTS)
+# =====================================================================
+
+@mcp.tool()
+def ig_video_doctor() -> Dict[str, Any]:
+    """
+    Verifica la disponibilidad y versiones reales de las 4 herramientas gratuitas
+    del motor de vídeo local: HyperFrames, FFmpeg/FFprobe, Whisper (faster-whisper) y Edge TTS,
+    además de las rutas de `video_studio/`.
+    """
+    return check_video_toolchain()
+
+
+@mcp.tool()
+def ig_video_init_studio(base_dir: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Inicializa la estructura de carpetas del estudio de Reels (Paso 1):
+    `raw_videos/`, `style_reference/`, `exports/` y `projects/`.
+    """
+    return init_video_studio(base_dir=base_dir)
+
+
+@mcp.tool()
+def ig_video_analyze_style(reference_dir: Optional[str] = None, write_rules: bool = True) -> Dict[str, Any]:
+    """
+    Analiza los reels virales en `video_studio/style_reference/` (Paso 3) con FFmpeg/FFprobe:
+    mide ritmo de cortes, duración media por plano, volumen LUFS y paleta dominante,
+    y genera `style_profile.json` + `style_guide.md` como regla reutilizable.
+    """
+    return analyze_style_references(reference_dir=reference_dir, write_rules=write_rules)
+
+
+@mcp.tool()
+def ig_video_generate_voiceover(
+    text: str,
+    output_path: Optional[str] = None,
+    voice: str = "es-ES-AlvaroNeural",
+    rate: str = "+0%",
+    pitch: str = "+0Hz",
+) -> Dict[str, Any]:
+    """
+    Genera voz en off neuronal gratuita en MP3 usando Edge TTS (sin consumo de créditos).
+    Voces recomendadas ES-ES: `es-ES-AlvaroNeural` (masculina) o `es-ES-ElviraNeural` (femenina).
+    """
+    return generate_voiceover_edge_tts(
+        text=text,
+        output_path=output_path,
+        voice=voice,
+        rate=rate,
+        pitch=pitch,
+    )
+
+
+@mcp.tool()
+def ig_video_transcribe(
+    audio_path: str,
+    model_size: str = "base",
+    language: str = "es",
+    output_json: Optional[str] = None,
+    output_srt: Optional[str] = None,
+    initial_prompt: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Transcribe un audio o vídeo con Whisper (`faster-whisper`) generando timestamps por palabra
+    para subtítulos animados, con exportación opcional a `.json` y `.srt` y pista `initial_prompt`.
+    """
+    return transcribe_audio_whisper(
+        audio_path=audio_path,
+        model_size=model_size,
+        language=language,
+        output_json=output_json,
+        output_srt=output_srt,
+        initial_prompt=initial_prompt,
+    )
+
+
+@mcp.tool()
+def ig_video_build_reel(
+    title: str,
+    script_text: str = "",
+    audio_path: Optional[str] = None,
+    hook_text: Optional[str] = None,
+    badge: str = "REEL IA",
+    cta_text: str = "Guárdalo y compártelo",
+    voice: str = "es-ES-AlvaroNeural",
+    whisper_model: str = "base",
+    language: str = "es",
+    project_slug: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Flujo de 1 solo prompt (Paso 4): genera un proyecto HyperFrames 9:16 completo
+    (HTML/CSS/GSAP + audio Edge TTS o audio propio/grabado + subtítulos Whisper + hoja de estilo)
+    listo para vista previa (`hyperframes preview`) o render MP4.
+    """
+    return build_reel_project(
+        title=title,
+        script_text=script_text,
+        audio_path=audio_path,
+        hook_text=hook_text,
+        badge=badge,
+        cta_text=cta_text,
+        voice=voice,
+        whisper_model=whisper_model,
+        language=language,
+        project_slug=project_slug,
+    )
+
+
+@mcp.tool()
+def ig_video_render_reel(
+    project_dir: str,
+    output_mp4: Optional[str] = None,
+    fps: int = 30,
+    quality: str = "standard",
+    run_lint: bool = True,
+) -> Dict[str, Any]:
+    """
+    Ejecuta `hyperframes lint` + `hyperframes render` para exportar el proyecto a MP4 1080x1920
+    en `video_studio/exports/`, garantiza pista de audio (mux FFmpeg si hace falta) y audita
+    el archivo final 9:16 con `rea_audit_creative_asset`.
+    """
+    return render_reel_project(
+        project_dir=project_dir,
+        output_mp4=output_mp4,
+        fps=fps,
+        quality=quality,
+        run_lint=run_lint,
+    )
+
+
+def main() -> None:
+    """Punto de entrada CLI para el servidor FastMCP de Instagram."""
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()

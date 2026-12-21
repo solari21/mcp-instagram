@@ -165,7 +165,7 @@ Checking swipe_analyzer.py... [PASS] 0 undefined references. Clean AST!
 
 ## 🔒 Seguridad y Gobernanza
 
-- Credenciales blindadas: `credentials.json` con `solari21` y contraseña protegida (oculta con `***` en logs/artefactos).
+- Credenciales blindadas: `credentials.json` con usuario y contraseña protegidos (ocultos con `***` en logs/artefactos).
 - `AGENTS.md`: Registro en Sección V verificado (< 24.000 B CRLF).
 - `agents_guardian.py`: 0 archivos `GEMINI.md`, esquemas biunívocos al 100%.
 
@@ -244,3 +244,123 @@ Siguiendo el estándar innegociable de la Skill `autonomous-adversarial-loop`, s
   - [x] 0 archivos `GEMINI.md` en el sistema.
   - [x] 22 tests unitarios pasando en verde (15 estratégicos + 7 REA forenses).
 - **Veredicto Final**: **APROBADO CON MÁXIMA CALIFICACIÓN (10/10)**.
+
+
+---
+
+## Actualización y Blindaje Post-Migración: SDK MCP 2.x (31/10/2026)
+- **Cabecera Dual FastMCP 2.x**: En `instagram_server.py` se implementó `try: from mcp.server.mcpserver import MCPServer as FastMCP except (ImportError, ModuleNotFoundError): from mcp.server.fastmcp import FastMCP`, garantizando ejecución transparente ante actualizaciones del SDK `mcp>=2.0.0`.
+
+
+---
+
+## Integración Hypit (`hypit-video-cloning`) — 2026-12-02
+- Creada la skill global `~/.gemini/config/skills/hypit-video-cloning/SKILL.md` y enlazada desde `instagram-automation/SKILL.md` (Sección 5, punto 5).
+- Flujo definido: `instagram_viral_live` / `ig_swipe_analyze` -> descomposición SVML anclada a palabras -> validación de guion (`ig_hook_score`, `ig_beats_sheet`, `ig_humanize`) -> render por lotes (requiere `FFmpeg` en `PATH`) -> certificación 9:16 (`1080x1920`) con `instagram_rea_audit_creative`.
+
+---
+
+## Integración `strix-security-audit` (Pre-Release Sin Docker Local) — 2026-12-02
+- Vinculada la skill global `strix-security-audit` como fase de auditoría de seguridad previa a releases (`github-plus`).
+- Sin dependencia de Docker Desktop en local: en Windows se ejecuta auditoría estática/dinámica ligera (`verify_ast_clean.py`, `Obscura`, `REA`) y Strix completo queda reservado para runners Linux en GitHub Actions (`ubuntu-latest`).
+
+---
+
+## Fase 10: Motor de Vídeo Local Gratuito (`HyperFrames` + `FFmpeg` + `Whisper` + `Edge TTS`) — 2026-12-21
+
+Integrado de forma autónoma a partir del análisis real del reel `https://www.instagram.com/reel/DhNtj38Nr9C/` (`@diegoeldemarketing`):
+
+### Componentes Integrados
+- **Toolchain real (0€)**:
+  - `FFmpeg 9.1` y `FFprobe 9.1` (`Gyan.FFmpeg` vía winget).
+  - `HyperFrames 0.10.59` (`npx` vía wrapper `mcp-npx.exe`, telemetría desactivada).
+  - `edge-tts 7.4.2` (voz neuronal gratuita ES-ES en `.venv-video` Python 3.12).
+  - `faster-whisper 1.2.1` (transcripción con timestamps por palabra decodificando audio a PCM WAV 16 kHz mono con FFmpeg para evitar la incompatibilidad de PyAV `metadata_errors`).
+- **Estructura de carpetas**: `video_studio/{raw_videos,style_reference,exports,projects}/` + `style_profile.json` + `style_guide.md`.
+- **Módulo**: `engine/video_engine.py` (exportado en `engine/__init__.py`).
+- **7 nuevas tools FastMCP** en `instagram_server.py`: `ig_video_doctor`, `ig_video_init_studio`, `ig_video_analyze_style`, `ig_video_generate_voiceover`, `ig_video_transcribe`, `ig_video_build_reel`, `ig_video_render_reel`.
+
+### Evidencia Empírica (`tests/test_video_engine.py` — 6/6 PASS en 24.383 s)
+- Estilo extraído de `ref_diegoeldemarketing_DhNtj38Nr9C.mp4`: `theme=light`, `accent=#3050D0`, `avg_shot=6.98s`, `lufs=-14.1`.
+- Reel de humo renderizado: `video_studio/exports/test-smoke-reel.mp4` (`1,333,555` bytes, `1080x1920`, `30 fps`, `H.264`, `AAC 48 kHz`, `12.9 s`, `lint_rc=0`, `rea_certified=True`).
+- Subtítulos sincronizados: 24 palabras, 6 bloques de 4 palabras en `subtitles.srt`, cobertura `0.000 s --> 11.920 s` (92.5% de `12.888 s`), términos exactos (`HyperFrames`, `FFmpeg`, `Whisper`, `Edge`, `TTS`).
+- Flujo alternativo con `audio_path` propio verificado (`test_05_user_audio_path_flow` con voz `es-ES-ElviraNeural`).
+
+### Auditoría del Árbitro Adversarial (Gauntlet Loop)
+- **Total Rondas Ejecutadas**: 3
+- **Veredicto Final**: **APROBADO**
+
+| Ronda | Componente | Objeción | Corrección Aplicada | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `engine/video_engine.py` | Contraste roto en subtítulos sobre tema claro (`#0F172A` sobre `rgba(11,15,26,0.80)`) | Tokens dinámicos claro/oscuro (`--caption-bg`, `--caption-ink`, `badge`, `track`, `grid`, gradientes) | Resuelto |
+| 1 | `engine/video_engine.py` | Riesgo de colisión por `os.getpid()` y `.mux.mp4` fijo | `tempfile.TemporaryDirectory` y `tempfile.mkstemp` | Resuelto |
+| 1 | `engine/video_engine.py` | Errores de Whisper en tecnicismos y resaltado acumulado | `initial_prompt` + reversión GSAP de cada palabra al terminar `w["end"]` | Resuelto |
+| 1 | `engine/video_engine.py` | `python -c` multilínea, `npx.cmd` directo y rutas de usuario / `&&` en `meta.json` | Script temporal, wrapper `mcp-npx.exe`, `_portable_path()` y `Set-Location "..."; ...` | Resuelto |
+| 1 | `engine/video_engine.py` / tests | `lint` y `rea_audit` no validados + sin test de `audio_path` | `lint.passed`, `rea_certified`, `fail_on_lint_error` y `test_05_user_audio_path_flow` | Resuelto |
+| 1 | `engine/video_engine.py` | Solapamiento de bloques y `exit_t` sin clampar a `dur` | Clamping secuencial y acotación estricta `<= dur` | Resuelto |
+| 1 | `engine/video_engine.py` | Interpolación CSS sin sanear HEX/fuentes | `_normalize_hex6()` y `_sanitize_css_font()` | Resuelto |
+| 1 | `engine/video_engine.py` | Paleta sesgada a grises/fallback | Muestreo de 8 fotogramas + cubos centrados `+16` -> `#3050D0` | Resuelto |
+| 2 | `engine/video_engine.py` | Guion completo en `initial_prompt` truncó Whisper en `8.98 s` | Glosario breve solo con términos técnicos (24 palabras, 92.5% cobertura) | Resuelto |
+| 2 | `engine/video_engine.py` | `subtitles.srt` en 1 bloque gigante | Generado desde `chunks` agrupados (6 bloques cortos) | Resuelto |
+| 2 | `engine/video_engine.py` | `asset_type="reel"` caía en `carousel_slide` (4:5) | Corregido a `asset_type="reel_video"` (`rea_certified=True`) | Resuelto |
+
+### Certificación del Listón
+- [x] Estructura `video_studio/{raw_videos,style_reference,exports,projects}/` creada.
+- [x] 4 herramientas gratuitas reales operativas (`FFmpeg 9.1`, `HyperFrames 0.10.59`, `Whisper 1.2.1`, `Edge TTS 7.4.2`).
+- [x] Hoja de estilo generada desde análisis real y aplicada con contraste correcto.
+- [x] Flujo 1-prompt operativo tanto con guion (Edge TTS) como con audio propio (`audio_path`).
+- [x] Cero rutas hardcodeadas de usuario, cero mocks/stubs y AST limpio en todos los archivos.
+- [x] MP4 real `1080x1920` (H.264 + AAC) certificado por `ffprobe`, `hyperframes lint` y `rea_audit_creative_asset`.
+
+---
+
+## Fase 11: Actualización de `GUIA_USO.md` (35 Tools) + Capa Gratuita Local en `MCP ElevenLabs` — 2026-12-21
+- Actualizado `GUIA_USO.md` en `MCP Instagram` con el catálogo completo de **35 herramientas FastMCP** (5 bloques), 5 ejemplos prácticos de aplicación y tabla comparativa gratuito vs. premium.
+- Implementado `elevenlabs_local_fallback.py` en `MCP ElevenLabs` con 4 nuevas herramientas gratuitas (`elevenlabs_local_doctor`, `elevenlabs_local_list_voices`, `elevenlabs_local_tts`, `elevenlabs_local_stt`) -> **19 extensiones Antigravity + 27 oficiales**.
+- `tests/test_local_fallback.py`: **7/7 PASS en 8.490 s** (0 mocks: audio real Edge TTS `9.24s`, Whisper `small` `22 palabras` con cobertura `88.1%`, ejecución dentro de event loop `asyncio` activo, `export_to_project` real a `instagram`, bloqueo de traversal y nombres reservados Windows).
+- Árbitro Adversarial (`MCP ElevenLabs`): **2 rondas → `APROBADO`** (0 hallazgos CRÍTICO/ALTO/MEDIO abiertos tras corregir `_run_async`, `export_to_project`, `ALLOWED_WHISPER_MODELS`, `_MODEL_CACHE`, escrituras atómicas, LF en SRT, nombres reservados Windows y sincronización `19 extensiones`).
+
+---
+
+## Fase 12: Extensión Transversal a `MCP Linkedin`, `MCP Telegram` y `DOSA - Moodle` — 2026-12-21
+- **Cliente multi-intérprete sin duplicación**: `MCP ElevenLabs/elevenlabs_local_client.py` (stdlib, `CREATE_NO_WINDOW`, `TemporaryDirectory`, sin `python -c`).
+- **Herramientas añadidas (9 tools en 3 servidores)**:
+  - `MCP Linkedin` (3): `linkedin_generate_voice_local`, `linkedin_build_video_pill` (prefijo anti-colisión `linkedin-`), `linkedin_render_video_pill`.
+  - `MCP Telegram` (2): `telegram_transcribe_voice_local` (`output_stem`, `allow_external`), `telegram_generate_voice_reply_local` (`pitch`).
+  - `DOSA - Moodle` (4, disponibles en `admin` y `profesor`): `moodle_generate_podcast_local`, `moodle_transcribe_class_audio_local`, `moodle_build_video_pill_local` (prefijo `moodle-`, `hook_text`), `moodle_render_video_pill_local`.
+- **Evidencia real (`tests/test_cross_project_local_media.py`, Python 3.14)**: **5/5 PASS en 24.267 s** (`doctor`, TTS+Build+Render MP4 real en LinkedIn con `rea_certified=True`, TTS+STT+SRT en Telegram, Podcast+STT+SRT+Píldora en Moodle, 4 rutas negativas de error y limpieza `tearDownClass`).
+- **Auditoría Adversarial Transversal**: **2 rondas → `APROBADO`** (resueltas las 8 objeciones de Ronda 1: prefijos anti-colisión, paridad render Moodle, `output_stem`/`allow_external`, `try/except`, `hook_text`/`pitch`, helpers de módulo, `tearDownClass` y `CREATE_NO_WINDOW`).
+
+
+---
+
+## Fase 13: Publicación Open-Source en GitHub (`solari21/mcp-instagram` v1.0.0) — 2026-12-21
+
+### Estructura y Artefactos Publicados
+- **Repositorio público**: https://github.com/solari21/mcp-instagram
+- **Tablero Kanban (Projects V2 #3)**: https://github.com/users/solari21/projects/3
+- **Binarios compilados en `dist/`**:
+  - `mcp_instagram-1.0.0-py3-none-any.whl` (95,912 bytes)
+  - `mcp_instagram-1.0.0.tar.gz` (455,692 bytes)
+- **Documentación bilingüe**: `README.md` y `README_EN.md` con conmutador dual de idioma, badges en `<p align="left">` (`height="20"`), diagramas editoriales SVG/PNG en `assets/`, `GUIA_USO.md` y `TODO.md`.
+- **CI/CD (Node 24)**: `.github/workflows/ci.yml` (Ubuntu/Windows × Python 3.10–3.12), `.github/workflows/publish_package.yml` (`softprops/action-gh-release@v3`) y `.github/scripts/resolve_version.py`.
+- **Resolución portable en `.whl`**: `engine/_paths.py` resuelve `data/*.json` y `templates/voice.md` tanto en repositorio fuente como en `venv/share/mcp-instagram/`.
+
+### Pruebas Reales Ejecutadas
+- `tests/test_15_strategic_tools.py`: **15/15 PASS** (0.019 s).
+- `tests/test_rea_instagram_integration.py`: **7/7 PASS** (4.609 s).
+- `verify_ast_clean.py`: **0 referencias indefinidas** en todos los módulos modificados.
+- `scratch/test_wheel_isolated.py` (venv limpio instalando `.whl`): **`WHEEL_SMOKE_PASS`**, `TOOLS_COUNT=35`, `HOOK_OK nota_final=85.2`, `CAPTION_OK`, `HUMANIZE_OK`, `mcp-instagram.exe` verificado.
+
+### Auditoría del Árbitro Adversarial (Gauntlet Loop)
+- **Total Rondas Ejecutadas**: 2
+- **Veredicto Final**: **APROBADO** (`TOTAL_HITS=0`)
+
+| Ronda | Componente / Archivo | Objeción del Árbitro | Corrección Aplicada | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | `GUIA_USO.md`, `task.md`, `walkthrough.md` | Enlaces `file:///` rotos, ruta `C:\Users\solari21...` y usuario enmascarado incompleto | Enlaces relativos `./...`, `%USERPROFILE%` y enmascarado `***` | Resuelto |
+| 1 | `templates/voice.md:15` | Handle `@solari21` hardcodeado en plantilla distribuida en wheel/sdist | Reemplazado por `@tu_usuario` y recompilado `dist/*` | Resuelto |
+| 1 | `instagram_server.py:443-487` | 3 tools opcionales de ElevenLabs propagaban `RuntimeError` en modo standalone | Envueltas en `try/except RuntimeError` devolviendo `{"error": ..., "standalone": True}` | Resuelto |
+| 1 | `interactive_instagram_login.py` | Ignoraba `INSTAGRAM_CREDS_FILE`, `INSTAGRAM_STORAGE_STATE_FILE`, `INSTAGRAM_USER`, `INSTAGRAM_PASS` | Alineado con variables de entorno y fallback de `obscura_instagram.py` | Resuelto |
+| 1 | `.gitignore` | Solo ignoraba `*.env`, dejando expuestas `.env.local` / `.env.production` | Reglas `.env`, `.env.*`, `!*.env.example`, `*.session`, `*.log` y archivos de SO | Resuelto |
+| 1 | `README_EN.md`, `MANIFEST.in` | Falta `(Spanish)` en enlace a `GUIA_USO.md`, `0 €` en lugar de `€0` y `.bat`/`.sh` fuera de `MANIFEST.in` | Ajustado `README_EN.md` e incluidos `install.bat`, `install.sh`, `launch_instagram_login.bat` en `MANIFEST.in` | Resuelto |

@@ -12,7 +12,7 @@ En Instagram esto es vital: tienes que decir las palabras en voz alta. Una frase
 ## Quién soy
 
 - **Nombre:**
-- **Cuenta (handle):** @solari21
+- **Cuenta (handle):** @tu_usuario
 - **Qué hago en una sola frase:**
 - **A quién me dirijo:** (sé específico: ej. "profesores de FP técnica y desarrolladores", no "gente interesada en tecnología")
 - **Qué vendo / ofrezco:**

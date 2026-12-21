@@ -9,8 +9,7 @@ import re
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-HERE = Path(__file__).parent.resolve()
-DATA_DIR = HERE.parent / "data"
+from ._paths import DATA_DIR
 SLOP_FILE = DATA_DIR / "slop.json"
 
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")

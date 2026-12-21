@@ -14,14 +14,14 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Union
 
 CURRENT_DIR = Path(__file__).parent.resolve()
-CREDS_FILE = CURRENT_DIR / "credentials.json"
-STORAGE_STATE_FILE = CURRENT_DIR / "instagram_storage_state.json"
+CREDS_FILE = Path(os.environ.get("INSTAGRAM_CREDS_FILE", str(CURRENT_DIR / "credentials.json")))
+STORAGE_STATE_FILE = Path(os.environ.get("INSTAGRAM_STORAGE_STATE_FILE", str(CURRENT_DIR / "instagram_storage_state.json")))
 
 
 def get_credentials() -> Dict[str, str]:
     if not CREDS_FILE.exists():
         return {
-            "username": os.environ.get("INSTAGRAM_USER", "solari21"),
+            "username": os.environ.get("INSTAGRAM_USER", ""),
             "password": os.environ.get("INSTAGRAM_PASS", "")
         }
     with open(CREDS_FILE, "r", encoding="utf-8") as f:
@@ -34,7 +34,10 @@ class ObscuraInstagramEngine:
     def __init__(self, binary_path: Optional[str] = None):
         user_profile = os.environ.get("USERPROFILE", os.path.expanduser("~"))
         if not binary_path:
-            binary_path = os.path.join(user_profile, ".gemini", "config", "bin", "obscura.exe")
+            binary_path = os.environ.get(
+                "OBSCURA_BIN_PATH",
+                os.path.join(user_profile, ".gemini", "config", "bin", "obscura.exe"),
+            )
             
         if not os.path.exists(binary_path):
             raise FileNotFoundError(f"Binario de Obscura no encontrado en: {binary_path}")
@@ -198,7 +201,7 @@ class ObscuraInstagramEngine:
             logged_in = (not is_login) and (has_nav or "Instagram" in str(eval_res))
             
             creds = get_credentials()
-            user = creds.get("username", "solari21")
+            user = creds.get("username", "")
             
             return {
                 "autenticado": logged_in,

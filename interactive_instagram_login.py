@@ -14,8 +14,8 @@ from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(encoding='utf-8')
 
 CURRENT_DIR = Path(__file__).parent.resolve()
-CREDS_FILE = CURRENT_DIR / "credentials.json"
-STORAGE_FILE = CURRENT_DIR / "instagram_storage_state.json"
+CREDS_FILE = Path(os.environ.get("INSTAGRAM_CREDS_FILE", str(CURRENT_DIR / "credentials.json")))
+STORAGE_FILE = Path(os.environ.get("INSTAGRAM_STORAGE_STATE_FILE", str(CURRENT_DIR / "instagram_storage_state.json")))
 SUCCESS_FILE = CURRENT_DIR / "instagram_login_success.txt"
 
 if SUCCESS_FILE.exists():
@@ -33,8 +33,8 @@ if CREDS_FILE.exists():
     with open(CREDS_FILE, "r", encoding="utf-8") as f:
         creds = json.load(f)
 
-username = creds.get("username", "solari21")
-password = creds.get("password", "")
+username = creds.get("username") or os.environ.get("INSTAGRAM_USER", "")
+password = creds.get("password") or os.environ.get("INSTAGRAM_PASS", "")
 
 print(f"Cuenta objetivo: @{username}")
 print("Abriendo navegador visible para autenticación o resolución de 2FA...")

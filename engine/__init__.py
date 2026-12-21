@@ -19,6 +19,17 @@ from .strategy_planner import (
     plan_week,
     audit_post_metrics
 )
+from .video_engine import (
+    init_video_studio,
+    check_video_toolchain,
+    probe_media,
+    generate_voiceover_edge_tts,
+    transcribe_audio_whisper,
+    analyze_style_references,
+    load_style_profile,
+    build_reel_project,
+    render_reel_project,
+)
 
 __all__ = [
     "evaluate_hook",
@@ -38,5 +49,14 @@ __all__ = [
     "triage_replies",
     "repurpose_content",
     "plan_week",
-    "audit_post_metrics"
+    "audit_post_metrics",
+    "init_video_studio",
+    "check_video_toolchain",
+    "probe_media",
+    "generate_voiceover_edge_tts",
+    "transcribe_audio_whisper",
+    "analyze_style_references",
+    "load_style_profile",
+    "build_reel_project",
+    "render_reel_project",
 ]

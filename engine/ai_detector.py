@@ -9,8 +9,7 @@ import statistics
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-HERE = Path(__file__).parent.resolve()
-DATA_DIR = HERE.parent / "data"
+from ._paths import DATA_DIR
 SLOP_FILE = DATA_DIR / "slop.json"
 
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")

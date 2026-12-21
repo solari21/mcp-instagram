@@ -1,0 +1,22 @@
+include README.md
+include README_EN.md
+include GUIA_USO.md
+include TODO.md
+include LICENSE
+include requirements.txt
+include .env.example
+include install.bat
+include install.sh
+include launch_instagram_login.bat
+recursive-include assets *
+recursive-include data *.json
+recursive-include templates *
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude * task.md
+recursive-exclude * walkthrough.md
+recursive-exclude video_studio *
+recursive-exclude elevenlabs_io/inbox *
+recursive-exclude elevenlabs_io/outbox *
+recursive-exclude .venv-video *
+recursive-exclude scratch *

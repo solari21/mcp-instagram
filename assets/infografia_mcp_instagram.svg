@@ -1,0 +1,102 @@
+<svg id="arch-mcp-ig" viewBox="0 0 1200 720" width="1200" height="720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-ig-title arch-ig-desc">
+  <title id="arch-ig-title">Arquitectura Modular de 5 Capas de MCP Instagram</title>
+  <desc id="arch-ig-desc">Diagrama editorial que muestra las cinco capas del servidor FastMCP Instagram con 35 herramientas: clientes MCP, servidor unificado FastMCP, suite de 13 skills estratégicas, motores Obscura Stealth y REA, y producción multimedia local con HyperFrames, FFmpeg, Whisper y Edge TTS.</desc>
+  <style>.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}.serif{font-family:'Instrument Serif',Georgia,serif}text{font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#706f6c"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bf4520"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect x="0" y="0" width="1200" height="720" fill="#f9f9f7"/>
+
+  <!-- Cabecera -->
+  <text x="48" y="54" class="mono" font-size="11" letter-spacing="1.6" fill="#706f6c">ARQUITECTURA MODULAR · V1.0.0</text>
+  <text x="48" y="92" class="serif" font-size="36" fill="#181816">MCP Instagram · Servidor FastMCP de 35 Herramientas</text>
+  <line x1="48" y1="112" x2="1152" y2="112" stroke="#e6e5e0" stroke-width="1"/>
+
+  <!-- Capa 1: Clientes MCP -->
+  <rect x="48" y="138" width="1104" height="84" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
+  <text x="72" y="164" class="mono" font-size="11" fill="#706f6c">CAPA 1 · CLIENTES MCP &amp; AGENTES IA</text>
+  <rect x="72" y="176" width="240" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
+  <text x="192" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">Claude Desktop</text>
+  <rect x="336" y="176" width="240" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
+  <text x="456" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">Antigravity / Gemini</text>
+  <rect x="600" y="176" width="240" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
+  <text x="720" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">Cursor / Cline</text>
+  <rect x="864" y="176" width="264" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
+  <text x="996" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">CLI: mcp-instagram (stdio)</text>
+
+  <!-- Conector Capa 1 -> Capa 2 -->
+  <path d="M 600 222 L 600 250" stroke="#706f6c" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Capa 2: Núcleo FastMCP -->
+  <rect x="48" y="252" width="1104" height="78" rx="10" fill="#ffffff" stroke="#bf4520" stroke-width="1.6"/>
+  <text x="72" y="280" class="mono" font-size="11" fill="#bf4520">CAPA 2 · NÚCLEO UNIFICADO FASTMCP (SDK 1.x / 2.x DUAL)</text>
+  <text x="72" y="308" font-size="15" font-weight="600" fill="#181816">instagram_server.py · Enrutado de 35 herramientas tipadas, manejo seguro de credenciales y fallback graceful</text>
+
+  <!-- Conectores Capa 2 -> Capa 3 (ortogonales) -->
+  <path d="M 220 330 L 220 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 480 330 L 480 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 735 330 L 735 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 995 330 L 995 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Capa 3: 4 Módulos Especializados -->
+  <!-- Bloque 1 -->
+  <rect x="48" y="366" width="256" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
+  <text x="68" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUE 1 · 6 TOOLS</text>
+  <text x="68" y="420" font-size="16" font-weight="600" fill="#181816">Obscura Stealth</text>
+  <text x="68" y="446" font-size="12.5" fill="#4f4e4b">· Perfil y Reels en vivo</text>
+  <text x="68" y="468" font-size="12.5" fill="#4f4e4b">· Sesión persistente JSON</text>
+  <text x="68" y="490" font-size="12.5" fill="#4f4e4b">· Auditoría /100 fix-first</text>
+  <text x="68" y="512" font-size="12.5" fill="#4f4e4b">· Outlier ratio vs mediana</text>
+  <text x="68" y="542" class="mono" font-size="10.5" fill="#706f6c">obscura_instagram.py</text>
+
+  <!-- Bloque 2 -->
+  <rect x="328" y="366" width="268" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
+  <text x="348" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUE 2 · 15 TOOLS</text>
+  <text x="348" y="420" font-size="16" font-weight="600" fill="#181816">13 Skills Estratégicas</text>
+  <text x="348" y="446" font-size="12.5" fill="#4f4e4b">· Hook Scorer (26 fórmulas)</text>
+  <text x="348" y="468" font-size="12.5" fill="#4f4e4b">· Beat Sheet WPM y bucles</text>
+  <text x="348" y="490" font-size="12.5" fill="#4f4e4b">· Linter 125 car / 5 hashtags</text>
+  <text x="348" y="512" font-size="12.5" fill="#4f4e4b">· Anti-IA 3 pasadas ES/EN</text>
+  <text x="348" y="542" class="mono" font-size="10.5" fill="#706f6c">engine/*.py + data/*.json</text>
+
+  <!-- Bloque 3 -->
+  <rect x="620" y="366" width="248" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
+  <text x="640" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUE 3 · 4 TOOLS</text>
+  <text x="640" y="420" font-size="16" font-weight="600" fill="#181816">Sinergias REA v6.7</text>
+  <text x="640" y="446" font-size="12.5" fill="#4f4e4b">· Desofuscación GraphQL</text>
+  <text x="640" y="468" font-size="12.5" fill="#4f4e4b">· Catálogo API Android</text>
+  <text x="640" y="490" font-size="12.5" fill="#4f4e4b">· Radiografía telemetría</text>
+  <text x="640" y="512" font-size="12.5" fill="#4f4e4b">· Pre-vuelo 4:5 y 9:16</text>
+  <text x="640" y="542" class="mono" font-size="10.5" fill="#706f6c">rea_instagram_engine.py</text>
+
+  <!-- Bloque 4+5 -->
+  <rect x="892" y="366" width="260" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
+  <text x="912" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUES 4 &amp; 5 · 10 TOOLS</text>
+  <text x="912" y="420" font-size="16" font-weight="600" fill="#181816">Vídeo 0€ &amp; Audio IA</text>
+  <text x="912" y="446" font-size="12.5" fill="#4f4e4b">· HyperFrames 9:16 + GSAP</text>
+  <text x="912" y="468" font-size="12.5" fill="#4f4e4b">· Edge TTS + Whisper local</text>
+  <text x="912" y="490" font-size="12.5" fill="#4f4e4b">· FFmpeg mux + lint + LUFS</text>
+  <text x="912" y="512" font-size="12.5" fill="#4f4e4b">· Puente opcional ElevenLabs</text>
+  <text x="912" y="542" class="mono" font-size="10.5" fill="#706f6c">engine/video_engine.py</text>
+
+  <!-- Conectores Capa 3 -> Capa 4 -->
+  <path d="M 176 562 L 176 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 462 562 L 462 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 744 562 L 744 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 1022 562 L 1022 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Capa 4 & 5: Persistencia, Recursos y Seguridad -->
+  <rect x="48" y="596" width="1104" height="72" rx="10" fill="#f1f0eb" stroke="#dad9d3" stroke-width="1"/>
+  <text x="72" y="622" class="mono" font-size="11" fill="#706f6c">CAPA 4 &amp; 5 · RECURSOS, PERSISTENCIA Y SEGURIDAD</text>
+  <text x="72" y="648" font-size="13" fill="#181816">data/ (hooks, slop ES/EN, rubric)   ·   templates/voice.md   ·   instagram_storage_state.json   ·   video_studio/   ·   .env (ignorado en Git)</text>
+
+  <!-- Pie -->
+  <text x="1152" y="696" class="mono" font-size="10.5" text-anchor="end" fill="#706f6c">solari21/mcp-instagram · MIT License · 2026</text>
+</svg>

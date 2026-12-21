@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-instagram"
+version = "1.0.0"
+description = "Professional Model Context Protocol (MCP) server for Instagram strategy, Obscura Stealth extraction, REA reverse engineering, and local HyperFrames/FFmpeg/Whisper/Edge TTS video automation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Jesús Moronta" }
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "instagram",
+    "fastmcp",
+    "obscura",
+    "reels",
+    "hyperframes",
+    "ai-agents",
+    "human-in-the-loop",
+    "content-strategy"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "python-dotenv>=1.0.0"
+]
+
+[project.optional-dependencies]
+interactive = [
+    "playwright>=1.40.0"
+]
+video = [
+    "edge-tts>=7.0.0",
+    "faster-whisper>=1.1.0"
+]
+all = [
+    "playwright>=1.40.0",
+    "edge-tts>=7.0.0",
+    "faster-whisper>=1.1.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/solari21/mcp-instagram"
+Repository = "https://github.com/solari21/mcp-instagram"
+Issues = "https://github.com/solari21/mcp-instagram/issues"
+
+[project.scripts]
+mcp-instagram = "instagram_server:main"
+instagram-mcp = "instagram_server:main"
+
+[tool.setuptools]
+packages = ["engine"]
+py-modules = ["instagram_server", "obscura_instagram", "rea_instagram_engine", "interactive_instagram_login"]
+include-package-data = true
+
+[tool.setuptools.data-files]
+"share/mcp-instagram/data" = ["data/*.json"]
+"share/mcp-instagram/templates" = ["templates/*"]
