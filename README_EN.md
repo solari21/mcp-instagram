@@ -44,7 +44,7 @@ Unlike opaque scraping scripts, **MCP Instagram** enforces a **Human-in-the-Loop
 The server is decoupled into five modular layers separating MCP clients, FastMCP routing, the four capability blocks, and local session/resource persistence:
 
 <p align="center">
-  <img src="assets/infografia_mcp_instagram.png" alt="MCP Instagram 5-Layer Modular Architecture" width="850">
+  <img src="assets/infografia_mcp_instagram.png?v=1.0.1" alt="MCP Instagram 5-Layer Modular Architecture" width="850">
 </p>
 
 ---
@@ -54,7 +54,7 @@ The server is decoupled into five modular layers separating MCP clients, FastMCP
 Operational pipeline from live outlier research to a certified `1080×1920` vertical MP4 and a feed-validated caption:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_instagram.png" alt="MCP Instagram End-to-End Workflow" width="850">
+  <img src="assets/diagrama_flujo_mcp_instagram.png?v=1.0.1" alt="MCP Instagram End-to-End Workflow" width="850">
 </p>
 
 ---
@@ -246,6 +246,7 @@ Interactive Kanban board available at [**GitHub Projects #3 - MCP Instagram Road
 * **[Jesús Moronta](https://github.com/solari21)**: FastMCP architecture, bilingual ES/EN adaptation, Obscura Stealth integration, REA synergies, local 9:16 video engine, and release engineering.
 * **[Jake Schincariol](https://github.com/Jakeschincariol)** (`instagram-agent-skill`): Methodological inspiration for the 13 strategic skills, hook catalog, 100-point profile rubric, and editorial rules.
 * **[morluto/rea](https://github.com/morluto/rea)**: Reverse engineering and binary inspection framework powering the 4 forensic synergies.
+* **[MCP ElevenLabs](https://github.com/elevenlabs/elevenlabs-mcp)** (`elevenlabs-mcp`): Official AI audio MCP server and integration ecosystem for voiceovers, voice cloning, sound effects (SFX), and music in Block 4.
 * **[FastMCP](https://github.com/jlowin/fastmcp)**: Python framework for MCP servers.
 * **HyperFrames, FFmpeg, faster-whisper & Edge TTS**: Open-source / free toolchain powering Block 5 local video production.
 

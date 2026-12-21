@@ -1,102 +1,163 @@
-<svg id="arch-mcp-ig" viewBox="0 0 1200 720" width="1200" height="720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-ig-title arch-ig-desc">
+<svg id="arch-mcp-ig" viewBox="0 0 1200 760" width="1200" height="760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-ig-title arch-ig-desc">
   <title id="arch-ig-title">Arquitectura Modular de 5 Capas de MCP Instagram</title>
-  <desc id="arch-ig-desc">Diagrama editorial que muestra las cinco capas del servidor FastMCP Instagram con 35 herramientas: clientes MCP, servidor unificado FastMCP, suite de 13 skills estratégicas, motores Obscura Stealth y REA, y producción multimedia local con HyperFrames, FFmpeg, Whisper y Edge TTS.</desc>
+  <desc id="arch-ig-desc">Diagrama oscuro editorial de las cinco capas del servidor FastMCP Instagram con 35 herramientas en 5 bloques funcionales.</desc>
   <style>.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}.serif{font-family:'Instrument Serif',Georgia,serif}text{font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}</style>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#706f6c"/>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d8fd8"/>
     </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bf4520"/>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e08358"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#46c292"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
     </marker>
   </defs>
 
-  <!-- Fondo -->
-  <rect x="0" y="0" width="1200" height="720" fill="#f9f9f7"/>
+  <rect x="0" y="0" width="1200" height="760" fill="#10131a"/>
 
-  <!-- Cabecera -->
-  <text x="48" y="54" class="mono" font-size="11" letter-spacing="1.6" fill="#706f6c">ARQUITECTURA MODULAR · V1.0.0</text>
-  <text x="48" y="92" class="serif" font-size="36" fill="#181816">MCP Instagram · Servidor FastMCP de 35 Herramientas</text>
-  <line x1="48" y1="112" x2="1152" y2="112" stroke="#e6e5e0" stroke-width="1"/>
+  <!-- CAPA 1: CLIENTES Y AGENTES IA -->
+  <rect x="34" y="24" width="1132" height="106" rx="10" fill="#161a24" stroke="#2c3446" stroke-width="1.2"/>
+  <text x="54" y="47" class="mono" font-size="11" letter-spacing="1.2" fill="#7c8aa5">CAPA 1: CLIENTES Y AGENTES IA</text>
 
-  <!-- Capa 1: Clientes MCP -->
-  <rect x="48" y="138" width="1104" height="84" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
-  <text x="72" y="164" class="mono" font-size="11" fill="#706f6c">CAPA 1 · CLIENTES MCP &amp; AGENTES IA</text>
-  <rect x="72" y="176" width="240" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
-  <text x="192" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">Claude Desktop</text>
-  <rect x="336" y="176" width="240" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
-  <text x="456" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">Antigravity / Gemini</text>
-  <rect x="600" y="176" width="240" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
-  <text x="720" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">Cursor / Cline</text>
-  <rect x="864" y="176" width="264" height="32" rx="6" fill="#f4f3ef" stroke="#dad9d3"/>
-  <text x="996" y="196" font-size="13" font-weight="600" text-anchor="middle" fill="#181816">CLI: mcp-instagram (stdio)</text>
+  <rect x="54" y="60" width="352" height="54" rx="7" fill="#1d2230" stroke="#5b7cc2" stroke-width="1.2"/>
+  <text x="72" y="83" font-size="14" font-weight="600" fill="#eef2ff">Asistentes &amp; Agentes Autónomos</text>
+  <text x="72" y="102" class="mono" font-size="11" fill="#94a3b8">Antigravity · Cursor · Claude Desktop · Cline</text>
 
-  <!-- Conector Capa 1 -> Capa 2 -->
-  <path d="M 600 222 L 600 250" stroke="#706f6c" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="424" y="60" width="352" height="54" rx="7" fill="#1d2230" stroke="#2e374b" stroke-width="1"/>
+  <text x="442" y="83" font-size="14" font-weight="600" fill="#eef2ff">Protocolo Estándar MCP (JSON-RPC)</text>
+  <text x="442" y="102" class="mono" font-size="11" fill="#94a3b8">stdio · Dual FastMCP / SDK 2.x · mcp-instagram</text>
 
-  <!-- Capa 2: Núcleo FastMCP -->
-  <rect x="48" y="252" width="1104" height="78" rx="10" fill="#ffffff" stroke="#bf4520" stroke-width="1.6"/>
-  <text x="72" y="280" class="mono" font-size="11" fill="#bf4520">CAPA 2 · NÚCLEO UNIFICADO FASTMCP (SDK 1.x / 2.x DUAL)</text>
-  <text x="72" y="308" font-size="15" font-weight="600" fill="#181816">instagram_server.py · Enrutado de 35 herramientas tipadas, manejo seguro de credenciales y fallback graceful</text>
+  <rect x="794" y="60" width="352" height="54" rx="7" fill="#1d2230" stroke="#2e374b" stroke-width="1"/>
+  <text x="812" y="83" font-size="14" font-weight="600" fill="#eef2ff">Supervisión Human-in-the-Loop (HITL)</text>
+  <text x="812" y="102" class="mono" font-size="11" fill="#94a3b8">Prepara y certifica · Publicación siempre humana</text>
 
-  <!-- Conectores Capa 2 -> Capa 3 (ortogonales) -->
-  <path d="M 220 330 L 220 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 480 330 L 480 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 735 330 L 735 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 995 330 L 995 364" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <!-- Conectores Capa 1 -> Capa 2 -->
+  <path d="M 230 130 L 230 162" stroke="#6d8fd8" stroke-width="1.5" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 600 130 L 600 162" stroke="#e08358" stroke-width="1.5" fill="none" marker-end="url(#arr-coral)"/>
+  <path d="M 970 130 L 970 162" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr-muted)"/>
 
-  <!-- Capa 3: 4 Módulos Especializados -->
-  <!-- Bloque 1 -->
-  <rect x="48" y="366" width="256" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
-  <text x="68" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUE 1 · 6 TOOLS</text>
-  <text x="68" y="420" font-size="16" font-weight="600" fill="#181816">Obscura Stealth</text>
-  <text x="68" y="446" font-size="12.5" fill="#4f4e4b">· Perfil y Reels en vivo</text>
-  <text x="68" y="468" font-size="12.5" fill="#4f4e4b">· Sesión persistente JSON</text>
-  <text x="68" y="490" font-size="12.5" fill="#4f4e4b">· Auditoría /100 fix-first</text>
-  <text x="68" y="512" font-size="12.5" fill="#4f4e4b">· Outlier ratio vs mediana</text>
-  <text x="68" y="542" class="mono" font-size="10.5" fill="#706f6c">obscura_instagram.py</text>
+  <!-- CAPA 2: NÚCLEO FASTMCP GATEWAY (FOCAL CORAL) -->
+  <rect x="34" y="164" width="1132" height="122" rx="10" fill="#171b26" stroke="#e08358" stroke-width="1.5"/>
+  <text x="54" y="187" class="mono" font-size="11" letter-spacing="1.2" fill="#e08358">CAPA 2: NÚCLEO FASTMCP GATEWAY (instagram_server.py) · FOCAL</text>
 
-  <!-- Bloque 2 -->
-  <rect x="328" y="366" width="268" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
-  <text x="348" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUE 2 · 15 TOOLS</text>
-  <text x="348" y="420" font-size="16" font-weight="600" fill="#181816">13 Skills Estratégicas</text>
-  <text x="348" y="446" font-size="12.5" fill="#4f4e4b">· Hook Scorer (26 fórmulas)</text>
-  <text x="348" y="468" font-size="12.5" fill="#4f4e4b">· Beat Sheet WPM y bucles</text>
-  <text x="348" y="490" font-size="12.5" fill="#4f4e4b">· Linter 125 car / 5 hashtags</text>
-  <text x="348" y="512" font-size="12.5" fill="#4f4e4b">· Anti-IA 3 pasadas ES/EN</text>
-  <text x="348" y="542" class="mono" font-size="10.5" fill="#706f6c">engine/*.py + data/*.json</text>
+  <rect x="54" y="200" width="352" height="72" rx="7" fill="#1e2433" stroke="#313b52"/>
+  <rect x="70" y="213" width="36" height="16" rx="3" fill="#3a2822" stroke="#e08358" stroke-width="0.8"/>
+  <text x="88" y="225" class="mono" font-size="9" text-anchor="middle" fill="#f3a27a">CORE</text>
+  <text x="114" y="226" font-size="13.5" font-weight="600" fill="#eef2ff">Gateway &amp; 35 Tools Tipadas</text>
+  <text x="70" y="246" class="mono" font-size="10.5" fill="#94a3b8">· Import dual MCPServer / FastMCP (SDK 2.x)</text>
+  <text x="70" y="262" class="mono" font-size="10.5" fill="#94a3b8">· engine/_paths.py portable (.whl + fuente)</text>
 
-  <!-- Bloque 3 -->
-  <rect x="620" y="366" width="248" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
-  <text x="640" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUE 3 · 4 TOOLS</text>
-  <text x="640" y="420" font-size="16" font-weight="600" fill="#181816">Sinergias REA v6.7</text>
-  <text x="640" y="446" font-size="12.5" fill="#4f4e4b">· Desofuscación GraphQL</text>
-  <text x="640" y="468" font-size="12.5" fill="#4f4e4b">· Catálogo API Android</text>
-  <text x="640" y="490" font-size="12.5" fill="#4f4e4b">· Radiografía telemetría</text>
-  <text x="640" y="512" font-size="12.5" fill="#4f4e4b">· Pre-vuelo 4:5 y 9:16</text>
-  <text x="640" y="542" class="mono" font-size="10.5" fill="#706f6c">rea_instagram_engine.py</text>
+  <rect x="424" y="200" width="352" height="72" rx="7" fill="#1e2433" stroke="#313b52"/>
+  <rect x="440" y="213" width="44" height="16" rx="3" fill="#1d2d45" stroke="#5b7cc2" stroke-width="0.8"/>
+  <text x="462" y="225" class="mono" font-size="9" text-anchor="middle" fill="#8eb0ff">GUARD</text>
+  <text x="492" y="226" font-size="13.5" font-weight="600" fill="#eef2ff">Seguridad &amp; Standalone</text>
+  <text x="440" y="246" class="mono" font-size="10.5" fill="#94a3b8">· Sin credenciales en Git ni wheels</text>
+  <text x="440" y="262" class="mono" font-size="10.5" fill="#94a3b8">· Fallback elegante en ElevenLabs bridge</text>
 
-  <!-- Bloque 4+5 -->
-  <rect x="892" y="366" width="260" height="196" rx="10" fill="#ffffff" stroke="#e6e5e0" stroke-width="1.2"/>
-  <text x="912" y="394" class="mono" font-size="10.5" fill="#706f6c">BLOQUES 4 &amp; 5 · 10 TOOLS</text>
-  <text x="912" y="420" font-size="16" font-weight="600" fill="#181816">Vídeo 0€ &amp; Audio IA</text>
-  <text x="912" y="446" font-size="12.5" fill="#4f4e4b">· HyperFrames 9:16 + GSAP</text>
-  <text x="912" y="468" font-size="12.5" fill="#4f4e4b">· Edge TTS + Whisper local</text>
-  <text x="912" y="490" font-size="12.5" fill="#4f4e4b">· FFmpeg mux + lint + LUFS</text>
-  <text x="912" y="512" font-size="12.5" fill="#4f4e4b">· Puente opcional ElevenLabs</text>
-  <text x="912" y="542" class="mono" font-size="10.5" fill="#706f6c">engine/video_engine.py</text>
+  <rect x="794" y="200" width="352" height="72" rx="7" fill="#1e2433" stroke="#313b52"/>
+  <rect x="810" y="213" width="52" height="16" rx="3" fill="#18332c" stroke="#46c292" stroke-width="0.8"/>
+  <text x="836" y="225" class="mono" font-size="9" text-anchor="middle" fill="#6ee7b7">QUALITY</text>
+  <text x="870" y="226" font-size="13.5" font-weight="600" fill="#eef2ff">Pre-vuelo &amp; Certificación</text>
+  <text x="810" y="246" class="mono" font-size="10.5" fill="#94a3b8">· Regla Meta dic 2025 (125 car / 5 hashtags)</text>
+  <text x="810" y="262" class="mono" font-size="10.5" fill="#94a3b8">· Aspect ratio 4:5 y 9:16 + hyperframes lint</text>
 
-  <!-- Conectores Capa 3 -> Capa 4 -->
-  <path d="M 176 562 L 176 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 462 562 L 462 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 744 562 L 744 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 1022 562 L 1022 594" stroke="#706f6c" stroke-width="1.4" fill="none" marker-end="url(#arrow)"/>
+  <!-- Conectores Capa 2 -> Capa 3 & Capa 4 -->
+  <path d="M 300 286 L 300 318" stroke="#e08358" stroke-width="1.5" fill="none" marker-end="url(#arr-coral)"/>
+  <path d="M 900 286 L 900 318" stroke="#6d8fd8" stroke-width="1.5" fill="none" marker-end="url(#arr-blue)"/>
 
-  <!-- Capa 4 & 5: Persistencia, Recursos y Seguridad -->
-  <rect x="48" y="596" width="1104" height="72" rx="10" fill="#f1f0eb" stroke="#dad9d3" stroke-width="1"/>
-  <text x="72" y="622" class="mono" font-size="11" fill="#706f6c">CAPA 4 &amp; 5 · RECURSOS, PERSISTENCIA Y SEGURIDAD</text>
-  <text x="72" y="648" font-size="13" fill="#181816">data/ (hooks, slop ES/EN, rubric)   ·   templates/voice.md   ·   instagram_storage_state.json   ·   video_studio/   ·   .env (ignorado en Git)</text>
+  <!-- CAPA 3 (IZQUIERDA): SUITE ESTRATÉGICA & ANTI-IA -->
+  <rect x="34" y="320" width="554" height="206" rx="10" fill="#161a24" stroke="#2c3446" stroke-width="1.2"/>
+  <text x="54" y="343" class="mono" font-size="11" letter-spacing="1.2" fill="#7c8aa5">CAPA 3: 13 SKILLS ESTRATÉGICAS &amp; ANTI-IA</text>
+
+  <rect x="54" y="356" width="246" height="154" rx="7" fill="#1d2230" stroke="#2e374b"/>
+  <text x="70" y="378" font-size="13.5" font-weight="600" fill="#eef2ff">Datasets Locales (data/*.json)</text>
+  <text x="70" y="400" class="mono" font-size="10.5" fill="#6ee7b7">hooks.json</text>
+  <text x="148" y="400" class="mono" font-size="10.5" fill="#94a3b8">· 26 fórmulas ES/EN</text>
+  <text x="70" y="420" class="mono" font-size="10.5" fill="#6ee7b7">slop.json</text>
+  <text x="148" y="420" class="mono" font-size="10.5" fill="#94a3b8">· clichés IA ES/EN</text>
+  <text x="70" y="440" class="mono" font-size="10.5" fill="#6ee7b7">rubric.json</text>
+  <text x="148" y="440" class="mono" font-size="10.5" fill="#94a3b8">· 12 crit. / 100 pts</text>
+  <text x="70" y="466" font-size="12.5" font-weight="600" fill="#eef2ff">Plantilla de Voz</text>
+  <text x="70" y="486" class="mono" font-size="10.5" fill="#94a3b8">templates/voice.md (@tu_usuario)</text>
+
+  <rect x="316" y="356" width="252" height="154" rx="7" fill="#1d2230" stroke="#2e374b"/>
+  <text x="332" y="378" font-size="13.5" font-weight="600" fill="#eef2ff">Motores Heurísticos (engine/)</text>
+  <text x="332" y="400" class="mono" font-size="10.5" fill="#93c5fd">hook_scorer · beat_sheet</text>
+  <text x="332" y="420" class="mono" font-size="10.5" fill="#93c5fd">caption_linter (125c / 5 #)</text>
+  <text x="332" y="440" class="mono" font-size="10.5" fill="#93c5fd">humanizer (3 pasadas ES/EN)</text>
+  <text x="332" y="460" class="mono" font-size="10.5" fill="#93c5fd">ai_detector (5 checks, 0–100)</text>
+  <text x="332" y="480" class="mono" font-size="10.5" fill="#93c5fd">profile_auditor · swipe_analyzer</text>
+  <text x="332" y="498" class="mono" font-size="10.5" fill="#94a3b8">strategy_planner (Carrusel/DM)</text>
+
+  <!-- CAPA 4 (DERECHA): OBSCURA STEALTH, REA & VÍDEO 0€ -->
+  <rect x="612" y="320" width="554" height="206" rx="10" fill="#161a24" stroke="#2c3446" stroke-width="1.2"/>
+  <text x="632" y="343" class="mono" font-size="11" letter-spacing="1.2" fill="#7c8aa5">CAPA 4: OBSCURA STEALTH, REA &amp; VÍDEO 0€</text>
+
+  <rect x="632" y="356" width="248" height="154" rx="7" fill="#1d2230" stroke="#2e374b"/>
+  <text x="648" y="378" font-size="13.5" font-weight="600" fill="#eef2ff">Extracción &amp; REA v6.7.0</text>
+  <text x="648" y="400" class="mono" font-size="10.5" fill="#6ee7b7">Obscura Stealth</text>
+  <text x="648" y="416" class="mono" font-size="10" fill="#94a3b8">JA3/JA4 · ~25 MB RAM · JSON+DOM</text>
+  <text x="648" y="440" class="mono" font-size="10.5" fill="#93c5fd">rea_instagram_engine.py</text>
+  <text x="648" y="456" class="mono" font-size="10" fill="#94a3b8">doc_id Relay · API Android Dalvik</text>
+  <text x="648" y="476" class="mono" font-size="10" fill="#94a3b8">Telemetría DOM · Audit 4:5 / 9:16</text>
+  <text x="648" y="498" class="mono" font-size="10" fill="#6ee7b7">instagram_storage_state.json</text>
+
+  <rect x="896" y="356" width="250" height="154" rx="7" fill="#1d2230" stroke="#2e374b"/>
+  <text x="912" y="378" font-size="13.5" font-weight="600" fill="#eef2ff">Audio IA &amp; Vídeo Local 9:16</text>
+  <text x="912" y="400" class="mono" font-size="10.5" fill="#f3a27a">MCP ElevenLabs (puente)</text>
+  <text x="912" y="416" class="mono" font-size="10" fill="#94a3b8">prepare · stage · list elevenlabs_io/</text>
+  <text x="912" y="440" class="mono" font-size="10.5" fill="#6ee7b7">Edge TTS + faster-whisper</text>
+  <text x="912" y="456" class="mono" font-size="10" fill="#94a3b8">Voz neural 0 € · Timestamps .srt</text>
+  <text x="912" y="480" class="mono" font-size="10.5" fill="#f3a27a">HyperFrames + FFmpeg</text>
+  <text x="912" y="496" class="mono" font-size="10" fill="#94a3b8">MP4 1080×1920 + lint + REA</text>
+
+  <!-- Conectores Capa 3/4 -> Capa 5 -->
+  <path d="M 310 526 L 310 548 L 600 548 L 600 564" stroke="#6d8fd8" stroke-width="1.4" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 890 526 L 890 548 L 600 548 L 600 564" stroke="#46c292" stroke-width="1.4" fill="none" marker-end="url(#arr-green)"/>
+
+  <!-- CAPA 5: SALIDA & FORMATOS -->
+  <rect x="34" y="566" width="1132" height="78" rx="10" fill="#161a24" stroke="#2c3446" stroke-width="1.2"/>
+  <text x="54" y="588" class="mono" font-size="11" letter-spacing="1.2" fill="#46c292">CAPA 5: SALIDA EDITORIAL, MULTIMEDIA &amp; DISTRIBUCIÓN</text>
+
+  <rect x="54" y="598" width="210" height="34" rx="6" fill="#1d2230" stroke="#2e374b"/>
+  <text x="159" y="619" font-size="12" font-weight="600" text-anchor="middle" fill="#eef2ff">Auditoría Perfil /100</text>
+  <rect x="276" y="598" width="210" height="34" rx="6" fill="#1d2230" stroke="#2e374b"/>
+  <text x="381" y="619" font-size="12" font-weight="600" text-anchor="middle" fill="#eef2ff">Carrusel 4:5 (1080×1350)</text>
+  <rect x="498" y="598" width="210" height="34" rx="6" fill="#1d2230" stroke="#2e374b"/>
+  <text x="603" y="619" font-size="12" font-weight="600" text-anchor="middle" fill="#eef2ff">Copy 125c + 5 Hashtags</text>
+  <rect x="720" y="598" width="210" height="34" rx="6" fill="#1d2230" stroke="#e08358" stroke-width="1"/>
+  <text x="825" y="619" font-size="12" font-weight="600" text-anchor="middle" fill="#f3a27a">Reel MP4 1080×1920</text>
+  <rect x="942" y="598" width="204" height="34" rx="6" fill="#1d2230" stroke="#2e374b"/>
+  <text x="1044" y="619" font-size="12" font-weight="600" text-anchor="middle" fill="#eef2ff">Release .whl / .tar.gz</text>
+
+  <!-- CATÁLOGO DE 35 HERRAMIENTAS EN 5 BLOQUES -->
+  <text x="34" y="670" class="mono" font-size="10.5" letter-spacing="1.2" fill="#e08358">CATÁLOGO COMPLETO DE 35 HERRAMIENTAS FASTMCP EN 5 BLOQUES FUNCIONALES</text>
+
+  <rect x="34" y="680" width="216" height="48" rx="6" fill="#161a24" stroke="#2c3446"/>
+  <text x="48" y="700" font-size="11.5" font-weight="600" fill="#6ee7b7">01. Obscura Stealth (6)</text>
+  <text x="48" y="717" class="mono" font-size="9" fill="#94a3b8">session · login · profile · reels</text>
+
+  <rect x="263" y="680" width="224" height="48" rx="6" fill="#161a24" stroke="#2c3446"/>
+  <text x="277" y="700" font-size="11.5" font-weight="600" fill="#93c5fd">02. 13 Skills Estratégicas (15)</text>
+  <text x="277" y="717" class="mono" font-size="9" fill="#94a3b8">hook · beats · lint · humanize · dm</text>
+
+  <rect x="500" y="680" width="216" height="48" rx="6" fill="#161a24" stroke="#2c3446"/>
+  <text x="514" y="700" font-size="11.5" font-weight="600" fill="#93c5fd">03. Sinergias REA v6.7 (4)</text>
+  <text x="514" y="717" class="mono" font-size="9.5" fill="#94a3b8">bundle · listeners · audit · apk</text>
+
+  <rect x="729" y="680" width="210" height="48" rx="6" fill="#161a24" stroke="#2c3446"/>
+  <text x="743" y="700" font-size="11.5" font-weight="600" fill="#f3a27a">04. MCP ElevenLabs (3)</text>
+  <text x="743" y="717" class="mono" font-size="9.5" fill="#94a3b8">prepare · stage · list_assets</text>
+
+  <rect x="952" y="680" width="214" height="48" rx="6" fill="#161a24" stroke="#e08358" stroke-width="1"/>
+  <text x="966" y="700" font-size="11.5" font-weight="600" fill="#f3a27a">05. Vídeo Local 0 € (7)</text>
+  <text x="966" y="717" class="mono" font-size="9" fill="#94a3b8">doctor · style · tts · stt · render</text>
 
   <!-- Pie -->
-  <text x="1152" y="696" class="mono" font-size="10.5" text-anchor="end" fill="#706f6c">solari21/mcp-instagram · MIT License · 2026</text>
+  <text x="34" y="746" class="mono" font-size="10" fill="#64748b">MCP INSTAGRAM v1.0.0 · 5 CAPAS · 35 HERRAMIENTAS · OBSCURA · REA · ELEVENLABS · HYPERFRAMES</text>
+  <text x="1166" y="746" class="mono" font-size="10" text-anchor="end" fill="#64748b">DISEÑO EDITORIAL (HTML + SVG)</text>
 </svg>

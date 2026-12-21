@@ -44,7 +44,7 @@ A diferencia de scripts opacos orientados al scraping masivo, **MCP Instagram** 
 El servidor está desacoplado en cinco capas modulares para separar los clientes MCP, el enrutado FastMCP, los cuatro bloques de capacidades y la persistencia local de sesiones y recursos:
 
 <p align="center">
-  <img src="assets/infografia_mcp_instagram.png" alt="Arquitectura Modular de 5 Capas de MCP Instagram" width="850">
+  <img src="assets/infografia_mcp_instagram.png?v=1.0.1" alt="Arquitectura Modular de 5 Capas de MCP Instagram" width="850">
 </p>
 
 ---
@@ -54,7 +54,7 @@ El servidor está desacoplado en cinco capas modulares para separar los clientes
 Secuencia operativa desde la detección de *outliers* en vivo hasta la exportación de un MP4 vertical `1080×1920` certificado y un *copy* listo para publicar:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_instagram.png" alt="Flujo Operativo End-to-End MCP Instagram" width="850">
+  <img src="assets/diagrama_flujo_mcp_instagram.png?v=1.0.1" alt="Flujo Operativo End-to-End MCP Instagram" width="850">
 </p>
 
 ---
@@ -246,6 +246,7 @@ Seguimiento interactivo disponible en [**GitHub Projects #3 - MCP Instagram Road
 * **[Jesús Moronta](https://github.com/solari21)**: Arquitectura global del servidor FastMCP, adaptación bilingüe ES/EN, integración de Obscura Stealth, sinergias REA, motor local de vídeo 9:16 y empaquetado de distribución.
 * **[Jake Schincariol](https://github.com/Jakeschincariol)** (`instagram-agent-skill`): Inspiración metodológica de las 13 skills estratégicas, catálogo de ganchos, rúbrica de perfil de 100 puntos y reglas editoriales.
 * **[morluto/rea](https://github.com/morluto/rea)**: Marco de ingeniería inversa e inspección binaria para las 4 sinergias forenses.
+* **[MCP ElevenLabs](https://github.com/elevenlabs/elevenlabs-mcp)** (`elevenlabs-mcp`): Servidor oficial y ecosistema de integración de audio IA para locuciones, clonación de voz, efectos de sonido (SFX) y música del Bloque 4.
 * **[FastMCP](https://github.com/jlowin/fastmcp)**: Framework Python para servidores MCP.
 * **HyperFrames, FFmpeg, faster-whisper y Edge TTS**: Toolchain open-source y gratuito que impulsa el Bloque 5 de vídeo local.
 
