@@ -17,8 +17,8 @@
   <rect x="0" y="0" width="1200" height="650" fill="#10131a"/>
 
   <!-- Barra superior -->
-  <text x="34" y="34" class="mono" font-size="11" letter-spacing="1.2" fill="#e08358">MCP INSTAGRAM v1.0.0 · CICLO END-TO-END · 35 HERRAMIENTAS</text>
-  <text x="1166" y="34" class="mono" font-size="10.5" text-anchor="end" fill="#64748b">OBSCURA · REA · ELEVENLABS · HYPERFRAMES</text>
+  <text x="34" y="34" class="mono" font-size="11" letter-spacing="1.2" fill="#e08358">MCP INSTAGRAM v1.1.0 · CICLO END-TO-END · 42 HERRAMIENTAS</text>
+  <text x="1166" y="34" class="mono" font-size="10.5" text-anchor="end" fill="#64748b">OBSCURA · REA · YT-DLP · ELEVENLABS · HYPERFRAMES</text>
 
   <!-- COLUMNA 01 -->
   <rect x="34" y="54" width="212" height="506" rx="10" fill="#161a24" stroke="#2c3446" stroke-width="1.2"/>
@@ -30,7 +30,7 @@
   <text x="60" y="122" class="mono" font-size="9.5" fill="#7c8aa5">EXTRACCIÓN EN VIVO</text>
   <text x="60" y="142" font-size="13" font-weight="600" fill="#eef2ff">Obscura Stealth</text>
   <text x="60" y="162" class="mono" font-size="10" fill="#93c5fd">instagram_viral_live</text>
-  <text x="60" y="180" class="mono" font-size="9.5" fill="#94a3b8">Mediana &amp; ratio &gt; 2.5x</text>
+  <text x="60" y="180" class="mono" font-size="9.5" fill="#94a3b8">ig_radar_manage · yt-dlp</text>
 
   <rect x="48" y="206" width="184" height="114" rx="7" fill="#1d2230" stroke="#2e374b"/>
   <text x="60" y="226" class="mono" font-size="9.5" fill="#7c8aa5">ESTRUCTURA</text>
@@ -76,8 +76,8 @@
 
   <rect x="278" y="342" width="184" height="104" rx="7" fill="#1d2230" stroke="#e08358" stroke-width="0.9"/>
   <text x="290" y="362" class="mono" font-size="9.5" fill="#f3a27a">AUDIO HÍBRIDO / 0 €</text>
-  <text x="290" y="382" class="mono" font-size="10.5" fill="#eef2ff">ig_video_generate_voiceover</text>
-  <text x="290" y="398" class="mono" font-size="9.5" fill="#6ee7b7">Edge TTS es-ES (0 €)</text>
+  <text x="290" y="382" class="mono" font-size="10.5" fill="#eef2ff">list_voices · preview · mix</text>
+  <text x="290" y="398" class="mono" font-size="9.5" fill="#6ee7b7">Edge TTS + ducking -14 LUFS</text>
   <text x="290" y="418" class="mono" font-size="10" fill="#f3a27a">MCP ElevenLabs (opcional)</text>
   <text x="290" y="434" class="mono" font-size="9.5" fill="#94a3b8">prepare · stage · outbox/</text>
 
@@ -113,9 +113,9 @@
 
   <rect x="508" y="454" width="184" height="90" rx="7" fill="#1d2230" stroke="#2e374b"/>
   <text x="520" y="474" class="mono" font-size="9.5" fill="#7c8aa5">DIAGNÓSTICO LOCAL</text>
-  <text x="520" y="494" class="mono" font-size="10.5" fill="#eef2ff">ig_video_doctor</text>
-  <text x="520" y="512" class="mono" font-size="9.5" fill="#94a3b8">FFmpeg · HyperFrames</text>
-  <text x="520" y="528" class="mono" font-size="9.5" fill="#94a3b8">Whisper · Edge TTS</text>
+  <text x="520" y="494" class="mono" font-size="10.5" fill="#eef2ff">cover · motion_presets</text>
+  <text x="520" y="512" class="mono" font-size="9.5" fill="#94a3b8">Portadas 9:16 / 4:5 / 1:1</text>
+  <text x="520" y="528" class="mono" font-size="9.5" fill="#6ee7b7">ig_video_doctor (local)</text>
 
   <!-- COLUMNA 04 (FOCAL CORAL) -->
   <rect x="724" y="54" width="212" height="506" rx="10" fill="#171b26" stroke="#e08358" stroke-width="1.5"/>

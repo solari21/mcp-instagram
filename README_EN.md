@@ -44,7 +44,7 @@ Unlike opaque scraping scripts, **MCP Instagram** enforces a **Human-in-the-Loop
 The server is decoupled into five modular layers separating MCP clients, FastMCP routing, the four capability blocks, and local session/resource persistence:
 
 <p align="center">
-  <img src="assets/infografia_mcp_instagram.png?v=1.0.1" alt="MCP Instagram 5-Layer Modular Architecture" width="850">
+  <img src="assets/infografia_mcp_instagram.png?v=1.1.0" alt="MCP Instagram 5-Layer Modular Architecture (v1.1.0 · 42 tools)" width="850">
 </p>
 
 ---
@@ -54,7 +54,7 @@ The server is decoupled into five modular layers separating MCP clients, FastMCP
 Operational pipeline from live outlier research to a certified `1080×1920` vertical MP4 and a feed-validated caption:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_instagram.png?v=1.0.1" alt="MCP Instagram End-to-End Workflow" width="850">
+  <img src="assets/diagrama_flujo_mcp_instagram.png?v=1.1.0" alt="MCP Instagram End-to-End Workflow (v1.1.0 · 42 tools)" width="850">
 </p>
 
 ---

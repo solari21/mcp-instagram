@@ -136,3 +136,5 @@
 - [ ] Pendiente login interactivo único (`launch_instagram_login.bat`) para generar `instagram_storage_state.json` (el intento headless se colgó >60 s por posible verificación/2FA).
 - [x] Fix de detección de sesión en `interactive_instagram_login.py` (ahora verifica directamente la cookie `sessionid` en `context.cookies()` además de `aria-label` ES/EN).
 - [x] `instagram_storage_state.json` creado y verificado (`sessionid` + `ds_user_id` presentes, 9 cookies, conversión efímera Netscape OK con 11 líneas).
+- [x] Commit `e274909`, tag `v1.1.0`, push a `origin/main`, binarios `dist/mcp_instagram-1.1.0-*` generados, workflow `Build & Release Package Distribution` (#51811528381) en **success** y Projects #3 actualizado (`v1.1.0` en `Done`, `Phase 2A`/`2B` en `Todo`).
+- [x] Diagramas visuales actualizados a `v1.1.0` (42 herramientas, 6 bloques): `assets/infografia_mcp_instagram.{svg,png}` y `assets/diagrama_flujo_mcp_instagram.{svg,png}` re-renderizados en Retina 2x y verificados visualmente (`?v=1.1.0` en `README.md`/`README_EN.md`).
