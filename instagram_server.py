@@ -53,6 +53,17 @@ from engine import (
     generate_cover_image,
     manage_radar,
     get_motion_presets,
+    render_carousel_pngs,
+    list_accounts,
+    create_account,
+    set_active_account,
+    get_active_account,
+    get_account_paths,
+    update_account_voice,
+    delete_account,
+    record_profile_snapshot,
+    get_analytics_summary,
+    export_analytics_csv,
 )
 from obscura_instagram import ObscuraInstagramEngine, get_credentials
 from rea_instagram_engine import (
@@ -765,6 +776,144 @@ def ig_motion_presets(
     de repositorios open-source MIT/Apache-2.0/Unlicense compatibles con el ecosistema.
     """
     return get_motion_presets(category=category, query=query)
+
+
+# =====================================================================
+# 7. FASE 2A: CARRUSELES 4:5 PNG, MULTI-CUENTA Y ANALÍTICAS HISTÓRICAS
+# =====================================================================
+
+@mcp.tool()
+def ig_carousel_render_png(
+    slides: List[Dict[str, Any]],
+    theme: str = "dark_editorial",
+    accent_color: str = "#22D3EE",
+    handle: str = "",
+    output_dir: Optional[str] = None,
+    certify_rea: bool = True,
+) -> Dict[str, Any]:
+    """
+    Renderiza un carrusel multi-lámina HTML/CSS a imágenes PNG 1080x1350 (4:5)
+    usando Playwright headless y certifica cada lámina con REA (`asset_type='carousel'`).
+    """
+    return render_carousel_pngs(
+        slides=slides,
+        theme=theme,
+        accent_color=accent_color,
+        handle=handle,
+        output_dir=output_dir,
+        certify_rea=certify_rea,
+    )
+
+
+@mcp.tool()
+def ig_account_manage(
+    action: str = "list",
+    slug: Optional[str] = None,
+    display_name: str = "",
+    handle: str = "",
+    voice_notes: str = "",
+    voice_content: Optional[str] = None,
+    set_active: bool = False,
+) -> Dict[str, Any]:
+    """
+    Gestiona perfiles multi-cuenta aislados (`voice.md`, `style_guide.md`, `radar.json`,
+    `storage_state.json`, `analytics.db`). Acciones: `list`, `active`, `create`,
+    `activate`, `paths`, `update_voice`, `delete`.
+    """
+    act = (action or "list").strip().lower()
+    if act == "list":
+        return list_accounts()
+    if act == "active":
+        return get_active_account()
+    if act == "create":
+        return create_account(
+            slug=slug or "",
+            display_name=display_name,
+            handle=handle,
+            voice_notes=voice_notes,
+            set_active=set_active,
+        )
+    if act == "activate":
+        return set_active_account(slug=slug or "")
+    if act == "paths":
+        try:
+            return {"ok": True, "paths": get_account_paths(slug=slug)}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+    if act == "update_voice":
+        return update_account_voice(slug=slug or "", content=voice_content or "")
+    if act == "delete":
+        return delete_account(slug=slug or "")
+    return {"ok": False, "error": f"Acción no reconocida: {action}. Usa list, active, create, activate, paths, update_voice o delete."}
+
+
+@mcp.tool()
+def ig_analytics_summary(
+    handle: Optional[str] = None,
+    limit: int = 50,
+) -> Dict[str, Any]:
+    """
+    Consulta el histórico SQLite de snapshots de perfil, métricas de reels y top outliers
+    de la cuenta activa (o filtrado por `@handle`).
+    """
+    try:
+        db_path = get_account_paths().get("analytics_db")
+    except Exception:
+        db_path = None
+    return get_analytics_summary(handle=handle, limit=limit, db_path=db_path)
+
+
+@mcp.tool()
+def ig_analytics_record_snapshot(
+    handle: str,
+    followers: int = 0,
+    following: int = 0,
+    posts_count: int = 0,
+    audit_score: Optional[float] = None,
+    median_views: Optional[float] = None,
+    outliers_count: int = 0,
+    notes: str = "",
+) -> Dict[str, Any]:
+    """
+    Registra un snapshot histórico de perfil en la base SQLite de la cuenta activa.
+    """
+    try:
+        db_path = get_account_paths().get("analytics_db")
+    except Exception:
+        db_path = None
+    return record_profile_snapshot(
+        handle=handle,
+        followers=followers,
+        following=following,
+        posts_count=posts_count,
+        audit_score=audit_score,
+        median_views=median_views,
+        outliers_count=outliers_count,
+        notes=notes,
+        db_path=db_path,
+    )
+
+
+@mcp.tool()
+def ig_analytics_export_csv(
+    table: str = "all",
+    handle: Optional[str] = None,
+    output_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Exporta el histórico de analíticas SQLite a CSV UTF-8-SIG (protegido contra
+    inyección de fórmulas Excel). `table`: `snapshots`, `reels` o `all`.
+    """
+    try:
+        db_path = get_account_paths().get("analytics_db")
+    except Exception:
+        db_path = None
+    return export_analytics_csv(
+        table=table,
+        handle=handle,
+        output_path=output_path,
+        db_path=db_path,
+    )
 
 
 def main() -> None:

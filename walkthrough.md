@@ -422,3 +422,103 @@ Integrado de forma autónoma a partir del análisis real del reel `https://www.i
 - **Sesión Instagram verificada**: `instagram_storage_state.json` creado (`5.177` B, `instagram_login_success.txt` presente, 9 cookies con `sessionid` y `ds_user_id`). Conversión efímera a Netscape (`_storage_state_to_netscape_cookies`) verificada (`11` líneas) y borrada en `finally`.
 - **Release v1.1.0 y GitHub**: commit `e274909`, tag `v1.1.0` subidos a `origin/main`, artefactos `dist/mcp_instagram-1.1.0-py3-none-any.whl` (`112.103` B) y `.tar.gz` (`854.548` B) compilados, workflow `Build & Release Package Distribution` (#51811528381) completado en `success` y GitHub Projects #3 actualizado (`v1.1.0` → `Done`, `Phase 2A` y `Phase 2B` → `Todo`).
 - **Diagramas actualizados (`v1.1.0`)**: `assets/infografia_mcp_instagram.{svg,png}` (`300.350` B) y `assets/diagrama_flujo_mcp_instagram.{svg,png}` (`287.582` B) regenerados a 2x Retina reflejando **42 herramientas** y los **6 bloques** (incluyendo `06. Studio OSS v1.1 (7)`), inspeccionados visualmente sin recortes ni solapamientos, y referenciados con `?v=1.1.0` en `README.md` y `README_EN.md`.
+
+## Backend Core: Carruseles 4:5, Multi-Cuenta, Analítica SQLite y Strix CI (2026-12-25)
+- **`engine/carousel_renderer.py`**: implementado `render_carousel_pngs(...)` con Playwright Chromium headless (`1080x1350`, `device_scale_factor=1`), 4 layouts (`cover`, `content`, `summary`, `cta`), 3 temas (`dark_editorial`, `clean_light`, `bold_gradient`), escape `html.escape(..., quote=True)` en todos los campos, `page.route` offline, validación de `#RRGGBB`, límite `1..15` slides, contención de `output_dir` y certificación con `rea_instagram_engine.rea_audit_creative_asset(..., asset_type="carousel")`.
+- **`engine/accounts.py`**: implementado aislamiento por cuenta en `accounts/<slug>/` (`list_accounts`, `create_account`, `set_active_account`, `get_active_account`, `get_account_paths`, `update_account_voice`, `delete_account`) con `active.json`, slug estricto `^[a-z0-9][a-z0-9_-]{0,31}$`, contención de `base_dir`, copia segura de `templates/voice.md` al auto-aprovisionar `default` y guardias anti-borrado de la última cuenta o cuenta activa.
+- **`engine/analytics_store.py`**: implementado almacén SQLite parametrizado (`init_analytics_db`, `record_profile_snapshot`, `record_reel_metrics`, `get_analytics_summary`, `export_analytics_csv`) con tablas `profile_snapshots` y `reel_metrics`, cierre seguro `contextlib.closing`, cálculo automático de mediana/outliers y CSV `utf-8-sig` neutralizando `=+-@\t\r`.
+- **`.github/workflows/strix_security_audit.yml`**: creado workflow `workflow_dispatch` en `ubuntu-latest` (`permissions: contents: read`) con Job 1 `static-security` (`compileall`, `bandit -ll`, `pip-audit`, artefacto `static-security-reports`) y Job 2 `strix-redteam` (`usestrix/strix` condicionado a `target_mode == 'static_plus_strix'` y `secrets.LLM_API_KEY` comprobado vía `env:` con aviso limpio si no está configurado).
+- **Verificación**:
+  - `py_compile`: PASS en los 3 módulos Python.
+  - `verify_ast_clean.py`: `0 undefined references. Clean AST!` en `engine/carousel_renderer.py`, `engine/accounts.py` y `engine/analytics_store.py`.
+  - Validación YAML (`yaml.safe_load`): PASS (`['static-security', 'strix-redteam']`).
+  - Pruebas E2E (script temporal en `scratch/` eliminado tras ejecutar): PASS en `accounts`, `analytics_store` (incluyendo SQLi y formula injection CSV) y `carousel_renderer` (`slide_01..04.png` en `dark_editorial` + `clean_light` + `bold_gradient`, todos `1080x1350` y `veredicto=CERTIFICADO`).
+- **Archivos intocados según alcance**: `engine/__init__.py`, `instagram_server.py` y `web/`.
+
+## Backend Web FastAPI & SSE (`web/backend/`) — 2026-12-25
+- **`web/backend/jobs.py`**: gestor en memoria thread-safe (`RLock`, `deque(maxlen=200)`, tope de 100 trabajos finalizados, timestamps `Europe/Madrid` con fallback) y generador SSE `subscribe_sse()` (`event: progress` / `done` / `error` + heartbeat `: heartbeat` cada 15 s) usando `loop.call_soon_threadsafe`.
+- **`web/backend/main.py`**: aplicación `FastAPI(title="MCP Instagram Studio API", version="1.2.0")` reutilizando directamente `engine/` y `rea_instagram_engine.py`, con:
+  - **Hardening**: CORS limitado a `localhost`/`127.0.0.1` (`5173`, `8765`), cabeceras `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`.
+  - **Media segura**: `/api/media/{bucket}/{rel_path:path}` con 9 buckets en whitelist (`exports`, `covers`, `audio_mixes`, `voice_previews`, `style_reference`, `carousels`, `accounts_covers`, `accounts_carousels`, `accounts_exports`), bloqueo de `..`, bytes nulos, `:` y extensiones no permitidas, verificado con `is_relative_to`.
+  - **Integración alineada con módulos opcionales**: `engine.accounts` (`accounts/<slug>/`, `get_active_account()["account"]`/`["paths"]`), `engine.carousel_renderer.render_carousel_pngs`, y `engine.analytics_store` (`record_reel_metrics(handle, reels=[...], ...)` y `export_analytics_csv` con aliases `profile_snapshots -> snapshots`, `reel_metrics -> reels`).
+  - **Portadas REA**: `POST /api/covers/generate` audita PNG 9:16 con `asset_type="story"` y 4:5/1:1 con `"carousel_slide"`.
+  - **SPA estática**: sirve `web/frontend/dist` en `/` con fallback a `index.html` sin ocultar `/api/*`.
+- **`web/backend/requirements.txt`**: `fastapi>=0.115.0`, `uvicorn>=0.30.0`, `python-multipart>=0.0.9`, `pydantic>=2.0.0` (nota: `uvicorn` pendiente de instalar en `.venv-web`).
+- **Verificación**:
+  - `py_compile`: `PY_COMPILE: OK` en `web/backend/{__init__,jobs,main}.py`.
+  - `verify_ast_clean.py`: `[PASS] 0 undefined references. Clean AST!` en los 3 archivos.
+  - `scratch/verify_web_backend.py`: `TOTAL_ROUTES=50`, `HEALTH_OK` (`accounts/carousel_renderer/analytics_store: True`), `HOOK_SCORE_OK: 88.8 FUERTE`, `PRESETS_OK: 7`, `GALLERY_OK`, `EXPORTS_OK`, `ANALYTICS_OK: True`, `RADAR_OK`, `TRAVERSAL_BLOCK_OK`, `SSE_OK`, `ALL_BACKEND_CHECKS_PASSED`.
+
+
+## Frontend Web React + Vite + Tailwind (`web/frontend/`) — 2026-12-25
+- **Arquitectura creada exclusivamente en `web/frontend/`** (sin modificar `engine/`, `instagram_server.py`, `.github/` ni `web/backend/`):
+  - **Configuración**: `package.json` (`react`, `react-dom`, `lucide-react`, `vite`, `@vitejs/plugin-react`, `tailwindcss` v3, `postcss`, `autoprefixer`), `vite.config.js` (proxy `/api` → `http://127.0.0.1:8765`), `postcss.config.js`, `tailwind.config.js` (paleta dark editorial `#0B0F1A`, `#121826`, `#182135`, `#23304A`, `#22D3EE`, `#F59E0B`, `#10B981`, `#F97316`, `#F43F5E`), `index.html`, `src/index.css`, `src/main.jsx`, `src/App.jsx`.
+  - **Servicios y Componentes**: `src/api.js` (`apiFetch`, `subscribeJobEvents` SSE, `resolveMediaUrl` priorizando `media_url`), `Badge.jsx`, `Toast.jsx`, `JobDrawer.jsx`, `Sidebar.jsx`, `TopBar.jsx`.
+  - **7 Vistas funcionales**: `ReelsStudio.jsx`, `CoversCarousels.jsx`, `RadarView.jsx`, `StrategyCopy.jsx`, `AnalyticsView.jsx`, `AccountsView.jsx`, `DoctorView.jsx`.
+- **Alineación exacta con el contrato real de `web/backend/main.py` y `engine/*`**:
+  - `/api/video/build` (`script_text`, `cta_text`, SSE `job_id` → captura automática de `project_dir`) y `/api/video/render` (`project_dir`).
+  - `/api/video/exports` (`exports`, `audio_mixes`, `voice_previews`).
+  - `/api/covers/generate` (`format_type`), `/api/carousels/render` (`slides_media` / `slides` SSE), `/api/covers/gallery` (`covers` + `carousels`).
+  - `/api/radar` (lectura de `acc.last_scan`, `median_views`, `outliers_count`, `scanned_at`, `top_outliers[].multiplo_outlier` + auto-refresco tras job `radar_scan`).
+  - `/api/strategy/beats-sheet` (`script_text`) y `/api/strategy/plan-week` (`offer`, `target_audience`, `core_topics` → `calendario_semanal`).
+  - `/api/analytics` (endpoint único SQLite: `total_snapshots`, `total_reels`, `total_outliers`, `latest_median_views`, `avg_audit_score`, `snapshots`, `top_outliers`).
+  - `/api/doctor` (`tools`, `toolchain.tools`, `session_exists`) y `/api/video/presets` (`oss_references` / `oss_ecosystem`).
+- **Verificación de build**:
+  - `npm install --no-audit --no-fund && npm run build`: **0 errores**, `vite v6.4.6`, `1590 modules transformed`, `built in 2.69s`.
+  - Salida: `web/frontend/dist/index.html` (`0.86 kB`), `dist/assets/index-CZ39qEUp.css` (`36.48 kB` / `6.78 kB` gzip), `dist/assets/index-BpkJOULv.js` (`278.80 kB` / `78.21 kB` gzip).
+
+### Pulido QA & Auditoría Frontend (`web/frontend/`) — 2026-12-25
+- **`src/api.js`**: eliminado fallback muerto `/api/media?path=...` en `resolveMediaUrl` (ahora retorna `null` para rutas no válidas) y reforzado `subscribeJobEvents` con `closeStream()` garantizado en `done`, `completed`, `failed` y `error` incluso sin `data.status` o ante JSON inválido.
+- **`src/App.jsx`**: añadido `mainRef` para restablecer scroll al cambiar `activeView`, cálculo preciso de `doctorHealthy` desde `doc.all_ready`/`playwright` + `doc.session_exists === true` (sin cortocircuito en `doc.ok`), y prioridad de `is_active` al seleccionar cuenta activa.
+- **`src/views/RadarView.jsx`, `ReelsStudio.jsx`, `CoversCarousels.jsx`**: tracking de jobs terminales ya procesados con `useRef(new Set())` (`processedRadarJobs`, `processedReelJobs`, `processedCarouselJobs`) para evitar llamadas repetidas en cada tick SSE.
+- **`src/views/CoversCarousels.jsx`**: sustituido `bold_gradient` por `bold_contrast` en `BG_STYLES` de Portada Rápida (alineado con `engine/media_studio.py`) e inicializado `handle` a `""` con `placeholder="@tu_cuenta"`.
+- **`src/views/AnalyticsView.jsx`**: tabla Top Outliers muestra `o.hook || o.caption || '(Sin texto)'` y badge `o.formula`; formulario snapshot reajustado (`Score` `md:col-span-3`, `Notas` `md:col-span-9`) y etiquetas del eje X en `TrendBarChart` ampliadas hasta 14 caracteres con `padX = 40` para no recortar `@solari21`.
+- **`src/views/AccountsView.jsx`, `TopBar.jsx`, `Sidebar.jsx`**: prioridad `acc.is_active` para la cuenta activa, `whitespace-nowrap shrink-0` en `Crear perfil`, y `Sidebar` ampliado a `w-64` con `text-[13px]` y `whitespace-nowrap` para que `"Portadas & Carruseles"` no se trunque.
+- **`src/views/DoctorView.jsx`**: lectura explícita de `doctorData.obscura` (`ok`, `available`, `path`, `version`, `message`) y grid OSS `md:grid-cols-2` con badges de licencia `shrink-0 whitespace-nowrap`.
+- **`src/views/StrategyCopy.jsx`**: diccionarios `HOOK_METRIC_LABELS` (`Duración 3s`, `Especificidad`, `Apuesta / Conflicto`, `Carga frontal`, `Audiencia / Dirección`, etc.) y `AI_METRIC_LABELS` para mostrar etiquetas en español con tildes correctas sin `capitalize`.
+- **Build de verificación**: `npm run build` (`vite v6.4.6`) → **0 errores**, `1590 modules transformed`, `built in 3.03s`, `dist/index.html` (`859` B), `dist/assets/index-_mXm2O4N.css` (`36.59 kB`), `dist/assets/index-LfopL9kE.js` (`280.52 kB`). Verificadas 0 referencias a `/media?path` en `src/api.js`.
+
+## Hardening Adversarial (`engine/accounts.py`, `engine/analytics_store.py`, `engine/carousel_renderer.py`, `.github/workflows/strix_security_audit.yml`) — 2026-12-25
+- **`engine/accounts.py`**: añadido `_ACCOUNTS_LOCK = threading.RLock()` protegiendo aprovisionamiento y mutaciones (`_provision_default_if_missing`, `get_active_account`, `create_account`, `set_active_account`, `update_account_voice`, `delete_account`), escritor atómico `_atomic_write_text` (`mkstemp` + `fsync` + `os.replace`) para `active.json`, `account.json` y `voice.md`, `acc_dir.mkdir(exist_ok=False)` con `try/except FileExistsError`, bloqueo de `is_symlink()` previo a `shutil.rmtree` en `delete_account`, fallback `os.path.commonpath` + `os.path.normcase` en `_is_within_root` y límite `MAX_VOICE_BYTES = 256 * 1024` en `update_account_voice`.
+- **`engine/analytics_store.py`**: extraído `_is_within_root` (`os.path.commonpath` + `os.path.normcase`), activado `PRAGMA journal_mode=WAL;` en `init_analytics_db`, reforzado `_csv_safe` contra formula injection (`\t/\r/\n` iniciales y `= + - @ | \uff1d \uff0b \uff0d \uff20` tras `lstrip(" \t\r\n")`), coerción `None → 0` en contadores de `record_profile_snapshot`, validación `math.isfinite` en `audit_score`, `median_views` y `outlier_multiple`, y parseo explícito de `is_outlier` en cadenas (`{"1","true","yes","si","sí"}` → `1`, `{"0","false","no",""}` → `0`).
+- **`engine/carousel_renderer.py`**: extraído `_is_within_root` (`os.path.commonpath` + `os.path.normcase`), fijado `asset_type="carousel_slide"` en `rea_audit_creative_asset`, añadidos `timeout=15000` en `page.set_content` y `page.screenshot`, cierre explícito de `context.close()` en `try/finally`, renderizado aislado en `.staging_<stamp>` movido con `os.replace` solo tras completar todas las láminas (limpieza garantizada en `finally`), y añadidos `rea_checked` / `all_certified=None` cuando `certify_rea=False`.
+- **`.github/workflows/strix_security_audit.yml`**: sustituido `$TARGETS` sin comillas por array bash `TARGETS=()` + `"${TARGETS[@]}"`, eliminada doble ejecución de `bandit` y `pip-audit` (JSON único + resumen `jq` conservando código de salida con `continue-on-error: true`), añadido `actions/setup-python@v6` (`3.12`) en `strix-redteam`, pineado `"strix-agent>=0.1,<1.0"` y retirado `|| true` redundante.
+- **Verificación**:
+  - `python -m py_compile` sobre los 3 módulos Python: **PASS**.
+  - `verify_ast_clean.py` individual en `engine/accounts.py`, `engine/analytics_store.py` y `engine/carousel_renderer.py`: **PASS** (`0 undefined references`).
+  - `yaml.safe_load` sobre `.github/workflows/strix_security_audit.yml`: **PASS** (`['static-security', 'strix-redteam']`).
+  - Smoke script `verify_hardening.py`: **PASS** (duplicados en `create_account`, tope 256 KB UTF-8 ASCII/multibyte, bloqueo real de symlink en `delete_account`, `PRAGMA journal_mode == wal`, 14 vectores CSV injection, coerción `None → 0`, rechazo de `NaN`/`inf` y parseo explícito de `is_outlier`).
+- **Archivos fuera de alcance intocados**: `web/`, `engine/__init__.py` e `instagram_server.py`.
+
+
+## Hardening Adversarial Backend Web (`web/backend/jobs.py` & `web/backend/main.py`) — 2026-12-25
+- **`web/backend/jobs.py`**:
+  - Sustituida la creación ilimitada de hilos por `ThreadPoolExecutor(max_workers=4, thread_name_prefix="ig_studio_job")`.
+  - Añadido `_seq: int` monotónico en `JobRecord` (`self._seq_counter` en `JobManager`) para podar los trabajos finalizados más antiguos de forma determinista y ordenar `list_jobs()` por `_seq` descendente.
+  - `update_job()` ignora cambios cuando `rec.status in TERMINAL_STATUSES` (`completed`, `failed`), impidiendo sobrescribir estados terminales.
+  - `append_log()` registra la línea sin re-emitir eventos SSE terminales (`done`/`error`) en trabajos ya finalizados.
+  - `subscribe_sse()` incluye `"status": "failed"` en `event: error` cuando el `job_id` no existe para cerrar inmediatamente la conexión en el cliente.
+- **`web/backend/main.py`**:
+  - Protección CSRF / cross-site dentro de `security_headers_middleware`: en métodos distintos de `GET`/`HEAD`/`OPTIONS` y en `/api/analytics/export-csv`, rechaza `Sec-Fetch-Site: cross-site` o cualquier `Origin` fuera de `ALLOWED_ORIGINS` con `403`, manteniendo las cabeceras de seguridad.
+  - `GET /api/doctor`: añadido `_find_obscura_bin()` (`OBSCURA_BIN_PATH`, `shutil.which("obscura")`, `%USERPROFILE%\.gemini\config\bin\obscura.exe`) devolviendo `{"ok": bool(path), "path": str(path) if path else "", "version": "stealth"}` en `obscura` y `tools["obscura"]`.
+  - `AnalyticsSnapshotRequest`: valores por defecto `0` (`ge=0`) en `followers`, `following`, `posts_count`, `outliers_count`, añadido `audit_score: Optional[float] = Field(default=None, ge=0, le=100)` y comprobación explícita de `snap_res.get("ok")` lanzando `HTTPException(400, ...)` en fallo.
+  - `GET /api/accounts/{slug}/files`: añadidos `style_guide_md` (texto o `""`) y `paths` (mapa serializado de rutas).
+  - `GET /api/analytics/export-csv`: adjunta `BackgroundTask(_cleanup_temp_csv, csv_path, export_dir)` para eliminar el CSV temporal tras enviarlo y añade sufijo UUID corto al archivo.
+  - `_is_rea_certified()`: exige estrictamente `bool(audit.get("aprobado")) and audit.get("veredicto") == "CERTIFICADO"`.
+  - `api_radar_scan()`: consolida `source=radar_scan` y `reels_count` en `notes` (sin kwargs descartados) y normaliza `outliers_count` a `0` si es `None`.
+  - Alineación de slug: `_ACCOUNT_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")` y propagación de `HTTPException(400, ...)` cuando `engine.accounts.get_account_paths` lanza `ValueError`.
+  - Cotas numéricas y de longitud (`Field(...)`) añadidas en `VideoDownloadReferenceRequest`, `RadarScanRequest`, `AudioMixRequest`, `BeatsSheetRequest`, `VideoRenderRequest` y `AccountVoiceUpdateRequest`.
+  - `_sanitize_output_filename()`: rechaza `.`, `..`, puntos iniciales, separadores, `:`, bytes nulos y stems vacíos; aplicado en `api_audio_mix`, `api_covers_generate` y `api_video_render` junto a `_is_relative_safe()`.
+  - Resolución consistente de `media_url` con fallback de bucket en `api_covers_generate` y `api_audio_mix`.
+- **Verificación**:
+  - `python -m py_compile "web/backend/jobs.py" "web/backend/main.py"`: **PASS** (exit 0).
+  - `verify_ast_clean.py web/backend/jobs.py`: `[PASS] 0 undefined references. Clean AST!`.
+  - `verify_ast_clean.py web/backend/main.py`: `[PASS] 0 undefined references. Clean AST!`.
+  - `.venv-web\Scripts\python.exe` `verify_backend_hardening.py`: `TESTCLIENT_CSRF=PASS`, `ALL_HARDENING_CHECKS=PASS`.
+- **Archivos fuera de alcance intocados**: `engine/`, `instagram_server.py`, `.github/`, `web/frontend/`.
+
+
+### Cierre Fase 2A (`v1.2.0`) — Verificación Final & QA
+- **Suites reales**: `tests/test_studio_web_e2e.py` (**33/33 PASSED**), `tests/test_media_studio_extensions.py` (**38/38 PASSED**), `tests/test_15_strategic_tools.py` (**15/15 OK**) → **86/86 PASSED**.
+- **QA en navegador real (`http://127.0.0.1:8765`)**: 7 vistas verificadas, 9/9 tarjetas de Doctor en **`OK`** (incluyendo `Obscura Stealth`), pills `Apache-2.0` en una línea, `Portadas & Carruseles` sin truncado, `SCORE`/`NOTAS` legibles, `@solari21` completo en gráfica, `+ Crear perfil` en una línea, tildes en sub-métricas de ganchos y **0 errores de consola / HTTP 4xx/5xx**.
+- **Release**: `pyproject.toml` → `1.2.0`, `README.md`/`README_EN.md`/`TODO.md`/`GUIA_USO.md` sincronizados a **47 herramientas**.

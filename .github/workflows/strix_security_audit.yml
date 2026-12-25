@@ -1,0 +1,150 @@
+name: Strix Security Audit (On-Demand)
+
+# Auditoría de seguridad ofensiva y estática bajo demanda (sin Docker Desktop local).
+# Secrets opcionales para Job 2 (strix-redteam):
+#   - STRIX_LLM: identificador del modelo LLM (ej. openai/gpt-4o, anthropic/claude-sonnet-4-5)
+#   - LLM_API_KEY: clave API del proveedor LLM correspondiente
+# Si LLM_API_KEY no está configurada, strix-redteam se omite limpiamente con aviso.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_mode:
+        description: "Modo de auditoría de seguridad"
+        required: true
+        type: choice
+        default: "static_plus_strix"
+        options:
+          - static_plus_strix
+          - static_only
+
+permissions:
+  contents: read
+
+jobs:
+  static-security:
+    name: Static Security (AST + Bandit + pip-audit)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies and scanners
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install bandit pip-audit
+
+      - name: Prepare security reports directory
+        run: mkdir -p security-reports
+
+      - name: Python AST compilation check
+        run: |
+          TARGETS=()
+          for path in engine/ web/backend/ instagram_server.py obscura_instagram.py rea_instagram_engine.py; do
+            if [ -e "$path" ]; then
+              TARGETS+=("$path")
+            fi
+          done
+          echo "Compiling targets: ${TARGETS[*]}"
+          python -m compileall -q "${TARGETS[@]}"
+
+      - name: Run Bandit SAST scan (non-blocking warning report)
+        continue-on-error: true
+        run: |
+          TARGETS=()
+          for path in engine/ web/backend/ instagram_server.py obscura_instagram.py rea_instagram_engine.py; do
+            if [ -e "$path" ]; then
+              TARGETS+=("$path")
+            fi
+          done
+          status=0
+          bandit -r "${TARGETS[@]}" -ll -f json -o security-reports/bandit-report.json || status=$?
+          if [ -s security-reports/bandit-report.json ]; then
+            echo "=== Bandit summary ==="
+            jq -r '(.results // []) | if length == 0 then "No medium/high issues found." else "Total issues: \(length)", (.[] | "- [\(.issue_severity)/\(.issue_confidence)] \(.test_id) \(.filename):\(.line_number) \(.issue_text)") end' security-reports/bandit-report.json
+          fi
+          exit "$status"
+
+      - name: Run pip-audit dependency CVE scan (non-blocking warning report)
+        continue-on-error: true
+        run: |
+          status=0
+          pip-audit -r requirements.txt -f json -o security-reports/pip-audit-report.json || status=$?
+          if [ -s security-reports/pip-audit-report.json ]; then
+            echo "=== pip-audit summary ==="
+            jq -r '(if type == "array" then . else (.dependencies // []) end) | map(select((.vulns // []) | length > 0)) | if length == 0 then "No known vulnerabilities found." else "Vulnerable packages: \(length)", (.[] | "- \(.name)==\(.version): \((.vulns | map(.id) | join(", ")))") end' security-reports/pip-audit-report.json
+          fi
+          exit "$status"
+
+      - name: Upload static security reports artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-security-reports
+          path: security-reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+  strix-redteam:
+    name: Strix Offensive Audit (usestrix/strix)
+    runs-on: ubuntu-latest
+    needs: static-security
+    if: ${{ inputs.target_mode == 'static_plus_strix' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Verify LLM secrets availability
+        id: check_secrets
+        env:
+          HAS_LLM_KEY: ${{ secrets.LLM_API_KEY != '' }}
+          STRIX_LLM_CFG: ${{ secrets.STRIX_LLM }}
+        run: |
+          if [ "$HAS_LLM_KEY" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            if [ -z "$STRIX_LLM_CFG" ]; then
+              echo "::notice::STRIX_LLM secret not set; defaulting inside Strix."
+            fi
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping Strix red-team job: LLM_API_KEY GitHub Secret is not configured. Configure STRIX_LLM and LLM_API_KEY in Repository Settings > Secrets and variables > Actions."
+          fi
+
+      - name: Prepare Strix report directory
+        if: steps.check_secrets.outputs.ready == 'true'
+        run: mkdir -p strix-reports
+
+      - name: Install and run Strix (usestrix/strix)
+        if: steps.check_secrets.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          STRIX_LLM: ${{ secrets.STRIX_LLM }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          python -m pip install --upgrade pip
+          # Pinned minor range to avoid unreviewed major breaking changes
+          pip install "strix-agent>=0.1,<1.0"
+          strix --target . --non-interactive --output strix-reports/
+
+      - name: Upload Strix security report artifact
+        if: always() && steps.check_secrets.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: strix-redteam-reports
+          path: strix-reports/
+          if-no-files-found: warn
+          retention-days: 30

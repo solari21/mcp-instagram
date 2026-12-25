@@ -184,3 +184,19 @@ Carpeta del estudio: `video_studio/{raw_videos,style_reference,exports,projects}
 1. Ejecuta una sola vez `launch_instagram_login.bat` e inicia sesión en esa ventana (detecta automáticamente la cookie `sessionid`).
 2. `instagram_storage_state.json` queda guardado localmente (ignorado por `.gitignore`).
 3. Cuando llamas a `ig_video_download_reference(url="https://www.instagram.com/reel/...", use_session_cookies=True)`, las cookies se convierten a un archivo Netscape temporal (`--cookies`) y se **eliminan siempre en `finally`**.
+
+
+---
+
+## Bloque 7 · Studio Fase 2A (v1.2.0 — 5 Nuevas Herramientas + Web App Local)
+
+| Herramienta | Propósito |
+| :--- | :--- |
+| `ig_carousel_render_png` | Renderiza carruseles HTML/CSS → PNG `1080×1350` (4:5) con Playwright headless, 3 temas y certificación REA `carousel_slide`. |
+| `ig_account_manage` | Gestiona perfiles aislados (`voice.md`, `style_guide.md`, `radar.json`, `storage_state.json`, `analytics.db`). |
+| `ig_analytics_summary` | Consulta el histórico SQLite WAL de snapshots de perfil, métricas de reels y top outliers. |
+| `ig_analytics_record_snapshot` | Registra un snapshot histórico de perfil en la base SQLite de la cuenta activa. |
+| `ig_analytics_export_csv` | Exporta snapshots/reels a CSV UTF-8-SIG blindado contra inyección de fórmulas Excel. |
+
+### Arrancar la App Web Local Studio
+Ejecuta `start_studio.bat` y abre **`http://127.0.0.1:8765`** para usar las 7 vistas visuales (*Estudio de Reels*, *Portadas & Carruseles*, *Radar & Outliers*, *Estrategia & Copy*, *Analíticas Históricas*, *Cuentas & Voz* y *Ajustes / Doctor*).

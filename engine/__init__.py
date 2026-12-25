@@ -39,6 +39,23 @@ from .media_studio import (
     manage_radar,
     get_motion_presets,
 )
+from .carousel_renderer import render_carousel_pngs
+from .accounts import (
+    list_accounts,
+    create_account,
+    set_active_account,
+    get_active_account,
+    get_account_paths,
+    update_account_voice,
+    delete_account,
+)
+from .analytics_store import (
+    init_analytics_db,
+    record_profile_snapshot,
+    record_reel_metrics,
+    get_analytics_summary,
+    export_analytics_csv,
+)
 
 __all__ = [
     "evaluate_hook",
@@ -75,4 +92,17 @@ __all__ = [
     "generate_cover_image",
     "manage_radar",
     "get_motion_presets",
+    "render_carousel_pngs",
+    "list_accounts",
+    "create_account",
+    "set_active_account",
+    "get_active_account",
+    "get_account_paths",
+    "update_account_voice",
+    "delete_account",
+    "init_analytics_db",
+    "record_profile_snapshot",
+    "record_reel_metrics",
+    "get_analytics_summary",
+    "export_analytics_csv",
 ]

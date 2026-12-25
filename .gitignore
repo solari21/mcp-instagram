@@ -17,6 +17,7 @@ desktop.ini
 # Entornos virtuales y caches
 .venv/
 .venv-video/
+.venv-web/
 __pycache__/
 *.pyc
 *.pyo
@@ -25,6 +26,13 @@ dist/
 build/
 *.egg-info/
 _upstream_repo/
+
+# Frontend web (dependencias y build local)
+web/frontend/node_modules/
+web/frontend/dist/
+
+# Datos multi-cuenta locales (pueden incluir sesiones/analytics privados)
+accounts/
 
 # Datos pesados y renders locales del estudio de video / audio
 video_studio/raw_videos/

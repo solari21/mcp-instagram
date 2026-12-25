@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-instagram"
-version = "1.1.0"
+version = "1.2.0"
 description = "Professional Model Context Protocol (MCP) server for Instagram strategy, Obscura Stealth extraction, REA reverse engineering, and local HyperFrames/FFmpeg/Whisper/Edge TTS video automation."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -15,12 +15,12 @@
   <a href="README_EN.md"><img src="https://img.shields.io/badge/English-Active-blue?style=for-the-badge&logo=googletranslate&logoColor=white" alt="English Version" /></a>
 </p>
 
-**MCP Instagram** is an open-source server built on the **Model Context Protocol (MCP)** and **FastMCP** (dual SDK 1.x / 2.x support). It unifies **42 tools** for content strategy, live extraction via **Obscura Stealth**, defensive reverse engineering with **REA (`rea-agents@6.7.0`)**, an optional **ElevenLabs** audio bridge, a **free local (€0) 9:16 Reels production engine** (**HyperFrames + FFmpeg + Whisper + Edge TTS**), and **clean-room open-source studio extensions** (`yt-dlp` with ephemeral cookies, voice catalog/previews, auto-ducking audio mix at -14 LUFS, Pillow 9:16/4:5/1:1 covers, local radar, and presets).
+**MCP Instagram** is an open-source server built on the **Model Context Protocol (MCP)** and **FastMCP** (dual SDK 1.x / 2.x support). It unifies **47 tools** for content strategy, live extraction via **Obscura Stealth**, defensive reverse engineering with **REA (`rea-agents@6.7.0`)**, an optional **ElevenLabs** audio bridge, a **free local (€0) 9:16 Reels production engine** (**HyperFrames + FFmpeg + Whisper + Edge TTS**), **clean-room open-source studio extensions** (`yt-dlp`, voices, auto-ducking -14 LUFS, Pillow covers, radar, presets), and **Phase 2A: Local Web Studio (`React + Vite + Tailwind` + `FastAPI` with live SSE)** including multi-slide 4:5 REA-certified carousels, multi-account isolation, SQLite/CSV analytics, and on-demand **Strix** CI security audit (`ubuntu-latest`, 0 local Docker).
 
 Unlike opaque scraping scripts, **MCP Instagram** enforces a **Human-in-the-Loop (HITL)** philosophy: it analyzes, scores, humanizes, builds, and certifies every asset while keeping final publishing and conversations firmly under human control.
 
 > [!TIP]
-> **Full Operating Guide**: For practical examples, command tables, and weekly workflows covering all 42 tools, see **[GUIA_USO.md](./GUIA_USO.md)** (Spanish).
+> **Full Operating Guide**: For practical examples, command tables, and weekly workflows covering all 47 tools, see **[GUIA_USO.md](./GUIA_USO.md)** (Spanish).
 
 ---
 
@@ -28,7 +28,7 @@ Unlike opaque scraping scripts, **MCP Instagram** enforces a **Human-in-the-Loop
 
 | Feature / Capability | Basic scraping scripts | Loose prompt skills | 🚀 **MCP Instagram (This Project)** |
 |---|:---:|:---:|:---:|
-| **Integrated MCP Tools** | 1–3 | 0 (no server) | **42 typed FastMCP tools** |
+| **Integrated MCP Tools** | 1–3 | 0 (no server) | **47 typed FastMCP tools + Web Studio** |
 | **Live Navigation & Extraction** | ❌ Fragile / heavy Chrome | ❌ No live data | ✅ **Obscura Stealth (~25 MB RAM, JA3/JA4 + dual JSON/DOM fallback)** |
 | **Strategic Suite (13 Skills)** | ❌ No | ⚠️ Manual, English-only | ✅ **Bilingual ES/EN (26 hook formulas, Beat Sheet, /100 rubric)** |
 | **Local Anti-AI Filter (€0)** | ❌ No | ⚠️ Generic | ✅ **3-pass cleaner + 5-check detector (burstiness, ES/EN slop, voice)** |
@@ -59,7 +59,7 @@ Operational pipeline from live outlier research to a certified `1080×1920` vert
 
 ---
 
-## 🛠️ Complete Tool Catalog (42 Tools)
+## 🛠️ Complete Tool Catalog (47 Tools)
 
 ### Block 1 · Live Navigation & Extraction (Obscura Stealth — 6 tools)
 * `instagram_check_session`: Verifies whether the active session is authenticated and inspects saved cookies.
@@ -115,6 +115,19 @@ Operational pipeline from live outlier research to a certified `1080×1920` vert
 * `ig_radar_manage`: Persistent local radar (`data/radar.json`) supporting `list`, `add`, `remove`, and live `scan` (Obscura + `swipe_analyzer`) with automatic `.bak` backup on corrupt JSON.
 * `ig_motion_presets`: Original production presets (HyperFrames/FFmpeg/Pillow) plus an attributed map of compatible MIT/Apache-2.0/Unlicense open-source repositories.
 
+### Block 7 · Phase 2A Studio: 4:5 Carousels, Multi-Account & Analytics (5 tools + Web App)
+* `ig_carousel_render_png`: Renders multi-slide HTML/CSS → `1080×1350` (4:5) PNG carousels via headless Playwright with 3 themes (`dark_editorial`, `clean_light`, `bold_gradient`), XSS escaping, atomic staging, and per-slide REA `carousel_slide` certification.
+* `ig_account_manage`: Isolated multi-account profiles (`voice.md`, `style_guide.md`, `style_profile.json`, `radar.json`, `storage_state.json`, `analytics.db`) with `RLock`, atomic `os.replace` writes, and symlink guards.
+* `ig_analytics_summary`: Queries the WAL-mode SQLite history of profile snapshots, reel metrics, and top outliers for the active account.
+* `ig_analytics_record_snapshot`: Records a profile snapshot into the active account's SQLite store.
+* `ig_analytics_export_csv`: Exports snapshots/reels to UTF-8-SIG CSV hardened against Excel formula injection.
+
+### 🖥️ Local Web App Studio (`start_studio.bat` — Phase 2A)
+Launches `http://127.0.0.1:8765` with **React + Vite + Tailwind CSS + FastAPI + live SSE** (46 API routes, CSRF/`Origin` hardening, and 7 views: *Reels Studio*, *Covers & Carousels*, *Radar & Outliers*, *Strategy & Copy*, *Historical Analytics*, *Accounts & Voice*, and *Settings / Doctor* 9/9 `OK`).
+```bat
+start_studio.bat
+```
+
 ---
 
 ## 📦 Download & Installation
@@ -124,7 +137,7 @@ Operational pipeline from live outlier research to a certified `1080×1920` vert
 Download official builds from [**GitHub Releases**](https://github.com/solari21/mcp-instagram/releases) or install directly:
 
 ```bash
-pip install https://github.com/solari21/mcp-instagram/releases/download/v1.1.0/mcp_instagram-1.1.0-py3-none-any.whl
+pip install https://github.com/solari21/mcp-instagram/releases/download/v1.2.0/mcp_instagram-1.2.0-py3-none-any.whl
 ```
 
 Optional extras:
@@ -233,6 +246,14 @@ ELEVENLABS_BRIDGE_DIR="C:\path\to\MCP ElevenLabs"
 
 Interactive Kanban board available at [**GitHub Projects #3 - MCP Instagram Roadmap**](https://github.com/users/solari21/projects/3) and in [`TODO.md`](./TODO.md).
 
+### ✅ Shipped (v1.2.0 — Phase 2A Complete)
+- [x] **Local Web App Studio (`React + Vite + Tailwind` + `FastAPI` + SSE)**: 7 complete views, 46 API routes, live SSE progress drawer, CSRF/`Sec-Fetch-Site`/`Origin` hardening, and `start_studio.bat`.
+- [x] **Multi-Slide 4:5 Carousel PNG Renderer** (`engine/carousel_renderer.py` + `ig_carousel_render_png`): headless Playwright, 3 themes, atomic staging, and REA `carousel_slide` certification.
+- [x] **Multi-Account Support** (`engine/accounts.py` + `ig_account_manage`): isolated profiles with `RLock`, atomic `os.replace` writes, and symlink guards.
+- [x] **Historical Analytics Exporter** (`engine/analytics_store.py` + `ig_analytics_*`): SQLite WAL + formula-injection-safe UTF-8-SIG CSV.
+- [x] **Strix CI Security Audit**: on-demand `.github/workflows/strix_security_audit.yml` on `ubuntu-latest` (0 local Docker).
+- [x] **86/86 real tests passing** (`33/33` E2E Studio + `38/38` Media Studio + `15/15` Strategic Tools) + live browser QA (**0 console/HTTP errors**) + adversarial audit completed.
+
 ### ✅ Shipped (v1.1.0)
 - [x] **Dual FastMCP Server (SDK 1.x / 2.x)** with **42 typed tools** and CLI entrypoint (`mcp-instagram`).
 - [x] **Open-Source Studio Extensions (Block 6, 7 tools)**: `yt-dlp` with SSRF protection & ephemeral `instagram_storage_state.json` → Netscape cookies bridge, `edge-tts` voice catalog/previews, FFmpeg auto-ducking + `loudnorm` (-14 LUFS) mixing, Pillow covers (9:16, 4:5, 1:1), local radar (`data/radar.json`), and open-source presets.
@@ -246,13 +267,9 @@ Interactive Kanban board available at [**GitHub Projects #3 - MCP Instagram Road
 - [x] **Free Local Video Engine** (7 tools): HyperFrames + FFmpeg + Whisper (`faster-whisper`) + Edge TTS with `lint` and REA certification.
 - [x] **Official CI/CD Distribution**: `.whl` and `.tar.gz` artifacts, `install.bat`/`install.sh`, bilingual docs, and automated GitHub Releases.
 
-### 📋 Upcoming (Phase 2 & Backlog)
-- [ ] **Phase 2A · Local Web App (`React + Vite + Tailwind` + `FastAPI`)**: Intuitive UI with SSE/WebSockets live progress reusing `engine/` and `obscura_instagram.py`.
+### 📋 Upcoming (Phase 2B & Backlog)
 - [ ] **Phase 2B · Desktop Packaging (`Tauri v2`)**: Lightweight Windows WebView2 wrapper (~50–100 MB RAM vs Electron) over the same Phase 2A UI.
-- [ ] **4:5 Multi-Slide Carousel PNG Renderer**: Direct export of HTML/CSS slides into REA-certified `1080×1350` PNGs.
-- [ ] **Multi-Account Profiles**: Isolated `voice.md`, `style_guide.md`, `radar.json`, and session states per account.
-- [ ] **Historical Analytics Exporter**: Export metrics and outlier trends to SQLite / CSV.
-- [ ] **CI Security Audit (Strix)**: Optional on-demand workflow on `ubuntu-latest` before major releases.
+- [ ] **Automated Playwright E2E tests in CI** for `web/frontend/`.
 
 ---
 
