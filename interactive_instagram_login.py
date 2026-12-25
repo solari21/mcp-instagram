@@ -88,12 +88,26 @@ with sync_playwright() as p:
     logged_in = False
 
     while time.time() - start_t < max_wait:
+        try:
+            cookies = context.cookies("https://www.instagram.com")
+            has_session = any(c.get("name") == "sessionid" and c.get("value") for c in cookies)
+        except Exception:
+            has_session = False
+
         url = page.url
-        if "instagram.com" in url and "/accounts/login" not in url and "/accounts/onetap" not in url and "two_factor" not in url and "challenge" not in url:
-            # Comprobar si hay elementos del feed o perfil
+        in_auth_flow = (
+            "/accounts/login" in url
+            or "two_factor" in url
+            or "challenge" in url
+        )
+        if has_session and not in_auth_flow:
+            logged_in = True
+            break
+
+        if "instagram.com" in url and not in_auth_flow and "/accounts/onetap" not in url:
             try:
                 has_nav = page.evaluate("""() => {
-                    return !!document.querySelector('svg[aria-label="Direct"], svg[aria-label="Mensajes"], svg[aria-label="Inicio"]');
+                    return !!document.querySelector('svg[aria-label="Direct"], svg[aria-label="Mensajes"], svg[aria-label="Messages"], svg[aria-label="Inicio"], svg[aria-label="Home"]');
                 }""")
                 if has_nav:
                     logged_in = True

@@ -15,12 +15,12 @@
   <a href="README_EN.md"><img src="https://img.shields.io/badge/English-Switch-blue?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Switch to English" /></a>
 </p>
 
-**MCP Instagram** es un servidor open-source construido sobre el **Model Context Protocol (MCP)** y **FastMCP** (compatible con SDK 1.x y 2.x). Reúne en un único servidor **35 herramientas** para estrategia editorial, auditoría en vivo con **Obscura Stealth**, ingeniería inversa defensiva con **REA (`rea-agents@6.7.0`)**, puente opcional de audio con **ElevenLabs** y un **motor local gratuito (0 €)** de producción de Reels 9:16 con **HyperFrames + FFmpeg + Whisper + Edge TTS**.
+**MCP Instagram** es un servidor open-source construido sobre el **Model Context Protocol (MCP)** y **FastMCP** (compatible con SDK 1.x y 2.x). Reúne en un único servidor **42 herramientas** para estrategia editorial, auditoría en vivo con **Obscura Stealth**, ingeniería inversa defensiva con **REA (`rea-agents@6.7.0`)**, puente opcional de audio con **ElevenLabs**, un **motor local gratuito (0 €)** de producción de Reels 9:16 (**HyperFrames + FFmpeg + Whisper + Edge TTS**) y **extensiones open-source de estudio** (`yt-dlp` con cookies efímeras, selector/muestras de voces, mezcla con *ducking* -14 LUFS, portadas Pillow 9:16/4:5/1:1, radar local y presets).
 
 A diferencia de scripts opacos orientados al scraping masivo, **MCP Instagram** sigue una filosofía estricta de **Human-in-the-Loop (HITL)**: analiza, puntúa, humaniza, monta y certifica cada pieza, dejando siempre la publicación final y las conversaciones en manos del usuario.
 
 > [!TIP]
-> **Manual Operativo Completo**: Para consultar ejemplos prácticos, tablas de referencia y flujos semanales para las 35 herramientas, revisa la **[Guía Operativa de Uso (GUIA_USO.md)](./GUIA_USO.md)**.
+> **Manual Operativo Completo**: Para consultar ejemplos prácticos, tablas de referencia y flujos semanales para las 42 herramientas, revisa la **[Guía Operativa de Uso (GUIA_USO.md)](./GUIA_USO.md)**.
 
 ---
 
@@ -28,7 +28,7 @@ A diferencia de scripts opacos orientados al scraping masivo, **MCP Instagram** 
 
 | Característica / Capacidad | Scripts básicos de scraping | Skills sueltas sin servidor | 🚀 **MCP Instagram (Este Proyecto)** |
 |---|:---:|:---:|:---:|
-| **Herramientas MCP Integradas** | 1–3 | 0 (prompts sueltos) | **35 herramientas tipadas en FastMCP** |
+| **Herramientas MCP Integradas** | 1–3 | 0 (prompts sueltos) | **42 herramientas tipadas en FastMCP** |
 | **Navegación & Extracción en Vivo** | ❌ Frágil / Chrome pesado | ❌ Sin conexión real | ✅ **Obscura Stealth (~25 MB RAM, JA3/JA4 + fallback dual JSON/DOM)** |
 | **Suite Estratégica (13 Skills)** | ❌ No | ⚠️ Manual, solo inglés | ✅ **Bilingüe ES/EN (26 fórmulas de gancho, Beat Sheet, rúbrica /100)** |
 | **Filtro Anti-IA Local (0 €)** | ❌ No | ⚠️ Genérico | ✅ **3 pasadas + panel de 5 pruebas (burstiness, slop ES/EN, voz)** |
@@ -59,7 +59,7 @@ Secuencia operativa desde la detección de *outliers* en vivo hasta la exportaci
 
 ---
 
-## 🛠️ Catálogo Completo de Herramientas (35 Herramientas)
+## 🛠️ Catálogo Completo de Herramientas (42 Herramientas)
 
 ### Bloque 1 · Navegación y Extracción en Vivo (Obscura Stealth — 6 tools)
 * `instagram_check_session`: Comprueba si la sesión activa sigue autenticada e inspecciona cookies guardadas.
@@ -106,6 +106,15 @@ Secuencia operativa desde la detección de *outliers* en vivo hasta la exportaci
 * `ig_video_build_reel`: Flujo de **1 solo prompt** (acepta guion para Edge TTS o `audio_path` propio/ElevenLabs) que construye un proyecto HyperFrames 9:16 con subtítulos palabra a palabra y contraste adaptativo.
 * `ig_video_render_reel`: Ejecuta `hyperframes lint` + `hyperframes render` a MP4 `1080×1920`, asegura pista de audio con FFmpeg y certifica el resultado con `rea_audit_creative_asset(asset_type="reel_video")`.
 
+### Bloque 6 · Extensiones Open-Source del Estudio (Clean-Room — 7 tools)
+* `ig_video_download_reference`: Descarga Reels de Instagram, Shorts o vídeos públicos con `yt-dlp` (Unlicense), protección anti-SSRF, rutas seguras y conversión efímera `instagram_storage_state.json` → `cookies.txt` Netscape (borrada siempre en `finally`).
+* `ig_video_list_voices`: Lista voces neuronales gratuitas de `edge-tts` filtradas por idioma/locale (`es`, `es-ES`, `en`, `all`) destacando las recomendadas.
+* `ig_video_preview_voice`: Genera una muestra rápida en MP3 con `edge-tts` para escuchar la voz antes de producir un Reel.
+* `ig_video_mix_audio`: Mezcla voz + música de fondo en FFmpeg con auto-ducking (`sidechaincompress`), bucle ajustado a la voz y normalización `loudnorm` (-14 LUFS).
+* `ig_cover_generate`: Generador programático de portadas PNG con Pillow (`reel` `1080×1920`, `carousel` `1080×1350`, `square` `1080×1080`) con zonas seguras y 3 estilos (`dark_grid`, `midnight_minimal`, `bold_contrast`).
+* `ig_radar_manage`: Radar local persistente (`data/radar.json`) con `list`, `add`, `remove` y `scan` en vivo (Obscura + `swipe_analyzer`) y respaldo `.bak` si el JSON se corrompe.
+* `ig_motion_presets`: Catálogo propio de presets de producción (HyperFrames/FFmpeg/Pillow) y mapa de repositorios MIT/Apache-2.0/Unlicense compatibles.
+
 ---
 
 ## 📦 Descarga e Instalación
@@ -115,7 +124,7 @@ Secuencia operativa desde la detección de *outliers* en vivo hasta la exportaci
 Descarga el paquete oficial desde [**GitHub Releases**](https://github.com/solari21/mcp-instagram/releases) o instálalo en una sola línea:
 
 ```bash
-pip install https://github.com/solari21/mcp-instagram/releases/download/v1.0.0/mcp_instagram-1.0.0-py3-none-any.whl
+pip install https://github.com/solari21/mcp-instagram/releases/download/v1.1.0/mcp_instagram-1.1.0-py3-none-any.whl
 ```
 
 Extras opcionales:
@@ -224,8 +233,12 @@ ELEVENLABS_BRIDGE_DIR="C:\ruta\a\MCP ElevenLabs"
 
 Seguimiento interactivo disponible en [**GitHub Projects #3 - MCP Instagram Roadmap**](https://github.com/users/solari21/projects/3) y en [`TODO.md`](./TODO.md).
 
+### ✅ Implementado (v1.1.0)
+- [x] **Servidor FastMCP Dual (SDK 1.x / 2.x)** con **42 herramientas** tipadas y punto de entrada CLI (`mcp-instagram`).
+- [x] **Extensiones Open-Source del Estudio (Bloque 6, 7 tools)**: `yt-dlp` con anti-SSRF y puente efímero de cookies `instagram_storage_state.json` → Netscape, catálogo/previsualización de voces `edge-tts`, mezcla FFmpeg con auto-ducking + `loudnorm` (-14 LUFS), portadas Pillow (9:16, 4:5, 1:1), radar local (`data/radar.json`) y presets open-source.
+- [x] **Hardening y Auditoría Adversarial**: escape `json.dumps()` en `obscura_instagram.py`, detección de login por cookie `sessionid` en `interactive_instagram_login.py`, **38/38** pruebas reales en `tests/test_media_studio_extensions.py` y AST limpio.
+
 ### ✅ Implementado (v1.0.0)
-- [x] **Servidor FastMCP Dual (SDK 1.x / 2.x)** con **35 herramientas** tipadas y punto de entrada CLI (`mcp-instagram`).
 - [x] **Obscura Stealth Engine** (6 tools): extracción dual JSON/DOM, persistencia de sesión y auditorías/outliers en vivo.
 - [x] **Suite Estratégica de 13 Skills** (15 tools): 26 fórmulas virales bilingües ES/EN, Beat Sheet, linter 125 car / 5 hashtags, humanizador 3 pasadas, detector IA 5 pruebas, carruseles, stories, DMs y triaje.
 - [x] **Integración REA v6.7.0** (4 tools): Relay GraphQL `doc_id`, catálogo API móvil Android, telemetría DOM y certificación binaria `4:5`/`9:16`.
@@ -233,9 +246,11 @@ Seguimiento interactivo disponible en [**GitHub Projects #3 - MCP Instagram Road
 - [x] **Motor de Vídeo Local Gratuito** (7 tools): HyperFrames + FFmpeg + Whisper (`faster-whisper`) + Edge TTS con `lint` y certificación REA.
 - [x] **Distribución Oficial CI/CD**: paquetes `.whl` y `.tar.gz`, scripts `install.bat`/`install.sh`, documentación bilingüe y GitHub Releases automatizadas.
 
-### 📋 Próximas Funcionalidades (Backlog)
-- [ ] **Renderizador de Carruseles PNG 4:5**: Exportación directa de láminas HTML/CSS a `1080×1350` certificadas con REA.
-- [ ] **Soporte Multi-Cuenta**: Perfiles aislados de `voice.md`, `style_guide.md` y sesiones independientes.
+### 📋 Próximas Funcionalidades (Fase 2 & Backlog)
+- [ ] **Fase 2A · App Web Local (`React + Vite + Tailwind` + `FastAPI`)**: Interfaz intuitiva con barras de progreso SSE/WebSockets reutilizando directamente `engine/` y `obscura_instagram.py`.
+- [ ] **Fase 2B · App de Escritorio (`Tauri v2`)**: Empaquetado ligero en WebView2 nativo de Windows (~50–100 MB RAM frente a Electron) sobre la misma UI de Fase 2A.
+- [ ] **Renderizador de Carruseles PNG 4:5 multi-lámina**: Exportación directa de láminas HTML/CSS a `1080×1350` certificadas con REA.
+- [ ] **Soporte Multi-Cuenta**: Perfiles aislados de `voice.md`, `style_guide.md`, `radar.json` y sesiones independientes.
 - [ ] **Exportador Histórico de Analíticas**: Volcado de métricas y evolución de *outliers* a SQLite / CSV.
 - [ ] **Auditoría de Seguridad CI (Strix)**: Workflow opcional bajo demanda en `ubuntu-latest` previo a cada release mayor.
 
@@ -248,7 +263,7 @@ Seguimiento interactivo disponible en [**GitHub Projects #3 - MCP Instagram Road
 * **[morluto/rea](https://github.com/morluto/rea)**: Marco de ingeniería inversa e inspección binaria para las 4 sinergias forenses.
 * **[MCP ElevenLabs](https://github.com/elevenlabs/elevenlabs-mcp)** (`elevenlabs-mcp`): Servidor oficial y ecosistema de integración de audio IA para locuciones, clonación de voz, efectos de sonido (SFX) y música del Bloque 4.
 * **[FastMCP](https://github.com/jlowin/fastmcp)**: Framework Python para servidores MCP.
-* **HyperFrames, FFmpeg, faster-whisper y Edge TTS**: Toolchain open-source y gratuito que impulsa el Bloque 5 de vídeo local.
+* **HyperFrames, FFmpeg, faster-whisper, Edge TTS, yt-dlp y Pillow**: Toolchain open-source y gratuito que impulsa los Bloques 5 y 6 de producción local.
 
 ---
 

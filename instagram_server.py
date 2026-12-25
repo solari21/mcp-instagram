@@ -46,6 +46,13 @@ from engine import (
     analyze_style_references,
     build_reel_project,
     render_reel_project,
+    download_reference_video,
+    list_edge_tts_voices,
+    preview_edge_tts_voice,
+    mix_audio_with_ducking,
+    generate_cover_image,
+    manage_radar,
+    get_motion_presets,
 )
 from obscura_instagram import ObscuraInstagramEngine, get_credentials
 from rea_instagram_engine import (
@@ -616,6 +623,148 @@ def ig_video_render_reel(
         quality=quality,
         run_lint=run_lint,
     )
+
+
+# =====================================================================
+# 6. EXTENSIONES OPEN-SOURCE DEL ESTUDIO (yt-dlp, voces, ducking, portadas, radar, presets)
+# =====================================================================
+
+@mcp.tool()
+def ig_video_download_reference(
+    url: str,
+    output_dir: Optional[str] = None,
+    max_height: int = 1080,
+    use_session_cookies: bool = True,
+) -> Dict[str, Any]:
+    """
+    Descarga un vídeo público de referencia (Reel/Short/YouTube) con `yt-dlp` (Unlicense)
+    en `video_studio/style_reference/` para analizar su ritmo y estilo o transcribirlo.
+    Si `use_session_cookies=True` y existe `instagram_storage_state.json`, convierte las cookies
+    temporalmente a formato Netscape y las borra en `finally` al terminar.
+    """
+    return download_reference_video(
+        url=url,
+        output_dir=output_dir,
+        max_height=max_height,
+        use_session_cookies=use_session_cookies,
+    )
+
+
+@mcp.tool()
+def ig_video_list_voices(
+    language: str = "es",
+    limit: int = 50,
+) -> Dict[str, Any]:
+    """
+    Lista las voces neuronales gratuitas disponibles en `edge-tts` filtradas por idioma/locale
+    (por ejemplo `es`, `es-ES`, `en` o `all`) junto con las recomendadas para Reels.
+    """
+    return list_edge_tts_voices(language=language, limit=limit)
+
+
+@mcp.tool()
+def ig_video_preview_voice(
+    voice: str = "es-ES-AlvaroNeural",
+    text: Optional[str] = None,
+    output_path: Optional[str] = None,
+    rate: str = "+0%",
+    pitch: str = "+0Hz",
+) -> Dict[str, Any]:
+    """
+    Genera una muestra corta en MP3 usando `edge-tts` para previsualizar una voz antes de producir un Reel.
+    """
+    return preview_edge_tts_voice(
+        voice=voice,
+        text=text,
+        output_path=output_path,
+        rate=rate,
+        pitch=pitch,
+    )
+
+
+@mcp.tool()
+def ig_video_mix_audio(
+    voice_path: str,
+    music_path: str,
+    output_path: Optional[str] = None,
+    music_volume: float = 0.16,
+    ducking: bool = True,
+    target_lufs: float = -14.0,
+    fade_out_seconds: float = 1.5,
+) -> Dict[str, Any]:
+    """
+    Mezcla voz + música de fondo con FFmpeg aplicando auto-ducking (`sidechaincompress`)
+    y normalización de volumen integrada (`loudnorm` a -14 LUFS por defecto).
+    """
+    return mix_audio_with_ducking(
+        voice_path=voice_path,
+        music_path=music_path,
+        output_path=output_path,
+        music_volume=music_volume,
+        ducking=ducking,
+        target_lufs=target_lufs,
+        fade_out_seconds=fade_out_seconds,
+    )
+
+
+@mcp.tool()
+def ig_cover_generate(
+    title: str,
+    subtitle: str = "",
+    format_type: str = "reel",
+    accent_color: str = "#22D3EE",
+    bg_style: str = "dark_grid",
+    badge: str = "",
+    footer: str = "",
+    output_path: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Genera una portada PNG con zonas seguras para Instagram (`reel` 1080x1920,
+    `carousel` 1080x1350 o `square` 1080x1080) lista para certificar con `instagram_rea_audit_creative`.
+    """
+    return generate_cover_image(
+        title=title,
+        subtitle=subtitle,
+        format_type=format_type,
+        accent_color=accent_color,
+        bg_style=bg_style,
+        badge=badge,
+        footer=footer,
+        output_path=output_path,
+    )
+
+
+@mcp.tool()
+def ig_radar_manage(
+    action: str = "list",
+    handle: Optional[str] = None,
+    category: str = "general",
+    notes: str = "",
+    limit: int = 12,
+) -> Dict[str, Any]:
+    """
+    Gestiona el radar local persistente de referentes (`data/radar.json`).
+    Acciones: `list`, `add`, `remove` y `scan` (escaneo en vivo con Obscura + outliers).
+    """
+    return manage_radar(
+        action=action,
+        handle=handle,
+        category=category,
+        notes=notes,
+        limit=limit,
+    )
+
+
+@mcp.tool()
+def ig_motion_presets(
+    category: str = "all",
+    query: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Devuelve presets propios de producción (HyperFrames/FFmpeg/Pillow) y el mapa
+    de repositorios open-source MIT/Apache-2.0/Unlicense compatibles con el ecosistema.
+    """
+    return get_motion_presets(category=category, query=query)
 
 
 def main() -> None:

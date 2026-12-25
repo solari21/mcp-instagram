@@ -33,6 +33,11 @@ video_studio/exports/
 video_studio/projects/
 video_studio/style_profile.json
 video_studio/style_guide.md
+video_studio/covers/
+video_studio/audio_mixes/
+video_studio/voice_previews/
+data/radar.json
+NiloStudio/
 elevenlabs_io/inbox/*
 elevenlabs_io/outbox/*
 !elevenlabs_io/README.md

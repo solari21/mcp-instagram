@@ -109,3 +109,30 @@
   - [x] Build de binarios (`dist/mcp_instagram-1.0.0-py3-none-any.whl` y `.tar.gz`), pruebas en venv aislado (`WHEEL_SMOKE_PASS`, 35 tools, `mcp-instagram.exe`), `test_15_strategic_tools.py` (15/15 PASS), `test_rea_instagram_integration.py` (7/7 PASS) y AST limpio
   - [x] Auditoría Gauntlet Loop con Árbitro Adversarial desacoplado (2 rondas -> **APROBADO**, `TOTAL_HITS=0`)
   - [x] Repositorio público `solari21/mcp-instagram`, topics, Projects V2 #3 (`https://github.com/users/solari21/projects/3`) y Release oficial `v1.0.0`
+  - [x] Rediseño de diagramas en tema oscuro (estética `MCP Linkedin`: `infografia_mcp_instagram` y `diagrama_flujo_mcp_instagram`, SVG/PNG 2x) y crédito a `MCP ElevenLabs` en `README.md` y `README_EN.md` (commit `160eeea`)
+  - [x] **Publicación en LinkedIn + Primer Comentario (Gauntlet Loop 2 rondas → APROBADO)** — `https://www.linkedin.com/feed/update/urn:li:activity:7540918756017872896/`
+    - [x] Infografía oscura `assets/infografia_mcp_instagram.png` adjunta y crédito a **ElevenLabs MCP (`elevenlabs-mcp`)**
+    - [x] Primer comentario expandido y verificado con los 3 enlaces exactos (repo, Release `v1.0.0`, Projects V2 #3) y saltos `<p>` preservados
+    - [x] Eliminado auto-enlace accidental de `install.sh`, hashtags en 1 sola línea, `REA v6.7.0` y mención al roadmap en CTA
+    - [x] Verificado en `/in/jlmoronta/recent-activity/all/`: **0 duplicados** (`mcp_instagram_post_occurrences: 1`)
+  - [x] Hashtags del post principal actualizados a `#MCP #Instagram #OpenSource #Automatizacion #ModelContextProtocol` (verificados en 1 sola línea en `linkedin_post_hashtags_r3.png`)
+
+
+## Extensión Clean-Room Open-Source (Fase 1) + Investigación App (Fase 2) — 2026-12-25
+- [x] Análisis estático seguro de `NiloStudio-Setup-1.2.8.exe` (NSIS-3 Unicode, `NotSigned`, stack OSS en `THIRD_PARTY_NOTICES.md`, sin copiar código/prompts propietarios).
+- [x] Implementación propia de `engine/media_studio.py` con 7 capacidades open-source:
+  - `ig_video_download_reference` (`yt-dlp`, anti-SSRF, `--`, `output_dir` seguro).
+  - `ig_video_list_voices` + `ig_video_preview_voice` (`edge-tts`).
+  - `ig_video_mix_audio` (FFmpeg `sidechaincompress` auto-ducking + `loudnorm` -14 LUFS).
+  - `ig_cover_generate` (Pillow 9:16, 4:5 y 1:1 con zonas seguras).
+  - `ig_radar_manage` (`data/radar.json` + Obscura + `swipe_analyzer` con respaldo de corruptos).
+  - `ig_motion_presets` (presets propios + referencias MIT/Apache-2.0).
+- [x] Registro de las 7 herramientas en `engine/__init__.py` e `instagram_server.py`.
+- [x] Pruebas reales end-to-end (`tests/test_media_studio_extensions.py`: **37 PASSED / 0 FAILED**), regresión (`test_15_strategic_tools.py`: **15/15 OK**) y auditoría AST limpia.
+- [x] Auditoría adversarial (árbitro) completada y todos los hallazgos HIGH/MEDIUM/LOW corregidos (incluyendo escape `json.dumps()` en `obscura_instagram.py`).
+- [x] Investigación comparativa de arquitectura Fase 2 (Web App local vs Tauri v2 vs Electron vs WebView2).
+
+- [x] Puente efímero de cookies `instagram_storage_state.json` → Netscape `cookies.txt` en `download_reference_video` (`use_session_cookies=True`, limpieza garantizada en `finally`, `tests/test_media_studio_extensions.py`: **38 PASSED / 0 FAILED**).
+- [ ] Pendiente login interactivo único (`launch_instagram_login.bat`) para generar `instagram_storage_state.json` (el intento headless se colgó >60 s por posible verificación/2FA).
+- [x] Fix de detección de sesión en `interactive_instagram_login.py` (ahora verifica directamente la cookie `sessionid` en `context.cookies()` además de `aria-label` ES/EN).
+- [x] `instagram_storage_state.json` creado y verificado (`sessionid` + `ds_user_id` presentes, 9 cookies, conversión efímera Netscape OK con 11 líneas).

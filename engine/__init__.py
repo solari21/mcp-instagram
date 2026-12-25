@@ -30,6 +30,15 @@ from .video_engine import (
     build_reel_project,
     render_reel_project,
 )
+from .media_studio import (
+    download_reference_video,
+    list_edge_tts_voices,
+    preview_edge_tts_voice,
+    mix_audio_with_ducking,
+    generate_cover_image,
+    manage_radar,
+    get_motion_presets,
+)
 
 __all__ = [
     "evaluate_hook",
@@ -59,4 +68,11 @@ __all__ = [
     "load_style_profile",
     "build_reel_project",
     "render_reel_project",
+    "download_reference_video",
+    "list_edge_tts_voices",
+    "preview_edge_tts_voice",
+    "mix_audio_with_ducking",
+    "generate_cover_image",
+    "manage_radar",
+    "get_motion_presets",
 ]

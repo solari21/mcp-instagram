@@ -164,3 +164,23 @@ Carpeta del estudio: `video_studio/{raw_videos,style_reference,exports,projects}
 | Diarización de múltiples hablantes | `MCP ElevenLabs` (`speech_to_text` Scribe) | Créditos |
 | Efectos de sonido (SFX) / música IA | `MCP ElevenLabs` (`text_to_sound_effects` / `compose_music`) | Créditos |
 | Montaje visual 9:16 + render MP4 | `MCP Instagram` (`ig_video_build_reel` + `ig_video_render_reel`) | **0 €** |
+
+
+---
+
+## Bloque 6 · Extensiones Open-Source del Estudio (v1.1.0 — 7 Nuevas Herramientas)
+
+| Herramienta | Propósito | Parámetros Clave |
+| :--- | :--- | :--- |
+| `ig_video_download_reference` | Descarga Reels de Instagram, Shorts o vídeos públicos con `yt-dlp` a `video_studio/style_reference/`. | `url`, `output_dir`, `max_height=1080`, `use_session_cookies=True` |
+| `ig_video_list_voices` | Lista voces neuronales gratuitas de `edge-tts` filtradas por idioma/locale. | `language="es"`, `limit=50` |
+| `ig_video_preview_voice` | Genera muestra corta en MP3 para escuchar una voz antes de producir un Reel. | `voice="es-ES-AlvaroNeural"`, `text`, `output_path` |
+| `ig_video_mix_audio` | Mezcla voz + música de fondo en FFmpeg con auto-ducking (`sidechaincompress`) y `loudnorm` (-14 LUFS). | `voice_path`, `music_path`, `music_volume=0.16`, `ducking=True`, `target_lufs=-14.0` |
+| `ig_cover_generate` | Genera portadas PNG (`reel` 1080×1920, `carousel` 1080×1350, `square` 1080×1080) con zonas seguras. | `title`, `subtitle`, `format_type="reel"`, `accent_color="#22D3EE"`, `bg_style="dark_grid"`, `badge`, `footer` |
+| `ig_radar_manage` | Radar local persistente (`data/radar.json`) de cuentas de referencia con escaneo en vivo (`Obscura` + `swipe_analyzer`). | `action="list|add|remove|scan"`, `handle`, `category`, `notes`, `limit=12` |
+| `ig_motion_presets` | Catálogo propio de presets (HyperFrames/FFmpeg/Pillow) y referencias MIT/Apache-2.0/Unlicense. | `category="all"`, `query` |
+
+### Sesión de Instagram para Reels protegidos por login
+1. Ejecuta una sola vez `launch_instagram_login.bat` e inicia sesión en esa ventana (detecta automáticamente la cookie `sessionid`).
+2. `instagram_storage_state.json` queda guardado localmente (ignorado por `.gitignore`).
+3. Cuando llamas a `ig_video_download_reference(url="https://www.instagram.com/reel/...", use_session_cookies=True)`, las cookies se convierten a un archivo Netscape temporal (`--cookies`) y se **eliminan siempre en `finally`**.

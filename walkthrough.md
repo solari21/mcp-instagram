@@ -364,3 +364,59 @@ Integrado de forma autónoma a partir del análisis real del reel `https://www.i
 | 1 | `interactive_instagram_login.py` | Ignoraba `INSTAGRAM_CREDS_FILE`, `INSTAGRAM_STORAGE_STATE_FILE`, `INSTAGRAM_USER`, `INSTAGRAM_PASS` | Alineado con variables de entorno y fallback de `obscura_instagram.py` | Resuelto |
 | 1 | `.gitignore` | Solo ignoraba `*.env`, dejando expuestas `.env.local` / `.env.production` | Reglas `.env`, `.env.*`, `!*.env.example`, `*.session`, `*.log` y archivos de SO | Resuelto |
 | 1 | `README_EN.md`, `MANIFEST.in` | Falta `(Spanish)` en enlace a `GUIA_USO.md`, `0 €` en lugar de `€0` y `.bat`/`.sh` fuera de `MANIFEST.in` | Ajustado `README_EN.md` e incluidos `install.bat`, `install.sh`, `launch_instagram_login.bat` en `MANIFEST.in` | Resuelto |
+
+### Ajuste Visual y de Créditos (`160eeea`)
+- Regenerados `assets/infografia_mcp_instagram.{svg,png}` y `assets/diagrama_flujo_mcp_instagram.{svg,png}` en paleta oscura alineada con `MCP Linkedin` (verificados visualmente sin desbordes ni recortes, `?v=1.0.1` en READMEs).
+- Añadido el crédito oficial a **MCP ElevenLabs** (`https://github.com/elevenlabs/elevenlabs-mcp`) en `README.md` y `README_EN.md`.
+- Subido a `origin/main` (`160eeea`).
+
+### Publicación Oficial en LinkedIn + Auditoría Adversarial (2 Rondas → **APROBADO**)
+- **Post en vivo**: https://www.linkedin.com/feed/update/urn:li:activity:7540918756017872896/
+- **Imagen adjunta**: `assets/infografia_mcp_instagram.png` (tema oscuro, 5 capas + 5 bloques / 35 tools).
+- **Primer comentario**: Expandido y verificado en DOM con 3 párrafos separados y los 3 enlaces clicables exactos (repo, Release `v1.0.0`, Projects V2 #3).
+- **Control anti-duplicados**: `mcp_instagram_post_occurrences: 1` en `/in/jlmoronta/recent-activity/all/`.
+- **Correcciones Ronda 1 → Ronda 2**:
+  - Eliminado auto-enlace accidental en `install.sh` (`instaladores asistidos para Windows (bat) y Linux/macOS (bash)`).
+  - Reordenados hashtags en una sola línea sin cortar palabras (`#MCP #OpenSource #Automatizacion #IA #ModelContextProtocol`).
+  - Alineada versión `REA v6.7.0` con la infografía oscura y añadido el roadmap abierto al CTA.
+- **CI/CD en GitHub Actions**: ambos workflows de `160eeea` (`CI - Build & Lint Verification` y `Build & Release Package Distribution`) en **`completed / success`**.
+- **Actualización de hashtags (22/12/2026)**: `#IA` sustituido por `#Instagram` -> `#MCP #Instagram #OpenSource #Automatizacion #ModelContextProtocol` (1 sola línea verificada en `scratch/linkedin_post_hashtags_r3.png`, 22 impresiones).
+
+
+---
+
+## Extensión Clean-Room Open-Source (Fase 1) y Arquitectura App (Fase 2) — 2026-12-25
+
+### 1. Resumen de cambios en Fase 1
+- **Nuevo módulo** `engine/media_studio.py` (100% código propio, sin código ni prompts propietarios de terceros):
+  1. `download_reference_video` (`ig_video_download_reference`): descarga vídeos públicos con `yt-dlp`, validación anti-SSRF (bloqueo de localhost, RFC1918, link-local/metadata y credenciales embebidas), separador `--` y validación de rutas seguras (`_resolve_safe_path`).
+  2. `list_edge_tts_voices` (`ig_video_list_voices`): lista voces neuronales gratuitas de `edge-tts` filtradas por idioma/locale.
+  3. `preview_edge_tts_voice` (`ig_video_preview_voice`): genera muestra MP3 real reutilizando `generate_voiceover_edge_tts`.
+  4. `mix_audio_with_ducking` (`ig_video_mix_audio`): mezcla voz + música de fondo en FFmpeg con `sidechaincompress` (auto-ducking) y `loudnorm` (-14 LUFS), validación de `has_audio` en ambos streams y números finitos.
+  5. `generate_cover_image` (`ig_cover_generate`): genera portadas PNG (`reel` 1080x1920, `carousel` 1080x1350, `square` 1080x1080) con zonas seguras para Instagram y ajuste de texto robusto (`_wrap_text` + `_truncate_to_width`).
+  6. `manage_radar` (`ig_radar_manage`): radar local persistente (`data/radar.json`) con acciones `list`, `add`, `remove`, `scan` (integrado con `ObscuraInstagramEngine` y contrato real de `swipe_analyzer.analyze_reels_swipe`: `mediana_base`, `reels_ordenados`, `es_outlier_real`) y respaldo automático `.bak` si el JSON se corrompe.
+  7. `get_motion_presets` (`ig_motion_presets`): presets propios (HyperFrames/FFmpeg/Pillow) y catálogo atribuido de proyectos MIT/Apache-2.0/Unlicense.
+- **Integración**: `engine/__init__.py` e `instagram_server.py` (sección 6 con las 7 herramientas MCP).
+- **Hardening adicional**: `obscura_instagram.py` (`json.dumps(clean_handle)` en `get_profile` y `get_reels`).
+
+### 2. Verificación real y árbitro adversarial
+- Pruebas reales end-to-end: `tests/test_media_studio_extensions.py` → **37 PASSED / 0 FAILED**.
+  - Edge TTS real: 45 voces ES detectadas, MP3 de prueba generado (`24.624` B).
+  - FFmpeg real: mezcla con ducking y loudnorm (`4.008` s, `97.846` B), rechazo de vídeo sin audio y `NaN`.
+  - Pillow real: portadas `1080x1920`, `1080x1350`, `1080x1080` y casos borde de `_wrap_text`.
+  - Seguridad: bloqueo SSRF (`127.0.0.1`, `169.254.169.254`), credenciales embebidas y path traversal.
+- Regresión: `tests/test_15_strategic_tools.py` → **15/15 OK**.
+- Auditoría AST (`verify_ast_clean.py`): **0 referencias sin definir** en `engine/media_studio.py`, `obscura_instagram.py`, `engine/__init__.py` e `instagram_server.py`.
+- Árbitro adversarial: detectó mismatch de contrato `swipe_analyzer`, SSRF/`--`, path traversal, validación de `music_path`, bordes de `_wrap_text` e interpolación JS en `obscura_instagram.py` — **todos corregidos y re-verificados**.
+
+### 3. Recomendación Fase 2 (App UI/UX)
+- **Fase 2A (MVP rápido, 0 complejidad extra)**: **Web App local** (`React + Vite + Tailwind/shadcn` + backend `FastAPI` reutilizando `engine/` y `obscura_instagram.py` con SSE/WebSockets para progreso de FFmpeg/Whisper/yt-dlp).
+- **Fase 2B (Empaquetado escritorio ligero)**: Envolver exactamente esa misma UI en **Tauri v2** (WebView2 nativo en Windows + core Rust mínimo + sidecar Python o conexión al entorno local existente), evitando los 150–500 MB extra de RAM de Electron y manteniendo toda la lógica de vídeo/IA en Python.
+
+
+### Actualización incremental: soporte de cookies para Reels con login (`yt-dlp`)
+- **`engine/media_studio.py` + `instagram_server.py`**: añadido `_storage_state_to_netscape_cookies()` y parámetro `use_session_cookies: bool = True` en `download_reference_video` / `ig_video_download_reference`. Filtra saltos de línea/tabuladores en cookies y borra el archivo temporal siempre en `finally`.
+- **Verificación**: `tests/test_media_studio_extensions.py` → **38 PASSED / 0 FAILED** (`netscape_cookie_converter_ok` incluido) y AST limpio en `engine/media_studio.py` e `instagram_server.py`.
+- **Sesión `instagram_storage_state.json`**: el login headless con Obscura se quedó bloqueado >60 s y se canceló (script temporal eliminado, sin credenciales en disco). Queda pendiente ejecutar una vez `launch_instagram_login.bat` para completar el login interactivo (2FA/checkpoint si aplica).
+- **Fix `interactive_instagram_login.py`**: añadida detección directa de la cookie `sessionid` mediante `context.cookies("https://www.instagram.com")` (antes solo dependía de `aria-label` específicos del DOM) y `aria-label` en inglés (`Messages`, `Home`). AST limpio (`verify_ast_clean.py`).
+- **Sesión Instagram verificada**: `instagram_storage_state.json` creado (`5.177` B, `instagram_login_success.txt` presente, 9 cookies con `sessionid` y `ds_user_id`). Conversión efímera a Netscape (`_storage_state_to_netscape_cookies`) verificada (`11` líneas) y borrada en `finally`.

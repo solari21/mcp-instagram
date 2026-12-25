@@ -321,7 +321,7 @@ class ObscuraInstagramEngine:
             # Extraer campos mediante script evaluado en V8 con detección de JSON estructurado de Meta
             profile_info = self.call_tool("browser_evaluate", {
                 "expression": f"""(() => {{
-                    const handle = "{clean_handle}";
+                    const handle = {json.dumps(clean_handle)};
                     
                     // 1. Intento Prioritario: JSON Estructurado de Meta (SharedData, InitialData o Script Tags)
                     try {{
@@ -443,7 +443,7 @@ class ObscuraInstagramEngine:
             reels_data = self.call_tool("browser_evaluate", {
                 "expression": f"""(() => {{
                     const limit = {limit};
-                    const clean_handle = "{clean_handle}";
+                    const clean_handle = {json.dumps(clean_handle)};
                     
                     // 1. Intento Prioritario: Extraer clips desde scripts JSON estructurados de Meta
                     try {{
