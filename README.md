@@ -44,7 +44,7 @@ A diferencia de scripts opacos orientados al scraping masivo, **MCP Instagram** 
 El servidor está desacoplado en cinco capas modulares para separar los clientes MCP, el enrutado FastMCP, los cuatro bloques de capacidades y la persistencia local de sesiones y recursos:
 
 <p align="center">
-  <img src="assets/infografia_mcp_instagram.png?v=1.1.0" alt="Arquitectura Modular de 5 Capas de MCP Instagram (v1.1.0 · 42 herramientas)" width="850">
+  <img src="assets/infografia_mcp_instagram.png?v=1.2.0" alt="Arquitectura Modular de 5 Capas de MCP Instagram (v1.2.0 · 47 herramientas + Web Studio)" width="850">
 </p>
 
 ---
@@ -54,7 +54,7 @@ El servidor está desacoplado en cinco capas modulares para separar los clientes
 Secuencia operativa desde la detección de *outliers* en vivo hasta la exportación de un MP4 vertical `1080×1920` certificado y un *copy* listo para publicar:
 
 <p align="center">
-  <img src="assets/diagrama_flujo_mcp_instagram.png?v=1.1.0" alt="Flujo Operativo End-to-End MCP Instagram (v1.1.0 · 42 herramientas)" width="850">
+  <img src="assets/diagrama_flujo_mcp_instagram.png?v=1.2.0" alt="Flujo Operativo End-to-End MCP Instagram (v1.2.0 · 47 herramientas + Web Studio)" width="850">
 </p>
 
 ---
