@@ -12,6 +12,7 @@ Capacidades implementadas con código propio y librerías de código abierto:
 
 from __future__ import annotations
 
+import base64
 import ipaddress
 import json
 import math
@@ -21,6 +22,8 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import urllib.error
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -49,6 +52,8 @@ DEFAULT_STORAGE_STATE_PATH = Path(
     os.environ.get("INSTAGRAM_STORAGE_STATE_FILE", str(PROJECT_ROOT / "instagram_storage_state.json"))
 )
 DEFAULT_COVERS_DIR = DEFAULT_STUDIO_DIR / "covers"
+DEFAULT_BACKGROUNDS_DIR = DEFAULT_STUDIO_DIR / "backgrounds"
+DEFAULT_GEMINI_IMAGE_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-nano-banana-2.1")
 DEFAULT_AUDIO_MIX_DIR = DEFAULT_STUDIO_DIR / "audio_mixes"
 DEFAULT_REFERENCE_DIR = DEFAULT_STUDIO_DIR / "style_reference"
 
@@ -839,13 +844,18 @@ def generate_cover_image(
     badge: str = "",
     footer: str = "",
     output_path: Optional[str] = None,
+    background_image: Optional[str] = None,
+    bg_blur: int = 0,
+    bg_overlay_opacity: float = 0.58,
 ) -> Dict[str, Any]:
     """
     Genera una portada profesional PNG en 1080x1920 (`reel`), 1080x1350 (`carousel`)
     o 1080x1080 (`square`) con zonas seguras para la cuadrícula de Instagram.
+    Soporta imagen de fondo personalizada (`background_image`) con desenfoque
+    (`bg_blur`) y oscurecido de contraste (`bg_overlay_opacity`).
     """
     try:
-        from PIL import Image, ImageDraw
+        from PIL import Image, ImageDraw, ImageFilter, ImageOps
     except ImportError:
         return {"ok": False, "error": "Pillow no está instalado en el entorno Python actual."}
 
@@ -875,16 +885,36 @@ def generate_cover_image(
     img = Image.new("RGB", (width, height), bg_top)
     draw = ImageDraw.Draw(img, "RGBA")
 
-    # Gradiente vertical suave
-    for y in range(height):
-        t = y / max(1, height - 1)
-        r = int(bg_top[0] * (1 - t) + bg_bot[0] * t)
-        g = int(bg_top[1] * (1 - t) + bg_bot[1] * t)
-        b = int(bg_top[2] * (1 - t) + bg_bot[2] * t)
-        draw.line([(0, y), (width, y)], fill=(r, g, b))
+    used_bg_image = False
+    if background_image and str(background_image).strip():
+        bg_path, bg_err = _resolve_safe_path(str(background_image))
+        if bg_path is None or not bg_path.is_file():
+            return {"ok": False, "error": f"Imagen de fondo inválida: {bg_err or background_image}"}
+        try:
+            with Image.open(bg_path) as raw_bg:
+                fitted = ImageOps.fit(raw_bg.convert("RGB"), (width, height), method=Image.Resampling.LANCZOS)
+            blur_radius = max(0, min(int(bg_blur or 0), 32))
+            if blur_radius > 0:
+                fitted = fitted.filter(ImageFilter.GaussianBlur(radius=blur_radius))
+            img.paste(fitted, (0, 0))
+            draw = ImageDraw.Draw(img, "RGBA")
+            scrim_op = max(0.0, min(float(bg_overlay_opacity if bg_overlay_opacity is not None else 0.58), 0.92))
+            scrim_alpha = int(round(scrim_op * 255))
+            draw.rectangle([(0, 0), (width, height)], fill=(6, 10, 20, scrim_alpha))
+            used_bg_image = True
+        except Exception as exc:
+            return {"ok": False, "error": f"No se pudo procesar la imagen de fondo: {exc}"}
+    else:
+        # Gradiente vertical suave
+        for y in range(height):
+            t = y / max(1, height - 1)
+            r = int(bg_top[0] * (1 - t) + bg_bot[0] * t)
+            g = int(bg_top[1] * (1 - t) + bg_bot[1] * t)
+            b = int(bg_top[2] * (1 - t) + bg_bot[2] * t)
+            draw.line([(0, y), (width, y)], fill=(r, g, b))
 
     # Detalle geométrico / retícula
-    if style == "dark_grid":
+    if style == "dark_grid" and not used_bg_image:
         step = 90
         for x in range(0, width, step):
             draw.line([(x, 0), (x, height)], fill=(148, 163, 184, 22), width=1)
@@ -980,8 +1010,163 @@ def generate_cover_image(
         "width": width,
         "height": height,
         "bg_style": style,
+        "used_background_image": used_bg_image,
         "accent_color": accent_color if _HEX_COLOR_RE.match(accent_color or "") else "#22D3EE",
         "size_bytes": out_file.stat().st_size,
+        "sha256": _sha256_file(out_file),
+        "created_at": _now_madrid_iso(),
+    }
+
+
+def _resolve_gemini_api_key() -> str:
+    """Resuelve GEMINI_API_KEY desde entorno o archivos .env locales sin exponer secretos."""
+    key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or "").strip()
+    if key:
+        return key
+    candidates = [
+        PROJECT_ROOT / ".env",
+        Path(os.environ.get("USERPROFILE", os.path.expanduser("~"))) / ".gemini" / "config" / "gemini.env",
+    ]
+    for env_path in candidates:
+        if not env_path.is_file():
+            continue
+        try:
+            for raw_line in env_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                if k.strip() in {"GEMINI_API_KEY", "GOOGLE_API_KEY"}:
+                    val = v.strip().strip('"').strip("'")
+                    if val:
+                        return val
+        except Exception:
+            continue
+    return ""
+
+
+def generate_gemini_background(
+    prompt: str,
+    aspect_ratio: str = "4:5",
+    output_dir: Optional[str] = None,
+    model: Optional[str] = None,
+    timeout_seconds: int = 90,
+) -> Dict[str, Any]:
+    """
+    Genera una imagen de fondo usando la API oficial REST de Gemini (`generateContent`
+    con `responseModalities: ['TEXT', 'IMAGE']`). Requiere `GEMINI_API_KEY`.
+    """
+    clean_prompt = (prompt or "").strip()
+    if not clean_prompt:
+        return {"ok": False, "error": "El prompt para generar el fondo no puede estar vacío."}
+    if len(clean_prompt) > 1000:
+        return {"ok": False, "error": "El prompt supera el máximo permitido (1000 caracteres)."}
+
+    api_key = _resolve_gemini_api_key()
+    if not api_key:
+        return {
+            "ok": False,
+            "missing_api_key": True,
+            "error": (
+                "Falta GEMINI_API_KEY. Añádela en el archivo .env del proyecto "
+                "(GEMINI_API_KEY=tu_clave) o en variables de entorno para generar fondos con Gemini."
+            ),
+        }
+
+    chosen_model = (model or os.environ.get("GEMINI_IMAGE_MODEL") or DEFAULT_GEMINI_IMAGE_MODEL).strip()
+    if not re.match(r"^[A-Za-z0-9._-]+$", chosen_model):
+        return {"ok": False, "error": f"Nombre de modelo Gemini inválido: {chosen_model}"}
+
+    if output_dir:
+        out_dir, d_err = _resolve_safe_path(output_dir)
+        if out_dir is None:
+            return {"ok": False, "error": f"output_dir bloqueado: {d_err}"}
+    else:
+        out_dir = DEFAULT_BACKGROUNDS_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    ratio_label = aspect_ratio if aspect_ratio in {"9:16", "4:5", "1:1", "16:9"} else "4:5"
+    full_prompt = (
+        f"{clean_prompt}. "
+        f"Aspect ratio {ratio_label}. Background photography/illustration suitable for social media text overlay: "
+        "no text, no watermarks, no letters, clean composition with subtle dark moody tones."
+    )
+
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{chosen_model}:generateContent"
+    payload = json.dumps({
+        "contents": [{"role": "user", "parts": [{"text": full_prompt}]}],
+        "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]},
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        endpoint,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=max(15, min(int(timeout_seconds), 180))) as resp:
+            raw_body = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        err_text = exc.read().decode("utf-8", errors="replace")[:500] if exc.fp else str(exc)
+        return {
+            "ok": False,
+            "error": f"Gemini API devolvió HTTP {exc.code}.",
+            "details": err_text,
+            "model": chosen_model,
+        }
+    except Exception as exc:
+        return {"ok": False, "error": f"Error conectando con Gemini API: {exc}", "model": chosen_model}
+
+    try:
+        data = json.loads(raw_body)
+    except json.JSONDecodeError:
+        return {"ok": False, "error": "Respuesta JSON inválida de Gemini API."}
+
+    img_b64 = None
+    mime_type = "image/png"
+    for cand in data.get("candidates", []) or []:
+        parts = (cand.get("content") or {}).get("parts", []) or []
+        for part in parts:
+            inline = part.get("inlineData") or part.get("inline_data")
+            if isinstance(inline, dict) and inline.get("data"):
+                img_b64 = inline["data"]
+                mime_type = str(inline.get("mimeType") or inline.get("mime_type") or "image/png")
+                break
+        if img_b64:
+            break
+
+    if not img_b64:
+        return {
+            "ok": False,
+            "error": "Gemini respondió sin datos de imagen (prueba otro prompt o modelo).",
+            "model": chosen_model,
+        }
+
+    try:
+        raw_bytes = base64.b64decode(img_b64)
+    except Exception as exc:
+        return {"ok": False, "error": f"No se pudo decodificar la imagen base64 de Gemini: {exc}"}
+
+    ext = ".jpg" if "jpeg" in mime_type.lower() or "jpg" in mime_type.lower() else (".webp" if "webp" in mime_type.lower() else ".png")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    out_file = out_dir / f"gemini_{_slugify(clean_prompt)[:28]}_{stamp}{ext}"
+    out_file.write_bytes(raw_bytes)
+
+    return {
+        "ok": True,
+        "filename": out_file.name,
+        "file_path": _portable_path(out_file),
+        "absolute_path": str(out_file),
+        "size_bytes": out_file.stat().st_size,
+        "mime_type": mime_type,
+        "model": chosen_model,
+        "aspect_ratio": ratio_label,
+        "prompt": clean_prompt,
         "sha256": _sha256_file(out_file),
         "created_at": _now_madrid_iso(),
     }

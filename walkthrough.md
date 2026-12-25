@@ -539,3 +539,13 @@ Integrado de forma autónoma a partir del análisis real del reel `https://www.i
 - Integrado en **Portada Rápida (Pillow)** y **Carrusel Multi-Lámina 4:5 (Playwright + REA)** en `web/frontend/src/views/CoversCarousels.jsx`.
 - Build `npm run build`: **0 errores** (`1591 modules transformed`, `1.39s`).
 - `TODO.md` y GitHub Projects #3 (`Phase 2.1 — Interactive Color Picker Popover`) actualizados a **`Done`**.
+
+
+### Fase 2.2 — Fondos Personalizados + Generación con Gemini Imagen
+- **`engine/media_studio.py`**:
+  - `generate_cover_image(...)`: soporte de `background_image`, `bg_blur` (`0–32 px`) y `bg_overlay_opacity` (`0.0–0.92`) con `ImageOps.fit`, `GaussianBlur` y scrim de contraste.
+  - `generate_gemini_background(...)`: generación de fondos vía REST oficial de Gemini (`generateContent` con `responseModalities: ["TEXT", "IMAGE"]`), resolución segura de `GEMINI_API_KEY` desde entorno/`.env` (error limpio si falta).
+- **`engine/carousel_renderer.py`**: soporte de `background_image`, `bg_blur` y `bg_overlay_opacity` mediante data URI validado (`<=15 MB`, PNG/JPEG/WebP, rutas seguras) renderizado detrás de las láminas 4:5.
+- **`web/backend/main.py`**: nuevos endpoints `GET /api/backgrounds`, `POST /api/backgrounds/upload`, `DELETE /api/backgrounds/{filename}`, `POST /api/backgrounds/generate-gemini`, bucket seguro `accounts_backgrounds` (con fix de `backgrounds_dir` en `_get_account_paths_safe`) e integración en `/api/covers/generate` y `/api/carousels/render`.
+- **`web/frontend/src/components/BackgroundPicker.jsx` + `CoversCarousels.jsx`**: subida, galería, borrado, prompt Gemini con aviso si falta `GEMINI_API_KEY`, sliders de blur/oscurecido y previsualización CSS en vivo.
+- **Verificación real**: **8/8 E2E PASSED** (incluyendo portada con fondo + blur + `rea_certified=True`, carrusel 4:5 con fondo vía SSE + `all_certified=True`, bloqueo de *path traversal* `400`, error limpio `400` sin `GEMINI_API_KEY`), AST limpio y `npm run build` en `1.75s`.

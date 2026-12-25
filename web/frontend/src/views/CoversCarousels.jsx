@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import Badge from '../components/Badge.jsx';
+import BackgroundPicker from '../components/BackgroundPicker.jsx';
 import ColorPickerPopover from '../components/ColorPickerPopover.jsx';
 import { apiFetch, resolveMediaUrl, formatBytes, formatDateTime } from '../api.js';
 
@@ -83,6 +84,12 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
   const [footer, setFooter] = useState('@tu_cuenta · MCP Instagram');
   const [accentColor, setAccentColor] = useState('#22D3EE');
   const [bgStyle, setBgStyle] = useState('dark_grid');
+  const [coverBgUrl, setCoverBgUrl] = useState('');
+  const [coverBgBlur, setCoverBgBlur] = useState(4);
+  const [coverBgOpacity, setCoverBgOpacity] = useState(0.58);
+  const [carouselBgUrl, setCarouselBgUrl] = useState('');
+  const [carouselBgBlur, setCarouselBgBlur] = useState(6);
+  const [carouselBgOpacity, setCarouselBgOpacity] = useState(0.62);
   const [showSafeZone, setShowSafeZone] = useState(true);
   const [genLoading, setGenLoading] = useState(false);
   const [generatedCover, setGeneratedCover] = useState(null);
@@ -159,6 +166,9 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
           footer: footer.trim(),
           accent_color: accentColor,
           bg_style: bgStyle,
+          background_image: coverBgUrl || undefined,
+          bg_blur: coverBgBlur,
+          bg_overlay_opacity: coverBgOpacity,
         },
       });
       setGeneratedCover(res);
@@ -213,6 +223,9 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
           theme,
           handle: handle.trim(),
           accent_color: carouselAccent,
+          background_image: carouselBgUrl || undefined,
+          bg_blur: carouselBgBlur,
+          bg_overlay_opacity: carouselBgOpacity,
           slides: slides.map(({ id, ...rest }) => rest),
         },
       });
@@ -324,6 +337,17 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
               <ColorPickerPopover value={accentColor} onChange={setAccentColor} label="Color de acento" />
             </div>
 
+            <BackgroundPicker
+              selectedUrl={coverBgUrl}
+              onSelect={setCoverBgUrl}
+              blur={coverBgBlur}
+              onBlurChange={setCoverBgBlur}
+              opacity={coverBgOpacity}
+              onOpacityChange={setCoverBgOpacity}
+              aspectRatio={format === 'reel' ? '9:16' : format === 'square' ? '1:1' : '4:5'}
+              toast={toast}
+            />
+
             <button
               type="button"
               onClick={handleGenerateCover}
@@ -366,6 +390,20 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
                         : 'bg-gradient-to-br from-[#0B0F1A] via-[#131C31] to-[#1E293B]'
                   }`}
                 >
+                  {coverBgUrl && (
+                    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+                      <img
+                        src={coverBgUrl}
+                        alt=""
+                        className="h-full w-full scale-105 object-cover"
+                        style={{ filter: `blur(${coverBgBlur}px)` }}
+                      />
+                      <div
+                        className="absolute inset-0"
+                        style={{ backgroundColor: `rgba(6,10,20,${coverBgOpacity})` }}
+                      />
+                    </div>
+                  )}
                   {/* Safe Zone Overlay */}
                   {showSafeZone && (
                     <div
@@ -494,6 +532,17 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
               </div>
               <ColorPickerPopover value={carouselAccent} onChange={setCarouselAccent} label="Color de acento" />
             </div>
+
+            <BackgroundPicker
+              selectedUrl={carouselBgUrl}
+              onSelect={setCarouselBgUrl}
+              blur={carouselBgBlur}
+              onBlurChange={setCarouselBgBlur}
+              opacity={carouselBgOpacity}
+              onOpacityChange={setCarouselBgOpacity}
+              aspectRatio="4:5"
+              toast={toast}
+            />
 
             {/* Dynamic Slide Cards */}
             <div className="grid gap-4 md:grid-cols-2">

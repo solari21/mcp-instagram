@@ -36,6 +36,7 @@ from .media_studio import (
     preview_edge_tts_voice,
     mix_audio_with_ducking,
     generate_cover_image,
+    generate_gemini_background,
     manage_radar,
     get_motion_presets,
 )
@@ -90,6 +91,7 @@ __all__ = [
     "preview_edge_tts_voice",
     "mix_audio_with_ducking",
     "generate_cover_image",
+    "generate_gemini_background",
     "manage_radar",
     "get_motion_presets",
     "render_carousel_pngs",

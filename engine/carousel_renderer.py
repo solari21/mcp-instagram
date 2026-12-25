@@ -10,6 +10,7 @@ HTML estricto (`html.escape`) contra XSS y certificación binaria opcional media
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import html
 import os
@@ -269,6 +270,29 @@ def _title_font_size(title: str, slide_type: str) -> int:
     return 46
 
 
+def _encode_bg_data_uri(background_image: Optional[str]) -> Tuple[Optional[str], str]:
+    """Valida una imagen local dentro de PROJECT_ROOT/tempdir y la devuelve como data URI."""
+    if not background_image or not str(background_image).strip():
+        return None, ""
+    try:
+        resolved = Path(background_image).expanduser().resolve()
+    except Exception as exc:
+        return None, f"Ruta de fondo inválida: {exc}"
+    allowed = [PROJECT_ROOT.resolve(), Path(tempfile.gettempdir()).resolve()]
+    if not any(_is_within_root(resolved, r) for r in allowed):
+        return None, f"Ruta de fondo fuera de directorios permitidos: {resolved}"
+    if not resolved.is_file():
+        return None, f"Imagen de fondo no encontrada: {resolved}"
+    ext = resolved.suffix.lower()
+    mime_map = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+    if ext not in mime_map:
+        return None, f"Formato de imagen no soportado ({ext}). Usa PNG, JPEG o WebP."
+    if resolved.stat().st_size > 15 * 1024 * 1024:
+        return None, "La imagen de fondo supera el máximo permitido (15 MB)."
+    b64 = base64.b64encode(resolved.read_bytes()).decode("ascii")
+    return f"data:{mime_map[ext]};base64,{b64}", ""
+
+
 def _build_slide_html(
     slide: Dict[str, Any],
     index: int,
@@ -276,6 +300,9 @@ def _build_slide_html(
     theme: str,
     accent_color: str,
     handle: str,
+    bg_data_uri: Optional[str] = None,
+    bg_blur: int = 0,
+    bg_overlay_opacity: float = 0.62,
 ) -> str:
     """Construye el documento HTML5 autocontenido (1080x1350 exacto) con escape XSS estricto."""
     slide_type = str(slide.get("type") or ("cover" if index == 1 else "content")).strip().lower()
@@ -352,6 +379,18 @@ def _build_slide_html(
         footer_left = esc_handle or "DESLIZA"
         footer_right = counter_label
 
+    bg_layer_html = ""
+    if bg_data_uri:
+        safe_blur = max(0, min(int(bg_blur or 0), 32))
+        safe_op = max(0.0, min(float(bg_overlay_opacity if bg_overlay_opacity is not None else 0.62), 0.92))
+        scrim_rgb = "248, 250, 252" if theme == "clean_light" else "6, 10, 20"
+        bg_layer_html = (
+            f'<div style="position:absolute;inset:0;z-index:0;overflow:hidden;">'
+            f'<img src="{bg_data_uri}" alt="" style="width:100%;height:100%;object-fit:cover;'
+            f'transform:scale(1.06);filter:blur({safe_blur}px);" />'
+            f'<div style="position:absolute;inset:0;background:rgba({scrim_rgb},{safe_op:.2f});"></div>'
+            f'</div>'
+        )
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -622,15 +661,16 @@ def _build_slide_html(
 </head>
 <body>
   <div class="canvas">
-    <div class="grid-overlay"></div>
-    <div class="top-row">
+    {bg_layer_html}
+    <div class="grid-overlay" style="position:relative;z-index:1;{('display:none;' if bg_data_uri else '')}"></div>
+    <div class="top-row" style="position:relative;z-index:2;">
       {badge_html}
       <div class="top-index">{counter_label}</div>
     </div>
-    <div class="main-area">
+    <div class="main-area" style="position:relative;z-index:2;">
       {main_content}
     </div>
-    <div class="footer-area">
+    <div class="footer-area" style="position:relative;z-index:2;">
       <div class="progress-track"><div class="progress-fill"></div></div>
       <div class="footer-meta">
         <span>{footer_left}</span>
@@ -658,11 +698,17 @@ def render_carousel_pngs(
     handle: str = "",
     output_dir: Optional[str] = None,
     certify_rea: bool = True,
+    background_image: Optional[str] = None,
+    bg_blur: int = 0,
+    bg_overlay_opacity: float = 0.62,
 ) -> Dict[str, Any]:
     """
     Renderiza entre 1 y 15 diapositivas HTML/CSS como PNG exactos 1080x1350 (4:5)
     usando Playwright Chromium headless y certifica opcionalmente cada PNG con REA.
     """
+    bg_data_uri, bg_err = _encode_bg_data_uri(background_image)
+    if bg_err:
+        return {"ok": False, "error": bg_err}
     if not isinstance(slides, list) or len(slides) < MIN_SLIDES or len(slides) > MAX_SLIDES:
         return {
             "ok": False,
@@ -741,6 +787,9 @@ def render_carousel_pngs(
                             theme=norm_theme,
                             accent_color=norm_accent,
                             handle=handle,
+                            bg_data_uri=bg_data_uri,
+                            bg_blur=bg_blur,
+                            bg_overlay_opacity=bg_overlay_opacity,
                         )
                         filename = f"slide_{idx:02d}.png"
                         staging_png = (staging_dir / filename).resolve()

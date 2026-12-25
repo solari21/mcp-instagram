@@ -24,7 +24,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from fastapi import Body, FastAPI, HTTPException, Query, Request, Response
+from fastapi import Body, FastAPI, File, HTTPException, Query, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -44,6 +44,7 @@ from engine import (
     evaluate_hook,
     generate_comments,
     generate_cover_image,
+    generate_gemini_background,
     get_motion_presets,
     lint_caption,
     list_edge_tts_voices,
@@ -82,18 +83,21 @@ STATIC_MEDIA_BUCKETS: Dict[str, Path] = {
     "voice_previews": (STUDIO_DIR / "voice_previews").resolve(),
     "style_reference": (STUDIO_DIR / "style_reference").resolve(),
     "carousels": (STUDIO_DIR / "carousels").resolve(),
+    "backgrounds": (STUDIO_DIR / "backgrounds").resolve(),
 }
 
 ACCOUNT_MEDIA_BUCKETS: Dict[str, str] = {
     "accounts_covers": "covers_dir",
     "accounts_carousels": "carousels_dir",
     "accounts_exports": "exports_dir",
+    "accounts_backgrounds": "backgrounds_dir",
 }
 
 ACCOUNT_BUCKET_FALLBACK_SUBDIR: Dict[str, str] = {
     "accounts_covers": "covers",
     "accounts_carousels": "carousels",
     "accounts_exports": "exports",
+    "accounts_backgrounds": "backgrounds",
 }
 
 _ACCOUNT_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
@@ -268,6 +272,8 @@ def _get_account_paths_safe(slug: str) -> Dict[str, Path]:
                 if isinstance(v, (str, Path)):
                     out[k] = Path(v).resolve()
             if out:
+                if "dir" in out and "backgrounds_dir" not in out:
+                    out["backgrounds_dir"] = (out["dir"] / "backgrounds").resolve()
                 return out
     base = (ACCOUNTS_BASE_DIR / slug).resolve()
     return {
@@ -315,6 +321,7 @@ def _get_active_context() -> Dict[str, Any]:
             "covers_dir": paths.get("covers_dir", STUDIO_DIR / "covers"),
             "carousels_dir": paths.get("carousels_dir", STUDIO_DIR / "carousels"),
             "exports_dir": paths.get("exports_dir", STUDIO_DIR / "exports"),
+            "backgrounds_dir": paths.get("backgrounds_dir", (ACCOUNTS_BASE_DIR / slug / "backgrounds").resolve()),
             "radar_json": paths.get("radar_json", PROJECT_ROOT / "data" / "radar.json"),
             "analytics_db": paths.get("analytics_db"),
         }
@@ -326,6 +333,7 @@ def _get_active_context() -> Dict[str, Any]:
         "covers_dir": (STUDIO_DIR / "covers").resolve(),
         "carousels_dir": (STUDIO_DIR / "carousels").resolve(),
         "exports_dir": (STUDIO_DIR / "exports").resolve(),
+        "backgrounds_dir": (STUDIO_DIR / "backgrounds").resolve(),
         "radar_json": (PROJECT_ROOT / "data" / "radar.json").resolve(),
         "analytics_db": None,
     }
@@ -587,6 +595,9 @@ class CoverGenerateRequest(BaseModel):
     badge: str = ""
     footer: str = ""
     output_filename: Optional[str] = None
+    background_image: Optional[str] = None
+    bg_blur: int = Field(default=0, ge=0, le=32)
+    bg_overlay_opacity: float = Field(default=0.58, ge=0.0, le=0.92)
 
 
 class CarouselRenderRequest(BaseModel):
@@ -596,6 +607,15 @@ class CarouselRenderRequest(BaseModel):
     handle: str = ""
     certify_rea: bool = True
     project_slug: Optional[str] = None
+    background_image: Optional[str] = None
+    bg_blur: int = Field(default=0, ge=0, le=32)
+    bg_overlay_opacity: float = Field(default=0.62, ge=0.0, le=0.92)
+
+
+class GeminiBackgroundRequest(BaseModel):
+    prompt: str = Field(min_length=3, max_length=1000)
+    aspect_ratio: str = "4:5"
+    model: Optional[str] = None
 
 
 class VideoDownloadReferenceRequest(BaseModel):
@@ -1030,6 +1050,152 @@ def api_audio_mix(payload: AudioMixRequest) -> Dict[str, Any]:
 # 6. PORTADAS, CARRUSELES PNG Y GALERÍA
 # =====================================================================
 
+def _resolve_background_ref(raw_ref: Optional[str], ctx: Dict[str, Any]) -> Optional[str]:
+    """Resuelve un nombre o media_url de fondo de forma estrictamente contenida."""
+    if not raw_ref or not str(raw_ref).strip():
+        return None
+    ref = str(raw_ref).strip()
+    if "/" in ref and ref.startswith("/api/media/"):
+        parts = ref.split("/")
+        if len(parts) >= 5:
+            bucket = parts[3]
+            tail = "/".join(parts[4:])
+            if bucket == "backgrounds":
+                cand = (STATIC_MEDIA_BUCKETS["backgrounds"] / tail).resolve()
+                if _is_relative_safe(cand, STATIC_MEDIA_BUCKETS["backgrounds"]) and cand.is_file():
+                    return str(cand)
+            elif bucket == "accounts_backgrounds" and len(parts) >= 6:
+                slug = _validate_slug(parts[4])
+                acc_tail = "/".join(parts[5:])
+                acc_bg_root = (ACCOUNTS_BASE_DIR / slug / "backgrounds").resolve()
+                cand = (acc_bg_root / acc_tail).resolve()
+                if _is_relative_safe(cand, acc_bg_root) and cand.is_file():
+                    return str(cand)
+        raise HTTPException(status_code=400, detail="Referencia media_url de fondo inválida.")
+    safe_name = Path(ref).name
+    if safe_name != ref or safe_name.startswith(".") or ".." in ref:
+        raise HTTPException(status_code=400, detail="Nombre de fondo inválido.")
+    acc_bg_dir = Path(ctx["backgrounds_dir"]).resolve()
+    cand_acc = (acc_bg_dir / safe_name).resolve()
+    if _is_relative_safe(cand_acc, acc_bg_dir) and cand_acc.is_file():
+        return str(cand_acc)
+    cand_global = (STATIC_MEDIA_BUCKETS["backgrounds"] / safe_name).resolve()
+    if _is_relative_safe(cand_global, STATIC_MEDIA_BUCKETS["backgrounds"]) and cand_global.is_file():
+        return str(cand_global)
+    raise HTTPException(status_code=404, detail=f"Imagen de fondo no encontrada: {safe_name}")
+
+
+@app.get("/api/backgrounds")
+def api_backgrounds_list() -> Dict[str, Any]:
+    from engine.media_studio import _resolve_gemini_api_key
+
+    ctx = _get_active_context()
+    acc_bg_dir = Path(ctx["backgrounds_dir"]).resolve()
+    global_bg_dir = STATIC_MEDIA_BUCKETS["backgrounds"]
+    items: List[Dict[str, Any]] = []
+    seen: set[str] = set()
+    for d in (acc_bg_dir, global_bg_dir):
+        if not d.is_dir():
+            continue
+        for f in sorted(d.iterdir(), key=lambda p: p.stat().st_mtime, reverse=True):
+            if not f.is_file() or f.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+                continue
+            if f.name in seen:
+                continue
+            seen.add(f.name)
+            url = _file_to_media_url(f, active_slug=ctx["slug"])
+            if not url:
+                continue
+            items.append({
+                "filename": f.name,
+                "media_url": url,
+                "size_bytes": f.stat().st_size,
+                "source": "gemini" if f.name.startswith("gemini_") else "upload",
+            })
+    return {
+        "ok": True,
+        "total": len(items),
+        "gemini_configured": bool(_resolve_gemini_api_key()),
+        "backgrounds": items,
+    }
+
+
+@app.post("/api/backgrounds/upload")
+async def api_backgrounds_upload(file: UploadFile = File(...)) -> Dict[str, Any]:
+    from io import BytesIO
+    from PIL import Image
+
+    ctx = _get_active_context()
+    raw_bytes = await file.read()
+    if not raw_bytes:
+        raise HTTPException(status_code=400, detail="Archivo vacío.")
+    if len(raw_bytes) > 12 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="La imagen supera el máximo permitido (12 MB).")
+    try:
+        with Image.open(BytesIO(raw_bytes)) as im:
+            im.verify()
+            fmt = (im.format or "").upper()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"El archivo no es una imagen válida: {exc}") from exc
+
+    ext_map = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}
+    if fmt not in ext_map:
+        raise HTTPException(status_code=400, detail=f"Formato no permitido ({fmt}). Usa PNG, JPEG o WebP.")
+
+    bg_dir = Path(ctx["backgrounds_dir"]).resolve()
+    bg_dir.mkdir(parents=True, exist_ok=True)
+    stem = re.sub(r"[^a-zA-Z0-9_-]+", "-", Path(file.filename or "fondo").stem.lower()).strip("-_")[:28] or "fondo"
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    out_file = (bg_dir / f"bg_{stem}_{stamp}_{uuid.uuid4().hex[:6]}{ext_map[fmt]}").resolve()
+    if not _is_relative_safe(out_file, bg_dir):
+        raise HTTPException(status_code=400, detail="Ruta destino inválida.")
+    out_file.write_bytes(raw_bytes)
+
+    return {
+        "ok": True,
+        "filename": out_file.name,
+        "media_url": _file_to_media_url(out_file, active_slug=ctx["slug"]),
+        "size_bytes": out_file.stat().st_size,
+        "source": "upload",
+    }
+
+
+@app.delete("/api/backgrounds/{filename}")
+def api_backgrounds_delete(filename: str) -> Dict[str, Any]:
+    safe_name = Path(filename).name
+    if safe_name != filename or safe_name.startswith(".") or ".." in filename:
+        raise HTTPException(status_code=400, detail="Nombre de archivo inválido.")
+    ctx = _get_active_context()
+    acc_bg_dir = Path(ctx["backgrounds_dir"]).resolve()
+    target = (acc_bg_dir / safe_name).resolve()
+    if _is_relative_safe(target, acc_bg_dir) and target.is_file():
+        target.unlink()
+        return {"ok": True, "deleted": safe_name}
+    raise HTTPException(status_code=404, detail=f"Fondo no encontrado: {safe_name}")
+
+
+@app.post("/api/backgrounds/generate-gemini")
+def api_backgrounds_generate_gemini(payload: GeminiBackgroundRequest) -> Dict[str, Any]:
+    ctx = _get_active_context()
+    bg_dir = Path(ctx["backgrounds_dir"]).resolve()
+    bg_dir.mkdir(parents=True, exist_ok=True)
+    res = generate_gemini_background(
+        prompt=payload.prompt,
+        aspect_ratio=payload.aspect_ratio,
+        output_dir=str(bg_dir),
+        model=payload.model,
+    )
+    if not isinstance(res, dict) or not res.get("ok"):
+        raise HTTPException(
+            status_code=400,
+            detail=(res or {}).get("error", "No se pudo generar el fondo con Gemini."),
+        )
+    abs_path = Path(res["absolute_path"]).resolve()
+    res["media_url"] = _file_to_media_url(abs_path, active_slug=ctx["slug"])
+    res["source"] = "gemini"
+    return res
+
+
 @app.post("/api/covers/generate")
 def api_covers_generate(payload: CoverGenerateRequest) -> Dict[str, Any]:
     ctx = _get_active_context()
@@ -1046,6 +1212,8 @@ def api_covers_generate(payload: CoverGenerateRequest) -> Dict[str, Any]:
     if not _is_relative_safe(out_file, covers_dir):
         raise HTTPException(status_code=400, detail="Nombre de archivo inválido para portada.")
 
+    bg_resolved = _resolve_background_ref(payload.background_image, ctx)
+
     res = generate_cover_image(
         title=payload.title,
         subtitle=payload.subtitle,
@@ -1055,6 +1223,9 @@ def api_covers_generate(payload: CoverGenerateRequest) -> Dict[str, Any]:
         badge=payload.badge,
         footer=payload.footer,
         output_path=str(out_file),
+        background_image=bg_resolved,
+        bg_blur=payload.bg_blur,
+        bg_overlay_opacity=payload.bg_overlay_opacity,
     )
     if not isinstance(res, dict) or not res.get("ok"):
         raise HTTPException(status_code=400, detail=(res or {}).get("error", "Error generando portada."))
@@ -1093,6 +1264,7 @@ def api_carousels_render(payload: CarouselRenderRequest) -> Dict[str, Any]:
         raise HTTPException(status_code=400, detail="project_slug inválido.")
     out_dir.mkdir(parents=True, exist_ok=True)
     effective_handle = payload.handle.strip() or ctx.get("handle", "")
+    bg_resolved = _resolve_background_ref(payload.background_image, ctx)
 
     def _worker(reporter: JobReporter) -> Dict[str, Any]:
         total = len(payload.slides)
@@ -1111,6 +1283,9 @@ def api_carousels_render(payload: CarouselRenderRequest) -> Dict[str, Any]:
             "handle": effective_handle,
             "output_dir": str(out_dir),
             "certify_rea": payload.certify_rea,
+            "background_image": bg_resolved,
+            "bg_blur": payload.bg_blur,
+            "bg_overlay_opacity": payload.bg_overlay_opacity,
         }
         if "progress_callback" in sig.parameters:
             call_kwargs["progress_callback"] = _on_slide_progress
