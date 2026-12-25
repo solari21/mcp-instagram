@@ -532,3 +532,10 @@ Integrado de forma autónoma a partir del análisis real del reel `https://www.i
   - **Fase 2.3**: Reels con B-roll / vídeo de fondo + clonación de voz local 0 € (**F5-TTS / Chatterbox Multilingual**, CUDA 12.8+ RTX 5080) con *ducking* `-14 LUFS`.
   - **Fase 2.4**: Publicación asistida HITL (Modo B navegador, modal en 2 fases).
   - **Fase 3**: App de escritorio (`Tauri v2` / WebView2).
+
+
+### Fase 2.1 — Selector Visual de Color (`ColorPickerPopover.jsx`)
+- Creado componente `web/frontend/src/components/ColorPickerPopover.jsx` sin dependencias extra (funciona tanto en Brave/Chrome como en la vista previa integrada): mapa 2D HSV de saturación/brillo con clic y arrastre, barra de tono (Hue `0–360°`), 8 colores rápidos de marca, input hexadecimal `#RRGGBB` sincronizado en vivo y cierre con clic exterior o `Escape`.
+- Integrado en **Portada Rápida (Pillow)** y **Carrusel Multi-Lámina 4:5 (Playwright + REA)** en `web/frontend/src/views/CoversCarousels.jsx`.
+- Build `npm run build`: **0 errores** (`1591 modules transformed`, `1.39s`).
+- `TODO.md` y GitHub Projects #3 (`Phase 2.1 — Interactive Color Picker Popover`) actualizados a **`Done`**.

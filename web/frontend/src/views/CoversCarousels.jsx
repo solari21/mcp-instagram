@@ -16,6 +16,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import Badge from '../components/Badge.jsx';
+import ColorPickerPopover from '../components/ColorPickerPopover.jsx';
 import { apiFetch, resolveMediaUrl, formatBytes, formatDateTime } from '../api.js';
 
 const FORMAT_OPTIONS = [
@@ -320,23 +321,7 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
                   ))}
                 </select>
               </div>
-              <div>
-                <label className="studio-label">Color de acento</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="color"
-                    value={accentColor}
-                    onChange={(e) => setAccentColor(e.target.value)}
-                    className="h-9 w-12 cursor-pointer rounded-lg border border-borderline bg-canvas p-0.5"
-                  />
-                  <input
-                    type="text"
-                    value={accentColor}
-                    onChange={(e) => setAccentColor(e.target.value)}
-                    className="studio-input font-mono uppercase"
-                  />
-                </div>
-              </div>
+              <ColorPickerPopover value={accentColor} onChange={setAccentColor} label="Color de acento" />
             </div>
 
             <button
@@ -507,23 +492,7 @@ export default function CoversCarousels({ onStartJob, jobs = [], toast }) {
                 <label className="studio-label">Handle creador</label>
                 <input type="text" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="@tu_cuenta" className="studio-input font-mono" />
               </div>
-              <div>
-                <label className="studio-label">Color de acento</label>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="color"
-                    value={carouselAccent}
-                    onChange={(e) => setCarouselAccent(e.target.value)}
-                    className="h-9 w-12 cursor-pointer rounded-lg border border-borderline bg-canvas p-0.5"
-                  />
-                  <input
-                    type="text"
-                    value={carouselAccent}
-                    onChange={(e) => setCarouselAccent(e.target.value)}
-                    className="studio-input font-mono uppercase"
-                  />
-                </div>
-              </div>
+              <ColorPickerPopover value={carouselAccent} onChange={setCarouselAccent} label="Color de acento" />
             </div>
 
             {/* Dynamic Slide Cards */}

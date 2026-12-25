@@ -19,7 +19,7 @@ Tablero interactivo sincronizado con [**GitHub Projects #3 — MCP Instagram Roa
 
 ## 📋 Fase 2 — Evolución Creativa, Voz y Publicación HITL (Próximas Subfases)
 
-- [ ] **Fase 2.1 · Selector visual de color (Popover interactivo)**: mapa/degradado de color (clic y arrastre), paleta rápida de marca y código hexadecimal sincronizado en vivo en *Portadas* y *Carruseles*.
+- [x] **Fase 2.1 · Selector visual de color (Popover interactivo)**: mapa/degradado de color (clic y arrastre), paleta rápida de marca y código hexadecimal sincronizado en vivo en *Portadas* y *Carruseles* (`ColorPickerPopover.jsx`).
 - [ ] **Fase 2.2 · Fondos personalizados y generación con Gemini**: subir o elegir imagen de fondo propia (con *blur*/oscurecido automático de alto contraste) y generar fondos desde prompt con **Gemini Imagen** para Portadas y Carruseles (`4:5`, `9:16`, `1:1`).
 - [ ] **Fase 2.3 · Reels con B-roll / Vídeo de fondo + Voz Clonada Local (0 €, RTX 5080)**:
   - Soporte de vídeos de fondo / B-roll propios (o banco libre Pexels/Pixabay gratuito) bajo los subtítulos dinámicos de HyperFrames, mezclando voz + música con *ducking* `-14 LUFS`.
