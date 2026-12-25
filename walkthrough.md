@@ -552,3 +552,14 @@ Integrado de forma autónoma a partir del análisis real del reel `https://www.i
 - **Roadmap Fase 2.3 actualizado**: añadida generación local gratuita de imágenes/fondos (**FLUX.1-schnell / SDXL Turbo** en **RTX 5080 16 GB**) junto a B-roll de vídeo y clonación de voz local (**F5-TTS / Chatterbox Multilingual** CUDA 12.8+), sincronizando `TODO.md`, `README.md`, `README_EN.md` y GitHub Projects #3 (pendiente para próxima sesión).
 - **Diagramas actualizados (`v1.2.0`)**: `assets/infografia_mcp_instagram.{svg,png}` (`310.843` B) y `assets/diagrama_flujo_mcp_instagram.{svg,png}` (`291.318` B) regenerados a 2x Retina reflejando **47 herramientas**, **7 bloques** (incluido `07. Fase 2A/2.2 (5)`), Web Studio Local (`React+Vite+FastAPI+SSE`), `ColorPicker`, `Fondos/Gemini`, `SQLite WAL/CSV` y `Strix CI`, verificados visualmente sin recortes ni solapamientos y enlazados con `?v=1.2.0` en `README.md` y `README_EN.md`.
 - **Roadmap Fase 2.3 ampliado**: los Reels incluirán también **imágenes de fondo con efecto *Ken Burns* (zoom/paneo suave y oscurecido de contraste)**, tanto subidas como generadas en local (**FLUX.1-schnell / SDXL Turbo**), además de vídeos B-roll y clonación de voz local en **RTX 5080**.
+
+
+---
+
+### Estado del Roadmap Pendiente (Fase 2.3, Fase 2.4 y Fase 3)
+- **Fase 2.3 (Pendiente — 0 € en RTX 5080 16 GB VRAM)**:
+  - Reels con **vídeos de fondo / B-roll** (propios o Pexels/Pixabay) e **imágenes de fondo con efecto *Ken Burns*** (zoom/paneo suave y oscurecido de contraste) bajo los subtítulos de HyperFrames + mezcla *ducking* `-14 LUFS`.
+  - **Generación local de imágenes/fondos (0 €)** con **FLUX.1-schnell / SDXL Turbo** (sin API ni cuotas).
+  - **Clonación de voz local (0 €)** en `.venv-voice` con **F5-TTS / Chatterbox Multilingual** (**CUDA 12.8+** Blackwell `sm_120`).
+- **Fase 2.4 (Pendiente)**: botón **Publicar** en Reels, Portadas y Carruseles con **confirmación HITL en 2 fases** (*Reel / Post / Carrusel / Story*, vista previa, copy validado 125 car + 5 hashtags, certificación REA) vía sesión local `instagram_storage_state.json`.
+- **Fase 3 (Pendiente)**: empaquetado de escritorio ligero con **Tauri v2 / WebView2** (~50–100 MB RAM frente a Electron) y tests E2E Playwright en CI.

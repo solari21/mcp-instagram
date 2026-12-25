@@ -195,3 +195,16 @@
 - [x] Roadmap **Fase 2.3** actualizado con generación de imágenes local 0 € (**FLUX.1-schnell / SDXL Turbo** en RTX 5080) en `TODO.md`, `README.md`, `README_EN.md` y GitHub Projects #3 (`Phase 2.1` y `2.2` marcados como completados en ambos READMEs).
 - [x] Diagramas de arquitectura y flujo actualizados a `v1.2.0` (47 herramientas, 7 bloques, Web Studio FastAPI/React/SSE, ColorPicker, Fondos/Gemini, SQLite WAL/CSV, Strix CI), re-renderizados en Retina 2x y subidos a GitHub con `?v=1.2.0`.
 - [x] Añadido soporte de **imágenes de fondo (con efecto *Ken Burns*: zoom/paneo suave)** en Reels al roadmap de **Fase 2.3** (`TODO.md`, `README.md`, `README_EN.md`, GitHub Projects #3).
+
+
+## 📋 Pendiente — Fase 2.3, Fase 2.4 y Fase 3
+- [ ] **Fase 2.3 · Reels con B-roll / Imágenes + Imagen Local + Voz Clonada Local (0 €, RTX 5080)**
+  - [ ] Vídeos de fondo / B-roll propios o libres (Pexels/Pixabay) bajo subtítulos de HyperFrames + mezcla con *ducking* `-14 LUFS`.
+  - [ ] Imágenes de fondo en Reels con efecto *Ken Burns* (zoom/paneo suave y oscurecido de contraste).
+  - [ ] Generación local de imágenes/fondos (0 €) con **FLUX.1-schnell** / **SDXL Turbo** en **RTX 5080 (16 GB VRAM)**.
+  - [ ] Clonación de voz local (0 €) en `.venv-voice` con **F5-TTS** / **Chatterbox Multilingual** (**CUDA 12.8+** para Blackwell `sm_120`).
+- [ ] **Fase 2.4 · Publicación Asistida HITL (Modo B navegador)**
+  - [ ] Botón **Publicar** en Reels, Portadas y Carruseles con modal de confirmación en 2 fases (*Reel / Post / Carrusel / Story*, vista previa, copy 125 car + 5 hashtags, certificación REA y sesión `instagram_storage_state.json`).
+- [ ] **Fase 3 · App de Escritorio (`Tauri v2` / WebView2)**
+  - [ ] Empaquetado nativo ligero en Windows (~50–100 MB RAM frente a Electron) con sidecar Python/FFmpeg.
+  - [ ] Tests E2E Playwright automatizados en CI para `web/frontend/`.
