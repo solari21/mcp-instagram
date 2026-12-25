@@ -268,9 +268,9 @@ Seguimiento interactivo disponible en [**GitHub Projects #3 - MCP Instagram Road
 - [x] **Distribución Oficial CI/CD**: paquetes `.whl` y `.tar.gz`, scripts `install.bat`/`install.sh`, documentación bilingüe y GitHub Releases automatizadas.
 
 ### 📋 Próximas Funcionalidades (Fase 2 & Fase 3)
-- [ ] **Fase 2.1 · Selector visual de color (Popover)**: mapa/degradado interactivo, paleta rápida de marca y hex sincronizado en vivo (*Portadas* y *Carruseles*).
-- [ ] **Fase 2.2 · Fondos propios + Gemini Imagen**: imágenes de fondo propias (con *blur*/oscurecido de contraste) y generación desde prompt con **Gemini** para Portadas y Carruseles.
-- [ ] **Fase 2.3 · Reels con B-roll + Voz Clonada Local (0 €)**: vídeos B-roll propios/libres bajo subtítulos HyperFrames + clonación local (**F5-TTS / Chatterbox Multilingual**, CUDA 12.8+ RTX 5080) con música y *ducking* `-14 LUFS`.
+- [x] **Fase 2.1 · Selector visual de color (Popover)**: mapa/degradado interactivo, paleta rápida de marca y hex sincronizado en vivo (*Portadas* y *Carruseles*).
+- [x] **Fase 2.2 · Fondos propios + Gemini Imagen**: imágenes de fondo propias (con *blur*/oscurecido de contraste) y generación desde prompt con **Gemini** para Portadas y Carruseles.
+- [ ] **Fase 2.3 · Reels con B-roll + Imagen Local + Voz Clonada Local (0 €)**: vídeos B-roll propios/libres bajo subtítulos HyperFrames + generación local de fondos (**FLUX.1-schnell / SDXL Turbo**) + clonación local (**F5-TTS / Chatterbox Multilingual**, CUDA 12.8+ RTX 5080) con música y *ducking* `-14 LUFS`.
 - [ ] **Fase 2.4 · Publicación Asistida HITL (Modo B navegador)**: botón **Publicar** con modal de confirmación en 2 fases (*Reel / Post / Carrusel / Story*, copy 125 car + 5 hashtags, REA) usando la sesión local.
 - [ ] **Fase 3 · App de Escritorio (`Tauri v2`)**: empaquetado ligero en WebView2 nativo de Windows (~50–100 MB RAM frente a Electron) con sidecar Python/FFmpeg.
 - [ ] **Tests E2E Playwright automatizados en CI** para `web/frontend/`.

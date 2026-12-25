@@ -21,8 +21,9 @@ Tablero interactivo sincronizado con [**GitHub Projects #3 — MCP Instagram Roa
 
 - [x] **Fase 2.1 · Selector visual de color (Popover interactivo)**: mapa/degradado de color (clic y arrastre), paleta rápida de marca y código hexadecimal sincronizado en vivo en *Portadas* y *Carruseles* (`ColorPickerPopover.jsx`).
 - [x] **Fase 2.2 · Fondos personalizados y generación con Gemini**: subir o elegir imagen de fondo propia (con *blur*/oscurecido automático de alto contraste) y generar fondos desde prompt con **Gemini Imagen** para Portadas y Carruseles (`4:5`, `9:16`, `1:1`) (`BackgroundPicker.jsx`, `generate_gemini_background`).
-- [ ] **Fase 2.3 · Reels con B-roll / Vídeo de fondo + Voz Clonada Local (0 €, RTX 5080)**:
+- [ ] **Fase 2.3 · Reels con B-roll + Generación de Imagen Local + Voz Clonada Local (0 €, RTX 5080)**:
   - Soporte de vídeos de fondo / B-roll propios (o banco libre Pexels/Pixabay gratuito) bajo los subtítulos dinámicos de HyperFrames, mezclando voz + música con *ducking* `-14 LUFS`.
+  - Generación de fondos/imágenes 100 % local y gratuita en **RTX 5080 (16 GB VRAM)** con **FLUX.1-schnell** / **SDXL Turbo** (alternativa 0 € al botón de Gemini Imagen, sin API ni cuotas).
   - Clonación de voz 100 % local y gratuita (`.venv-voice` con **F5-TTS** / **Chatterbox Multilingual**, PyTorch **CUDA 12.8+** para **RTX 5080 / Blackwell `sm_120`**, 16 GB VRAM), integrada como tercera opción junto a `edge-tts` y ElevenLabs.
 - [ ] **Fase 2.4 · Publicación Asistida HITL (Modo B navegador)**: botón **Publicar** en Reels, Portadas y Carruseles con modal de confirmación en 2 fases (selección de formato *Reel / Post / Carrusel / Story*, vista previa, copy validado 125 car + 5 hashtags, certificación REA y confirmación explícita usando `instagram_storage_state.json`).
 
