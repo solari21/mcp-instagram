@@ -270,7 +270,7 @@ Interactive Kanban board available at [**GitHub Projects #3 - MCP Instagram Road
 ### 📋 Upcoming (Phase 2 & Phase 3)
 - [x] **Phase 2.1 · Interactive Color Picker Popover**: draggable color map/gradient, quick brand palette, and live-synced hex input (*Covers* & *Carousels*).
 - [x] **Phase 2.2 · Custom Backgrounds + Gemini Imagen**: upload/pick custom background images (with auto blur/darken contrast scrim) and prompt-based generation via **Gemini** for Covers & Carousels.
-- [ ] **Phase 2.3 · Reels with B-roll + Local Image Gen + Local Voice Cloning (€0)**: custom/free B-roll background video under HyperFrames captions + local background generation (**FLUX.1-schnell / SDXL Turbo**) + local voice cloning (**F5-TTS / Chatterbox Multilingual**, CUDA 12.8+ RTX 5080) mixed with `-14 LUFS` ducking.
+- [ ] **Phase 2.3 · Reels with B-roll / Images + Local Image Gen + Local Voice Cloning (€0)**: custom/free B-roll videos and background images (with smooth *Ken Burns* zoom/pan) under HyperFrames captions + local background generation (**FLUX.1-schnell / SDXL Turbo**) + local voice cloning (**F5-TTS / Chatterbox Multilingual**, CUDA 12.8+ RTX 5080) mixed with `-14 LUFS` ducking.
 - [ ] **Phase 2.4 · Assisted HITL Publishing (Browser Mode B)**: **Publish** button with 2-phase confirmation modal (*Reel / Post / Carousel / Story*, 125-char + 5-hashtag copy, REA check) using the local session.
 - [ ] **Phase 3 · Desktop App (`Tauri v2`)**: lightweight Windows WebView2 wrapper (~50–100 MB RAM vs Electron) with Python/FFmpeg sidecar.
 - [ ] **Automated Playwright E2E tests in CI** for `web/frontend/`.
