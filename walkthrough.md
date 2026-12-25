@@ -522,3 +522,13 @@ Integrado de forma autónoma a partir del análisis real del reel `https://www.i
 - **Suites reales**: `tests/test_studio_web_e2e.py` (**33/33 PASSED**), `tests/test_media_studio_extensions.py` (**38/38 PASSED**), `tests/test_15_strategic_tools.py` (**15/15 OK**) → **86/86 PASSED**.
 - **QA en navegador real (`http://127.0.0.1:8765`)**: 7 vistas verificadas, 9/9 tarjetas de Doctor en **`OK`** (incluyendo `Obscura Stealth`), pills `Apache-2.0` en una línea, `Portadas & Carruseles` sin truncado, `SCORE`/`NOTAS` legibles, `@solari21` completo en gráfica, `+ Crear perfil` en una línea, tildes en sub-métricas de ganchos y **0 errores de consola / HTTP 4xx/5xx**.
 - **Release**: `pyproject.toml` → `1.2.0`, `README.md`/`README_EN.md`/`TODO.md`/`GUIA_USO.md` sincronizados a **47 herramientas**.
+
+
+### Actualización de Roadmap (Fase 2.1–2.4 + Fase 3)
+- **Hardware analizado** para clonación local 0 €: NVIDIA GeForce RTX 5080 (16 GB VRAM, Blackwell `sm_120`, driver `621.47`), AMD Ryzen 7 9850X3D, 93,7 GB RAM, 1,17 TB libres en `C:`.
+- **Roadmap actualizado** en `TODO.md`, `README.md`, `README_EN.md` y **GitHub Projects #3** (`PVT_kwHOAy6bO84Bwsv8`):
+  - **Fase 2.1**: Selector visual de color (Popover interactivo con mapa/degradado y hex en vivo).
+  - **Fase 2.2**: Fondos personalizados + generación con **Gemini Imagen** para Portadas y Carruseles.
+  - **Fase 2.3**: Reels con B-roll / vídeo de fondo + clonación de voz local 0 € (**F5-TTS / Chatterbox Multilingual**, CUDA 12.8+ RTX 5080) con *ducking* `-14 LUFS`.
+  - **Fase 2.4**: Publicación asistida HITL (Modo B navegador, modal en 2 fases).
+  - **Fase 3**: App de escritorio (`Tauri v2` / WebView2).
